@@ -179,7 +179,7 @@ This will trigger a check of all sources:
 2. **GitHub** - Check new issues, PRs, and commits on moq-wg repos
 3. **Mailing List** - Fetch recent threads from the IETF archive
 4. **IETF Drafts** - Check datatracker for new draft versions
-5. **Interop Runner** - Check latest test results
+5. **Interop Runner** - Check latest test results, **and** list runner PRs with `gh pr list -R englishm/moq-interop-runner --state merged --limit 20`. Never carry a "no runner PR after #N" claim forward from an earlier entry; re-derive it each run.
 
 The update should:
 - Add new discussion entries for the current month
