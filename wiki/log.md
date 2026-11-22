@@ -8,6 +8,34 @@ status: current
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
+# 2026-11-22 (supplemental) — Slack backfill since Nov 17
+
+**TL;DR**:
+- **Slack Nov-17→22:** Gwendal Simon delivered the MTP example as a preliminary redundant-publishers draft, answering afrind.
+- **Also:** Riedl stood up a draft-23 relay from unmerged moq-dev #8975. Relays split over WebTransport close semantics (STOP_SENDING).
+- **Implementations**: no new repo scan (Nov-22 nightly covers GitHub); Slack-only: moq-dev draft-23 PR #8975 open (Riedl).
+- **Interop**: no new run (Nov-22 cut 49.6% stands). Correction: runner #159 (MPEG-TS media) merged Nov-17; it was listed as open.
+
+**Operation**: Update (manual supplemental; Slack-only backfill, Nov-17 09:00 UTC → Nov-22 16:45 UTC)
+**Sources**:
+- Slack: **checked**, Nov-17 → Nov-22. This backfills the Nov-22 nightly entry, which had no Slack. Used `slack_read_channel` (oldest Nov-17 09:00 UTC) on all six channels, `slack_search_public` (`in:#moq is:thread after:2026-11-16`, two pages, plus keyword searches) and `slack_read_thread`.
+  - `#moq`: Suhas's WT-close/STOP_SENDING analysis and afrind/Miniero replies (Nov-17). Suhas's e2e-session-tests draft, with English/Miniero replies (Nov-17). Aman Sharma's XQUIC bug reports (Nov-17). English: retest moq-ng at 18/22/23 (Nov-18). afrind's Zulip-echo reminders (Nov-18, Nov-20). Riedl's draft-23 relay and update (Nov-19). Swett's #2071, afrind's call for filter feedback and Nokia's review (Nov-19). Gwendal Simon's redundant-publishers draft in the MTP thread (Nov-19). Deniz/Curley on timestamp vs LOC timescale (Nov-20).
+  - `#moq-interop-runner`: Thomas Drapier's #159 request, merged by Giovanni Marzot (Nov-17); image-build follow-up.
+  - `#moq-auth-design-team`, `#moq-rs`: only channel joins. `#moq-js`, `#libquicr`: quiet.
+- GitHub (verification only): [englishm/moq-interop-runner#159](https://github.com/englishm/moq-interop-runner/pull/159) **MERGED 2026-11-17 18:05 UTC**; [moq-dev/moq#8975](https://github.com/moq-dev/moq/pull/8975) *"feat(net): opt-in moq-transport draft-23"* OPEN.
+- No other source re-checked (the Nov-22 nightly covered GitHub, list, datatracker and runner hours earlier).
+
+**Pages updated**:
+- [[discussions-2026-11]]: new top section *Activity (Nov 22, supplemental)*.
+- [[moq-transport]]: MTP bullet records Gwendal Simon's draft (Nov-19); new Range Filters (#2071) bullet.
+- [[interop-runner]]: #159 corrected from open to merged (Nov-17).
+- [[log]]: this entry.
+
+**Key findings**:
+- *The MTP removal threat drew the example it asked for.* Whether a redundant-publishers use case is enough to keep Mandatory Track Properties is for the WG to decide. The precondition afrind set has nominally been met, a day after his deadline week.
+- *Draft-23 interop now has a second relay, still outside the main release trains.* Riedl's relay comes from an unmerged moq-dev PR. Together with imquic it gives draft-23 two independent relays, with nothing in the runner yet (target still draft-18).
+- *"Merged since #N" has a blind spot.* The new nightly runner-PR step listed #201–#204 but kept #159 as open, because it merged out of number order. The prompt should compare merge dates with the previous entry, not PR numbers.
+
 # 2026-11-22 — post-IETF 127 individual-draft flurry; spec docs frozen
 
 **TL;DR**:
