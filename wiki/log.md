@@ -2,11 +2,41 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-11-22
+last_updated: 2026-11-23
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-11-23 — moq-dev merges draft-23; 2027 interims scheduled
+
+**TL;DR**:
+- Spec side quiet: no draft revised, no moq-wg merge. interim-2027-moq-01 (Jan-11) and -02 (Jan-25) are scheduled.
+- **Implementations**: moq-dev merged draft-23 opt-in #8975 (+2,990/−729) plus ~99 merges; v0.17.18 is backports only. Others quiet.
+- **Interop**: Nov-23 = 382/322/50 of 764 (50.0%), +0.4 pt vs Nov-22 on the same 21×20 roster.
+
+**Operation**: Update (manual; window Nov-22 ~12:00 UTC → Nov-23 ~13:00 UTC; Slack from Nov-22 16:45 UTC)
+**Sources**:
+- Slack: **checked**, Nov-22 16:45 UTC → Nov-23 13:00 UTC, all six channels (`slack_read_channel`), plus `in:#moq is:thread after:2026-11-21`. Only a channel join in `#moq`; the other channels and threads were quiet.
+- IETF Datatracker: no draft dated Nov-22/23. New: [agenda-interim-2027-moq-01](https://datatracker.ietf.org/doc/agenda-interim-2027-moq-01-moq-01/) (Nov-22 00:55 UTC), one item: Jennings on selection sets / draftification (#1982). The meetings list also shows interim-2027-moq-02 (2027-01-25).
+- Mailing list: only the weekly GitHub digest (Nov-22). Nothing on Nov-23.
+- GitHub `moq-wg`: no PR, merge or issue created in-window in any of the seven repos.
+- GitHub implementations:
+  - **moq-dev/moq**: 99 merges. Key: [#8975](https://github.com/moq-dev/moq/pull/8975) *"opt-in moq-transport draft-23"* (Riedl, Nov-23 07:12). Also [#9316](https://github.com/moq-dev/moq/pull/9316) live join as a range's Live start (+4,354/−2,914), [#9406](https://github.com/moq-dev/moq/pull/9406) time anchors by group spans, [#9402](https://github.com/moq-dev/moq/pull/9402) route-switch stops the replaced copy at the resume frame, [#9403](https://github.com/moq-dev/moq/pull/9403) cluster listener with client certificates, [#9185](https://github.com/moq-dev/moq/pull/9185) TS PSI/SI repetition within TR 101 290 limits, [#9288](https://github.com/moq-dev/moq/pull/9288) MSF catalog parsing bounds. Tags: **moq-relay v0.17.18**, moq-cli v0.14.18, moq-ffi v0.4.28, libmoq v0.6.27, moq-gst v0.4.28, obs-moq v0.6.27 (Nov-23). These are release-branch backports and do not include draft-23.
+  - google/quiche moqt: no commit since Nov-22. moqtail, moq-rs, moq-js, birneee, moqlivemock, warp-player, moqtransport: no merges.
+- Interop runner: [Nov-23 00:16:56](https://englishm.github.io/moq-interop-runner/results/2026-11-23_001656/report.html) = 764 / 382 pass / 322 fail / 50 skip / 10 timeout, target draft-18, 21×20, version mix identical to Nov-22. `gh pr list --state merged`: newest merges are #203/#204 (Nov-19), nothing after. Open: #206, #205, #197, #175, #158.
+- MoQ Monthly: not re-checked (last checked Nov-22, still #2).
+
+**Pages updated**:
+- [[moq-dev]]: new top Recent Highlights bullet for the draft-23 merge and v0.17.18.
+- [[interop-runner]]: Nov-23 is the Latest cut; Nov-22 → Prior, Nov-21 → Earlier.
+- [[interim-meetings]]: rows for interim-2027-moq-01 and -02.
+- [[discussions-2026-11]]: new top section *Activity (Nov 23)*.
+- [[index]], [[log]]: `last_updated` bumped.
+
+**Key findings**:
+- *Draft-23 now has a mainline implementation in moq-dev.* Until now, Riedl's relay ran an unmerged branch. With #8975 on `main`, the next moq-dev cut should ship draft-23, which gives draft-23 interop a second code base besides imquic.
+- *The runner's 50% is noise around a fixed roster.* Seven cells flipped in both directions; the classification and version mix did not change.
 
 # 2026-11-22 (supplemental) — Slack backfill since Nov 17
 

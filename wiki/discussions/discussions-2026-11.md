@@ -2,11 +2,20 @@
 title: "Discussions - November 2026"
 tags: [discussions, slack, github]
 date: 2026-11-01
-last_updated: 2026-11-22
+last_updated: 2026-11-23
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during November 2026. The late-October run-up lives in [[discussions-2026-10]].
+
+# Activity (Nov 23): moq-dev merges draft-23; first 2027 interims scheduled
+
+**A quiet Monday on the spec side, with one implementation milestone.** No WG document or individual draft was revised, the moq-wg repos merged nothing, and Slack carried only a channel join.
+
+- **[[moq-dev]] merged opt-in moq-transport draft-23** ([#8975](https://github.com/moq-dev/moq/pull/8975), Steven Riedl, Nov-23 07:12 UTC). This is the PR behind Riedl's public moqt-23 relay (see the Nov-22 supplemental below), now on `main`. The same morning's **moq-relay v0.17.18** is a backport patch from the release branch and does not include it.
+- **First 2027 interims are on the datatracker**: **interim-2027-moq-01 on 2027-01-11** and **-02 on 2027-01-25**. The -01 agenda (posted Nov-22) has a single item: [[cullen-jennings|Jennings]] on selection sets and draftification ([moq-transport#1982](https://github.com/moq-wg/moq-transport/pull/1982)). See [[interim-meetings]].
+- **The weekly GitHub digest** (Nov-22) shows transport issue discussion continuing on [#2059](https://github.com/moq-wg/moq-transport/issues/2059) (INCLUDE_PROPERTIES vs Mandatory Track Properties), [#2034](https://github.com/moq-wg/moq-transport/issues/2034) (Fill-Fetch for vanished objects) and [#1692](https://github.com/moq-wg/moq-transport/issues/1692) (relay diagnostics, matching Altanai's new draft).
+- **Interop**: the Nov-23 cut is 382/322/50 of 764 (**50.0%**), on the same 21×20 roster; see [[interop-runner]].
 
 # Activity (Nov 22, supplemental): Slack backfill (Nov 17→22) — MTP example delivered, a draft-23 relay, WebTransport-close semantics
 
