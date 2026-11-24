@@ -2,7 +2,7 @@
 title: "MOQT Streaming Format (MSF)"
 tags: [draft, media, streaming-format]
 date: 2026-04-10
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 status: current
 draft_version: "02"
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-msf/"
@@ -52,6 +52,8 @@ MSF defines how media is organized into MOQT tracks:
 The draft-00 marks several sections as ToDo:
 - Content protection details
 - Security considerations — **added in msf-02** via [PR #223](https://github.com/moq-wg/msf/pull/223) (merged Nov-11; the section shipped in the 2026-11-15 I-D)
+
+**Known gap against transport-23** ([issue #237](https://github.com/moq-wg/msf/issues/237), Nov-23): the catalog section (§5) still tells subscribers to use *SUBSCRIBE with a Joining FETCH*, which [[moq-transport]] -23 removed. The issue proposes the -23 replacement: a SUBSCRIBE starting at the Next Object, with FILL_PARAMETERS to fill the current group from its start.
 
 # Recent Highlights
 

@@ -2,11 +2,42 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-11-23
+last_updated: 2026-11-24
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-11-24 — timestamp-draft feedback; Oracle relay fix lifts interop
+
+**TL;DR**:
+- Slack: afrind relayed IETF 127 objections to draft-frindell-moq-timestamp (too complex); Curley pushes his minimal draft.
+- msf#237: MSF §5 still requires the Joining FETCH that transport-23 removed. Otherwise no draft, merge or list traffic.
+- **Implementations**: moq-dev 52 merges, no tag (lite-07 live-join/Max Age rework, #9409 +12.3k/−7.9k). Others quiet.
+- **Interop**: Nov-24 = 402/302/50 of 764 (52.6%), +2.6 pt vs Nov-23; runner #207 fixed the Oracle relay URL.
+
+**Operation**: Update (manual; window Nov-23 ~13:00 UTC → Nov-24 09:30 UTC)
+**Sources**:
+- Slack: **checked**, Nov-23 13:00 UTC → Nov-24 09:30 UTC, all six channels plus `in:#moq is:thread after:2026-11-22`. `#moq`: Marzot's timestamp thread (Nov-23 22:28 UTC) with Deniz, afrind, Curley, Miniero replies; one channel leave. Other channels quiet.
+- IETF Datatracker: no new revision. `draft-ramadan-moq-fec-core` shows a Nov-23 timestamp but is still -01 (logged Nov-22).
+- Mailing list: nothing after the Nov-22 weekly digest.
+- GitHub `moq-wg`: msf [#237](https://github.com/moq-wg/msf/issues/237) opened (PQCrypta, Nov-23). No PRs or merges in any WG repo.
+- GitHub implementations:
+  - **moq-dev/moq**: 52 merges, no tag after Nov-23's v0.17.18. Largest: [#9409](https://github.com/moq-dev/moq/pull/9409) Max Age as a Live range's staleness budget (+12,323/−7,899), [#9422](https://github.com/moq-dev/moq/pull/9422) pool over capacity still serves live edges (+4,690/−828), [#9444](https://github.com/moq-dev/moq/pull/9444) lite-07 relay answers each range with its own SUBSCRIBE_START, [#9467](https://github.com/moq-dev/moq/pull/9467) lite-07 NodeId drops Start, [#9460](https://github.com/moq-dev/moq/pull/9460) BBR3 pacing fix, [#9394](https://github.com/moq-dev/moq/pull/9394) MPTS late-join test.
+  - warp-player: two dependabot PRs opened. quiche moqt, moqtail, moq-rs, moq-js, birneee, moqlivemock, moqtransport: no activity.
+- Interop runner: [Nov-24 00:15:23](https://englishm.github.io/moq-interop-runner/results/2026-11-24_001523/report.html) = 764 / 402 / 302 / 50 / 10 timeout, 21×20, target draft-18, version mix unchanged. Merged since last run: [#207](https://github.com/englishm/moq-interop-runner/pull/207) (Oracle relay `/interop` path, Nov-23 16:49). Open: #206, #205, #197, #175, #158.
+
+**Pages updated**:
+- [[moq-timestamp-properties]]: new bullet on the IETF 127 feedback.
+- [[moq-msf]]: known gap against transport-23 (#237).
+- [[interop-runner]]: Nov-24 is the Latest cut; Nov-23 → Prior, Nov-22 → Earlier.
+- [[discussions-2026-11]]: new top section *Activity (Nov 24)*.
+- [[index]], [[log]]: `last_updated` bumped.
+
+**Key findings**:
+- *Timestamps are heading for a simpler design.* The IETF 127 room pushed back on the compression features of the Frindell/Swett draft, and Curley's minimal draft is the obvious alternative. A common timestamp is what LOC and MSF players need, so the outcome matters for media.
+- *Draft-23 breaks MSF's catalog bootstrap text.* MSF-02 relies on Joining FETCH; it needs a revision to follow transport-23.
+- *Half the day's interop gain is a runner URL fix.* Twenty oracle-relay cells passed once #207 pointed them at the right path.
 
 # 2026-11-23 — moq-dev merges draft-23; 2027 interims scheduled
 

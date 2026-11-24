@@ -2,11 +2,20 @@
 title: "Discussions - November 2026"
 tags: [discussions, slack, github]
 date: 2026-11-01
-last_updated: 2026-11-23
+last_updated: 2026-11-24
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during November 2026. The late-October run-up lives in [[discussions-2026-10]].
+
+# Activity (Nov 24): timestamp drafts judged too complex; Oracle relay fix lifts interop
+
+**The one live discussion was about timestamps.** No draft or WG-repo merge, and the mailing list was silent.
+
+- **What IETF 127 said about the timestamp drafts.** Giovanni Marzot asked on `#moq` (Nov-23) why [[moq-timestamp-properties|`draft-frindell-moq-timestamp`]] met objections at the end of Friday's session. [[alan-frindell|Frindell]] listed them: the compression features are unnecessary, TIMESCALE could be fixed microseconds ([[cullen-jennings|Jennings]]), CLOCK_ID is questionable, and timestamps may be an application matter. He wants to keep the compression. [[luke-curley|Curley]] pointed to his simpler [[moq-timestamp|TIMESCALE + TIMESTAMP draft]] and suggested a "Group ID + Object ID is the timestamp" track property. [[lorenzo-miniero|Miniero]] noted that a 90 kHz timescale suits 29.97 fps video. This matters for media: a common timestamp encoding is what LOC, CMSF and MSF would build on.
+- **MSF lags transport-23.** New [msf#237](https://github.com/moq-wg/msf/issues/237) points out that the catalog section still requires a Joining FETCH, which -23 removed. See [[moq-msf]].
+- **Interop: 52.6%** (Nov-24), up from 50.0%, because runner [#207](https://github.com/englishm/moq-interop-runner/pull/207) fixed the Oracle relay URL. See [[interop-runner]].
+- **[[moq-dev]]**: 52 more merges, no tag. Mostly moq-lite (lite-07) breaking changes to live joins and Max Age ([#9409](https://github.com/moq-dev/moq/pull/9409), +12.3k/−7.9k).
 
 # Activity (Nov 23): moq-dev merges draft-23; first 2027 interims scheduled
 
