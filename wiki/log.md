@@ -2,11 +2,49 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-11-24
+last_updated: 2026-11-27
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-11-27 — IETF 127 minutes; Nov-30 agenda; draft-20 consensus call
+
+**TL;DR**:
+- IETF 127 minutes: moq-uri poll 25–0; LOCMAF adoption paused (5/21/11 poll); draft-24 for January; European interim Feb 8–11.
+- Duke's draft-20 consensus call (issues by Dec 8); Nov-30 interim agenda; MPEG invites MOQ to a Dec 14–18 CMAF/LOCMAF meeting.
+- **Implementations**: moq-dev 175 merges, no tag (vendored Opus PLC #9578 +38.6k; lite-07 drops FETCH #9687). moqtail #512. Rest quiet.
+- **Interop**: Nov-27 = 406/294/50 of 757 (53.6%), +1.0 pt vs Nov-24; matrix −7 cells (#208).
+
+**Operation**: Update (manual; window Nov-24 09:30 UTC → Nov-27 13:50 UTC; no nightly entry exists for Nov-25 → 27)
+**Sources**:
+- Slack: **checked**, Nov-24 09:30 UTC → Nov-27, all six channels plus `in:#moq is:thread after:2026-11-23`. The only activity is new replies in the timestamp thread (Einarsson Nov-24 and Nov-26, Begen and Riedl Nov-25, Swett Nov-25). The other channels were quiet.
+- IETF Datatracker: `minutes-127-moq-01` (Nov-25), `agenda-interim-2026-moq-31-moq-01` + chair slides (Nov-25), new **`draft-sharma-moq-trace-context-00`** (Nov-25). No WG draft revised.
+- Mailing list: Westerlund *"Joint ISOBMFF/CMAF meeting…"* and *"Draft Minutes for IETF 127"* (Nov-24); Frindell *"Draft Agenda for 11/30 Virtual Interim"*, Duke *"Draft-20 diff consensus call"*, Sharma *"New draft: Tracing MoQ requests across relays"* (Nov-25).
+- GitHub `moq-wg`: no PR or merge. msf #237 (Nov-23) is the only new issue.
+- GitHub implementations:
+  - **moq-dev/moq**: 175 merges, **no tag** after v0.17.18 (Nov-23). Largest: [#9578](https://github.com/moq-dev/moq/pull/9578) concealing SILK/hybrid Opus losses with a vendored, fixed Opus (`moq-opus`, +38,621/−257), [#9675](https://github.com/moq-dev/moq/pull/9675) `rs/kio` moved out to `kixel-ai/kio` (−17.7k), [#9720](https://github.com/moq-dev/moq/pull/9720) lite-07 renames Instance → Identity, [#9687](https://github.com/moq-dev/moq/pull/9687) **lite-07 removes FETCH and serves fetches via bounded SUBSCRIBE**, [#9686](https://github.com/moq-dev/moq/pull/9686) lite-07 starts settle via GROUP_END/SUBSCRIBE_DROP, [#9733](https://github.com/moq-dev/moq/pull/9733) metadata subscriptions on lite-07, [#9553](https://github.com/moq-dev/moq/pull/9553) hang raw/cts decoders "before 0.22", [#9561](https://github.com/moq-dev/moq/pull/9561) audio groups span 100 ms, [#9700](https://github.com/moq-dev/moq/pull/9700) HLS/DASH conformance fixes, [#9518](https://github.com/moq-dev/moq/pull/9518) WebTransport close ends streams before its capsule.
+  - **moqtail**: [#512](https://github.com/moqtail/moqtail/pull/512) writes the properties field the subgroup header promises (Nov-26). PQCrypta filed [#508](https://github.com/moqtail/moqtail/issues/508)–[#510](https://github.com/moqtail/moqtail/issues/510) (Nov-26). Open: #511 (SSTS backpressure), #513.
+  - **cloudflare/moq-rs**: new issue [#318](https://github.com/cloudflare/moq-rs/issues/318) (PQCrypta, Nov-27): the moq-ng relay at draft-23 passes 16/19 checks, but three cases don't close the session as -23 requires. No merges.
+  - **Eyevinn**: moqlivemock issues [#179](https://github.com/Eyevinn/moqlivemock/issues/179) (SVTA2053 ad signaling) and [#180](https://github.com/Eyevinn/moqlivemock/issues/180) (MSF-02) from avelad (Nov-24). warp-player merged two dependabot bumps (#219, #220). moqtransport flat.
+  - google/quiche moqt, moq-js, birneee: no activity.
+- Interop runner: [Nov-25](https://englishm.github.io/moq-interop-runner/results/2026-11-25_001539/report.html) 402/298/50/7 of 757 (53.1%); [Nov-26](https://englishm.github.io/moq-interop-runner/results/2026-11-26_001504/report.html) 396/300/52/9 (52.3%); [Nov-27](https://englishm.github.io/moq-interop-runner/results/2026-11-27_001529/report.html) 406/294/50/7 (53.6%), 21×20, target draft-18. Merged since #207: [#208](https://github.com/englishm/moq-interop-runner/pull/208), [#206](https://github.com/englishm/moq-interop-runner/pull/206), [#205](https://github.com/englishm/moq-interop-runner/pull/205) (all Nov-24). Open: #209, #197, #175, #158.
+
+**Pages updated**:
+- [[interim-meetings]]: IETF 127 marked held with outcomes; rows for interim-2026-moq-31 (Nov-30, agenda) and Dec-14; February interim corrected to the European hybrid, Feb 8–11.
+- [[moq-transport]]: Recent Highlights bullet for the draft-20 consensus call and the draft-24 January target.
+- [[moq-locmaf]]: IETF 127 polls and the MPEG joint meeting.
+- [[moq-discovery]]: adoption poll 25–0 and adoption call; stale "no WG call" line fixed.
+- [[moq-c4m]]: new *IETF 127 decisions* section.
+- [[moq-timestamp-properties]]: thread continuation and the minutes' action item.
+- [[interop-runner]]: Nov-27 is the Latest cut; Nov-24 → Prior, Nov-23 → Earlier.
+- [[discussions-2026-11]]: new top section *Activity (Nov 25–27)*. [[index]]: trace-context added to the uncovered-drafts list.
+- [[log]]: this entry.
+
+**Key findings**:
+- *LOCMAF's venue question is now an MPEG meeting.* The IETF 127 room showed few willing contributors either in IETF or in MPEG, and the chairs paused adoption. MPEG's mid-December joint meeting is where the next step will be set.
+- *The WG is locking in what it has.* A consensus call on -20, a January -24, and an interim agenda that asks for real use cases before adding options all point toward narrowing scope.
+- *An independent draft-23 conformance tester is filing precise bugs.* PQCrypta's reports (moqtail, moq-ng, MSF) add a third source of conformance checks alongside afrind's suite and the moq-web e2e matrix.
 
 # 2026-11-24 — timestamp-draft feedback; Oracle relay fix lifts interop
 

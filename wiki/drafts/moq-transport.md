@@ -2,7 +2,7 @@
 title: "Media over QUIC Transport (MOQT)"
 tags: [draft, transport, core]
 date: 2026-04-13
-last_updated: 2026-11-22
+last_updated: 2026-11-27
 status: current
 draft_version: 23
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
@@ -213,6 +213,7 @@ Significant changes from draft-16:
 
 Day-by-day WG/PR activity lives in [[log|the wiki log]]; this section keeps only durable milestones.
 
+- **Post-IETF 127 plan: consensus on -20, then -24 in January.** [[martin-duke|Duke]] opened a consensus call on all changes from draft-19 to draft-20 (Nov-25); issues must be filed by **2026-12-08**. The [IETF 127 minutes](https://datatracker.ietf.org/meeting/127/materials/minutes-127-moq-01) target **draft-24 in January**, before the Feb 8–11 European interim. Interop pass rates for draft-22 were reported across 16 implementations.
 - **draft-23 published at the IETF 127 deadline (2026-11-02).** It folds in the Seattle and Oct-26 interim decisions: `PAUSED`, the Gone state, count-encoded `FILL_PARAMETERS`, a varint control-message length, overlapping namespace subscriptions and REQUEST_ERROR Error Details with REDIRECT. **draft-18 + draft-22 stay the interop targets**, likely until about January. See *draft-23* above.
 - **Post-Seattle (Oct 16–18, 2026): draft-22 stays the interop target, and the draft-23 queue fills.**
   - [[alan-frindell|afrind]] said on Slack that *"22 is the target until likely ~January."*

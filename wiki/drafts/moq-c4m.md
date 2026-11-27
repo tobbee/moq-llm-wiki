@@ -2,7 +2,7 @@
 title: "Authorization scheme for MOQT using Common Access Tokens (C4M)"
 tags: [draft, security, authentication, wg-document]
 date: 2026-06-19
-last_updated: 2026-11-03
+last_updated: 2026-11-27
 status: current
 draft_version: "02"
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-c4m/"
@@ -43,6 +43,13 @@ C4M defines how a **Common Access Token (CAT)** — the CTA WAVE **CTA-5007-B** 
 - References were updated to moq-transport-22 and composite-claims-03 ([#55](https://github.com/moq-wg/CAT-4-MOQT/pull/55)).
 
 Suhas, Lemmons and Law have asked for 30 minutes at IETF 127 (20 to present, 10 to discuss).
+
+# IETF 127 decisions (2026-11)
+
+[IETF 127 minutes](https://datatracker.ietf.org/meeting/127/materials/minutes-127-moq-01):
+- C4M will require support for **both** JSON Key Thumbprint (JKT) and COSE Key Thumbprint (CKT).
+- A REQUEST_UPDATE that changes authorization parameters or broadens scope **must not be coalesced**.
+- Tokens authorize actions regardless of connection direction ("directionless SETUP"), which simplifies relay-to-relay auth. URLs use Base64URL encoding.
 
 # Section structure (-01)
 

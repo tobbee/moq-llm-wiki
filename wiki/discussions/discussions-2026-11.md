@@ -2,11 +2,24 @@
 title: "Discussions - November 2026"
 tags: [discussions, slack, github]
 date: 2026-11-01
-last_updated: 2026-11-24
+last_updated: 2026-11-27
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during November 2026. The late-October run-up lives in [[discussions-2026-10]].
+
+# Activity (Nov 25–27): IETF 127 minutes; Nov-30 interim agenda; draft-20 consensus call; MPEG invites MOQ
+
+**The WG moved from meeting to follow-through.** No draft was revised and the moq-wg repos merged nothing, but the chairs posted the minutes, an agenda and a consensus call.
+
+- **[IETF 127 minutes](https://datatracker.ietf.org/meeting/127/materials/minutes-127-moq-01)** ([[magnus-westerlund|Westerlund]], Nov-24). Main outcomes: moq-uri adoption poll **25–0** (formal call now on the list, see [[moq-discovery]]); [[moq-locmaf|LOCMAF]] polls showed little contributor interest (5 yes / 21 no / 11 no opinion) and adoption is paused while the chairs weigh MPEG's liaison; [[moq-c4m|C4M]] will require both JKT and CKT thumbprints; SSTS renames its set parameter to *Track Set*; transport **draft-24 targeted for January**, before a **hybrid European interim Feb 8–11** (two days interop, two days issues). Action items: Frindell/Swett to simplify the timestamp draft; [[mike-english|English]] to extend the runner to CMSF/MSF.
+- **Draft-20 consensus call.** [[martin-duke|Duke]] (Nov-25) opened a consensus call on every change from transport -19 to -20. Issues must be filed by **Dec 8**. See [[moq-transport]].
+- **Nov-30 interim agenda** (Frindell/Swett, Nov-25) asks for *non-hypothetical use cases*: per-object flags on subgroup objects (#2067), MTI Track Properties and early delivery (#1984), at most one concurrent fill fetch (#2069), LOCATION_FILTER in FILL_PARAMS (#2076). See [[interim-meetings]].
+- **MPEG invites MOQ.** Cyril Concolato's open MPEG File Format/CMAF meeting on how MOQT and LOCMAF affect ISOBMFF and CMAF, Dec 14–18 (16:00 UTC, date TBD), forwarded by Westerlund on Nov-24. This is the next step for LOCMAF's venue question.
+- **Timestamp thread continued** on Slack: Ian Swett ("everyone wanted fewer params, but not the same ones"); [[tobbe-einarsson|Torbjörn Einarsson]] on per-track timescales (59.94 fps, 48 kHz audio) and how LOCMAF's in-group timestamp compression relates. See [[moq-timestamp-properties]].
+- **New individual draft**: `draft-sharma-moq-trace-context-00` ([[aman-sharma|Aman Sharma]], Nov-25) carries Trace Context on SUBSCRIBE and FETCH so subscriber, relays and publisher logs can be joined per request.
+- **A draft-23 conformance tester appears.** GitHub user PQCrypta, which tests its own MOQT stack, filed spec-conformance reports against moqtail (session not closed on violations, a FILL_PARAMETERS count-in-length bug, IPv6 client), against Cloudflare's moq-ng relay (three draft-23 close cases; 16/19 checks passed), and msf#237 on Nov-23.
+- **Interop**: 53.6% on Nov-27 (757 cells; aiomoqt dropped draft-14). See [[interop-runner]].
 
 # Activity (Nov 24): timestamp drafts judged too complex; Oracle relay fix lifts interop
 
