@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-11-27
+last_updated: 2026-11-29
 status: current
 updated: 2026-11-27
 ---
@@ -32,7 +32,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-lite]] | draft-06 | Individual (**-06 2026-09-24**) | Simplified transport protocol by Luke Curley; moq-dev code already references `lite-07` |
 | [[moq-cluster]] | draft-01 | Individual (**-01 2026-09-21**) | MoQ Cluster Extension — relay-mesh Hop-ID path vector + accumulated route cost (loop detection, lowest-cost routing); implemented over moq-transport in moq-dev PR #2629 ([[luke-curley\|Luke Curley]]) |
 | [[moq-hang]] | draft-03 | Individual (**-03 2026-09-24**) | Media over QUIC - Hang — real-time conferencing profile on moq-lite (rooms/participants/tracks; intended home for recording/DVR) ([[luke-curley\|Luke Curley]]) |
-| [[moq-timestamp]] | draft-01 | Individual (**-01 2026-08-04**) | MoQ Object Timestamp Extension — transport-level Timescale/Timestamp (now framed on the LOC-registered properties) for age-based relay decisions ([[luke-curley\|Luke Curley]]) |
+| [[moq-timestamp]] | draft-01 | Individual (**-01 2026-08-04**) | MoQ Object Timestamp Extension — transport-level Timescale/Timestamp (framed on the LOC-registered properties) for age-based relay decisions; the unpublished editor's copy (*MoQ ID Timestamps*) carries decode time in Group/Object IDs, implemented in [[moq-dev]] ([[luke-curley\|Luke Curley]]) |
 | [[moq-timestamp-properties]] | draft-01 | Individual (**-01 2026-11-02**) | Timestamp Properties for MOQT — a richer, property-only timestamp set (TIMESCALE/CLOCK_ID/TIMESTAMP_ORIGIN/TIMESTAMP_MAPPING track props + OBJECT_TIMESTAMP) with origin/delta compression; Oct-6 list discussion framed it as the **foundational property layer** others (incl. [[moq-tempo]], [[moq-end-to-end-delivery-timeout]]) build on, alongside [[moq-timestamp]] ([[alan-frindell\|Alan Frindell]] + [[ian-swett\|Ian Swett]]) |
 | [[moq-end-to-end-delivery-timeout]] | draft-00 | Individual (**NEW 2026-10-06**) | End-to-End Delivery Timeouts for MOQT — a source-anchored object deadline (setup option + END_TO_END_OBJECT_DELIVERY_TIMEOUT parameter) so total age is bounded across relays instead of resetting each hop; builds on the timestamp drafts ([[aman-sharma\|Aman Sharma]]) |
 | [[moq-subscription-flow-control]] | draft-00 | Individual (**NEW 2026-10-07**) | Subscription Flow Control Extension for MOQT — subscription-level flow control (SUBSCRIPTION_FLOW_CONTROL setup option, MAX_SUB_STREAMS/MAX_SUB_BYTES limits, SUB_FLOW_CONTROL_UPDATE credit grants, SUB_STREAMS_BLOCKED/SUB_BYTES_BLOCKED signals) bounding total streams/bytes per subscription beyond QUIC's per-stream/per-session flow control ([[alan-frindell\|Alan Frindell]] + [[ian-swett\|Ian Swett]]) |

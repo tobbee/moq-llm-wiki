@@ -2,11 +2,20 @@
 title: "Discussions - November 2026"
 tags: [discussions, slack, github]
 date: 2026-11-01
-last_updated: 2026-11-27
+last_updated: 2026-11-29
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during November 2026. The late-October run-up lives in [[discussions-2026-10]].
+
+# Activity (Nov 28–29): quiet weekend; moq-dev moves timestamps into Object IDs
+
+**Nothing moved on the spec side.** Slack (all six channels) was silent, no draft was revised, the moq-wg repos had no new issue, PR or merge, and the only list message was the weekly GitHub digest, whose items all predate Nov-27. The Nov-30 virtual interim (agenda in the section below) is tomorrow.
+
+- **[[moq-dev]] implements "Group ID + Object ID is the timestamp".** [[luke-curley|Curley]] suggested this after IETF 127, and the editor's copy of [[moq-timestamp|`draft-lcurley-moq-timestamp`]] (unpublished -03, now titled *MoQ ID Timestamps*) specifies it. On a draft-23 track that declares `ID_TIMESCALE`, the Group ID is the group's start time and each Object ID is a decode-time offset. A `TIMESTAMP_TIE` property separates frames that share a timestamp. moq-dev merged it in [#9794](https://github.com/moq-dev/moq/pull/9794) (Nov-28), then [#9848](https://github.com/moq-dev/moq/pull/9848) (Nov-29) made every group start from its frame 0. For media: B-frame streams stamp decode time in the transport and keep the presentation offset in the container, and a group's timestamps may not decrease. With no per-object timestamp bytes in the common case, Curley's draft is now even further from Frindell/Swett's [[moq-timestamp-properties|property draft]], which IETF 127 asked to simplify.
+- **moq-dev's pre-0.22 cut continues**: about 150 merges and no tag after v0.17.18. Besides the timestamp work: per-range priority and order on lite-07 ([#9719](https://github.com/moq-dev/moq/pull/9719)), metadata subscriptions forwarded by relays ([#9758](https://github.com/moq-dev/moq/pull/9758), [#9793](https://github.com/moq-dev/moq/pull/9793)), a failed group becomes a gap that readers skip ([#9847](https://github.com/moq-dev/moq/pull/9847)), `moq-pattern` deleted ([#9800](https://github.com/moq-dev/moq/pull/9800)), catalog identity removed ([#9807](https://github.com/moq-dev/moq/pull/9807)), Android MediaCodec in moq-ffi ([#9908](https://github.com/moq-dev/moq/pull/9908)), and Kotlin packages on maven.moq.dev ([#9905](https://github.com/moq-dev/moq/pull/9905)).
+- **[[moqtail]]** merged [#513](https://github.com/moqtail/moqtail/pull/513), which frees muxed samples in the JS client once their segment is out. The SSTS backpressure PR [#511](https://github.com/moqtail/moqtail/pull/511) is still open.
+- **Interop: 53.8%** on Nov-29 (407/293/50/7 of 757), +0.2 pt vs Nov-27, with no runner merge. See [[interop-runner]].
 
 # Activity (Nov 25–27): IETF 127 minutes; Nov-30 interim agenda; draft-20 consensus call; MPEG invites MOQ
 

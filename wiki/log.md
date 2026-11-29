@@ -2,11 +2,45 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-11-27
+last_updated: 2026-11-29
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-11-29 — quiet weekend; moq-dev puts timestamps in Object IDs
+
+**TL;DR**:
+- No spec movement: Slack silent, no draft or moq-wg merge; only the weekly digest (pre-window items). Nov-30 interim next.
+- moq-dev ships the timestamp editor's copy: draft-23 Object IDs are decode-time offsets from the Group ID (#9794, #9848).
+- **Implementations**: moq-dev ~150 merges, no tag (#9848 +9.7k/−10.7k, #9719 +9.5k/−3.1k). moqtail #513. Rest quiet.
+- **Interop**: Nov-29 = 407/293/50 of 757 (53.8%), +0.2 pt vs Nov-27; no runner merge since #208.
+
+**Operation**: Update (manual; window Nov-27 13:50 UTC → Nov-29 17:35 UTC)
+**Sources**:
+- Slack: **checked**, Nov-27 13:50 UTC → Nov-29, all six channels plus `in:#moq is:thread after:2026-11-26`. No messages and no new thread replies.
+- IETF Datatracker: no new or revised draft (newest is still `draft-sharma-moq-trace-context-00`, Nov-25). Nothing new on the interim-2026-moq-31 materials page.
+- Mailing list: only the weekly GitHub digest (Nov-29). Its items (moq-transport #1999 comments, #2065 "addressed comments", msf #237) all predate this window.
+- GitHub `moq-wg`: no issue, PR or commit in any repo.
+- GitHub implementations:
+  - **moq-dev/moq**: 150 merges (+85.5k/−40.9k), **no tag** after v0.17.18. Largest: [#9794](https://github.com/moq-dev/moq/pull/9794) moq-timestamp-03 Object IDs and monotonic lite-07 timestamps (+5,380/−1,288), [#9848](https://github.com/moq-dev/moq/pull/9848) groups keyed by and created from frame 0 (+9,657/−10,671), [#9719](https://github.com/moq-dev/moq/pull/9719) per-range priority, order and judged OLD drops on lite-07 (+9,484/−3,119), [#9770](https://github.com/moq-dev/moq/pull/9770) kio moved back into `rs/kio` (+21.8k), [#9800](https://github.com/moq-dev/moq/pull/9800) `moq-pattern` deleted (−9.0k), [#9758](https://github.com/moq-dev/moq/pull/9758)/[#9793](https://github.com/moq-dev/moq/pull/9793) metadata subscriptions, [#9847](https://github.com/moq-dev/moq/pull/9847) a failed group is a gap readers skip, [#9883](https://github.com/moq-dev/moq/pull/9883) lite-07 resets decreasing timestamps with TIMESTAMP_MISMATCH, [#9807](https://github.com/moq-dev/moq/pull/9807) identity removed from `hang::catalog`, [#9908](https://github.com/moq-dev/moq/pull/9908) Android MediaCodec in moq-ffi, [#9905](https://github.com/moq-dev/moq/pull/9905) Kotlin on maven.moq.dev. Many `!` merges close pre-0.22 API leaks.
+  - **moqtail**: [#513](https://github.com/moqtail/moqtail/pull/513) frees muxed samples in the JS client once their segment is out (Nov-27 16:06). #511 (SSTS backpressure) updated Nov-28, still open.
+  - cloudflare/moq-rs (#318 filed Nov-27 13:27, logged last entry), google/quiche moqt, moq-js, birneee, moqlivemock, warp-player, moqtransport: no activity.
+- Interop runner: [Nov-28](https://englishm.github.io/moq-interop-runner/results/2026-11-28_001444/report.html) 405/295/50/7 of 757 (53.5%); [Nov-29](https://englishm.github.io/moq-interop-runner/results/2026-11-29_001712/report.html) 407/293/50/7 (53.8%), 21×20, target draft-18, classification unchanged. `gh pr list --state merged`: newest is still #208 (Nov-24). Open: #209, #197, #175, #158.
+- MoQ Monthly: still #2 (May-31). Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-timestamp]]: new section on the editor's copy (*MoQ ID Timestamps*: `ID_TIMESCALE`, `TIMESTAMP_TIE`, decode time in IDs) and moq-dev's draft-23 implementation.
+- [[moq-timestamp-properties]]: the overlap and IETF 127 bullets now note Curley's redesign.
+- [[moq-dev]]: Recent Highlights bullet for timestamp-derived Object IDs and frame-0 groups.
+- [[interop-runner]]: Nov-29 is the Latest cut; Nov-27 → Prior, Nov-24 → Earlier.
+- [[discussions-2026-11]]: new top section *Activity (Nov 28–29)*. [[index]]: moq-timestamp row updated.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Curley answered the IETF 127 timestamp feedback in code first.* The editor's copy puts decode time in the Group and Object IDs, so the common case sends no per-object timestamp bytes. It is not on the Datatracker yet (still -01), so the WG has not seen it formally.
+- *Object IDs stop being frame counters on timed tracks.* Under this design an Object ID is a tick offset, and B-frame presentation offsets live in the container. Media formats that count frames by Object ID would need to change before interop with a moq-dev draft-23 publisher.
+- *A flat interop weekend.* Thirteen cells flipped across two nights with no runner change; the moqlivemock → oracle-relay (QUIC) cell went from pass to fail on Nov-29.
 
 # 2026-11-27 — IETF 127 minutes; Nov-30 agenda; draft-20 consensus call
 
