@@ -2,7 +2,7 @@
 title: "Media over QUIC Transport (MOQT)"
 tags: [draft, transport, core]
 date: 2026-04-13
-last_updated: 2026-11-27
+last_updated: 2026-12-01
 status: current
 draft_version: 23
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
@@ -34,6 +34,7 @@ MOQT is a publish/subscribe protocol that runs over QUIC and WebTransport. It le
 - **[[joining-fetch|fill fetch]]**: Fetch-formatted delivery of past Groups when joining a live Track, requested via the `FILL_PARAMETERS` subscription parameter. **Replaced Joining FETCH in draft-20** ([#1673](https://github.com/moq-wg/moq-transport/pull/1673)) — the Joining variant of FETCH and the "standalone" moniker no longer exist.
 - **[[qmux]]**: TCP fallback via QUIC multiplexing over TLS+TCP
 - **URI Scheme**: `moqt://` URI scheme with fragment identifier support (PR #1571)
+- **Session-level tracks (`.session`)**: a reserved namespace prefix (PR [#1562](https://github.com/moq-wg/moq-transport/pull/1562)) whose tracks are served by the MOQT stack, not the application, and describe the session they are requested on. Requests never leave the hop, so a relay cannot forward them upstream and answer about the wrong connection. Either peer may subscribe. Intended uses ([[alan-frindell|afrind]], Slack, Nov-30): sender bitrate/congestion estimates for ABR, per-session diagnostics, and any extension that streams data to its peer without a new message type. No auth is defined; being the authenticated peer is enough, and finer control is left to each extension.
 
 # Version history
 

@@ -2,11 +2,29 @@
 title: "Discussions - November 2026"
 tags: [discussions, slack, github]
 date: 2026-11-01
-last_updated: 2026-11-29
+last_updated: 2026-12-01
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during November 2026. The late-October run-up lives in [[discussions-2026-10]].
+
+# Activity (Nov 29–Dec 1): Nov-30 interim; London venue for February; `.session` explained
+
+**The Nov-30 virtual interim (interim-2026-moq-31) was the main event.** No draft was revised and nothing merged in the moq-wg repos. No minutes yet; the summary below comes from the slides, chatlog and GitHub.
+
+- **Nov-30 interim.** [[ian-swett|Swett]] and [[alan-frindell|Frindell]] walked through their homework list. On one active fill fetch per subscription ([#2069](https://github.com/moq-wg/moq-transport/pull/2069)), [[martin-duke|Duke]] said a single fill per SUBSCRIBE "cleans up the code substantially" and he would favour it unless someone shows a compelling counter-case. Swett: "let's not make it too complex". Removing LOCATION_FILTER from FILL_PARAMETERS ([#2076](https://github.com/moq-wg/moq-transport/pull/2076)) would leave one filter for fill and live. Duke noted on the PR that this breaks joins on tracks with non-increasing Group IDs. Other topics:
+  - Object Flags on subgroup objects ([#2067](https://github.com/moq-wg/moq-transport/pull/2067)).
+  - Three options for keeping objects of a track with Mandatory Track Properties away from an application that does not support them (for example FETCH objects delivered before FETCH_OK).
+  - Whether a REDIRECT may change the namespace or only the Connect URI ([#1999](https://github.com/moq-wg/moq-transport/issues/1999)). Frindell notes that the same name under a different URI is not necessarily the same track.
+  - Renaming "application-specific" code points to Private Use (#1828).
+  - A straw man for a moq-wg repo on applicability and manageability (#1683, #1692, #1693). [[cullen-jennings|Jennings]] argued some management and operations material belongs in the base draft.
+
+  See [[interim-meetings]].
+- **Transport PR follow-ups.** Swett split a **Gone (0x2) Object Status for subscriptions** out of #2067 as [#2077](https://github.com/moq-wg/moq-transport/pull/2077) (fixes #2034), so a subscription can signal Gone objects as FETCH already does. He and Frindell shelved OBJECT_STREAM ([#2068](https://github.com/moq-wg/moq-transport/pull/2068)): saving a byte or two is not worth the API complexity. He rebased #2033, #2069, #2070, #2076 and #1955 (OMIT_PAYLOAD) the same day.
+- **February interim is in London.** Duke (list, Nov-30): Akamai's London office, Feb 8–11, hosted by [[will-law|Will Law]]. Interop starts at 13:00 on Monday. [[aman-sharma|Aman Sharma]] asked about visa invitation letters on Slack, and Duke pointed him to Will.
+- **What `.session` namespaces are for.** Giovanni Marzot asked on `#moq`, and Frindell explained the session-level tracks: a reserved namespace that the MOQT stack serves on one hop only. It lets extensions such as ABR bitrate feedback or per-session diagnostics stream data to the peer without new message types. See [[moq-transport]].
+- **[[moq-dev]]**: 132 merges, no tag. The 0.22 API cut is close (kio published as 0.7.0, migration notes audited). Datagram tracks are now keyed by timestamp ([#9965](https://github.com/moq-dev/moq/pull/9965)).
+- **Interop: 52.8%** on Dec-01, −1.0 pt vs Nov-29, because the hosted quiche-moq WebTransport relay stopped passing. See [[interop-runner]].
 
 # Activity (Nov 28–29): quiet weekend; moq-dev moves timestamps into Object IDs
 

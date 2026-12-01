@@ -2,11 +2,44 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-11-29
+last_updated: 2026-12-01
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-01 — Nov-30 interim; February interim in London
+
+**TL;DR**:
+- Nov-30 interim: Duke favours one fill per SUBSCRIBE (#2069); Swett splits Gone status into #2077 and shelves #2068.
+- February interim set for Akamai London, Feb 8–11 (interop from 13:00 Monday). afrind explains `.session` tracks on Slack.
+- **Implementations**: moq-dev 132 merges, no tag, nearing the 0.22 cut (#10064 kio 0.7.0 +13.0k, #9965). Rest quiet.
+- **Interop**: Dec-01 = 400/297/50 of 757 (52.8%), −1.0 pt vs Nov-29; the quiche-moq WebTransport relay stopped passing.
+
+**Operation**: Update (manual; window Nov-29 17:35 UTC → Dec-01 08:42 UTC)
+**Sources**:
+- Slack: **checked**, Nov-29 17:35 UTC → Dec-01, all six channels plus `in:#moq is:thread after:2026-11-28`. `#moq`: Aman Sharma asked who issues visa letters for the Feb 8–11 London interim, and Duke said to ask Will (Nov-30). Giovanni Marzot asked about `.session` namespaces, and afrind replied in the thread (Nov-30). Other channels quiet.
+- IETF Datatracker: no new or revised draft. interim-2026-moq-31 materials: [issues/PRs slides](https://datatracker.ietf.org/meeting/interim-2026-moq-31/materials/slides-interim-2026-moq-31-sessa-moqt-issues-and-prs-1130-00), chair slides, [chatlog](https://datatracker.ietf.org/meeting/interim-2026-moq-31/materials/chatlog-interim-2026-moq-31-202611300930-00), bluesheets, recording. No minutes yet. interim-2026-moq-32 is on the datatracker for Dec-14.
+- Mailing list: Duke *"February Interim Details"* (Nov-30). Nothing else after the Nov-29 digest.
+- GitHub `moq-wg`: no merge and no new issue. moq-transport: Swett opened [#2077](https://github.com/moq-wg/moq-transport/pull/2077) (Gone Object Status for subscriptions, split from #2067, fixes #2034) and pushed new commits to #2067, #2069, #2070, #2076, #2033 and #1955 (Nov-30). He commented on [#2068](https://github.com/moq-wg/moq-transport/pull/2068) that OBJECT_STREAM is likely not worth doing. Duke commented on [#2076](https://github.com/moq-wg/moq-transport/pull/2076) that it breaks joins on non-increasing Group IDs. afrind commented on [#1999](https://github.com/moq-wg/moq-transport/issues/1999) about redirect scope. msf, loc, secure-objects, privacy-pass, cmsf, catalog-format: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 132 merges (+69.7k/−26.9k), **no tag** after v0.17.18. Largest: [#10064](https://github.com/moq-dev/moq/pull/10064) publishes kio 0.7.0 ahead of the 0.22.0 cut (+13,030/−1,859), [#10073](https://github.com/moq-dev/moq/pull/10073) audits the 0.22 migration notes (+6.4k), [#9961](https://github.com/moq-dev/moq/pull/9961) makes `track::Producer` append-only (+4,851/−1,864), [#9967](https://github.com/moq-dev/moq/pull/9967) moq-net writes take a Frame, [#9965](https://github.com/moq-dev/moq/pull/9965) keys datagram tracks by timestamp instead of sequence, [#9954](https://github.com/moq-dev/moq/pull/9954) treats lite-05/06 copies as untimed and deletes Rekey, [#9996](https://github.com/moq-dev/moq/pull/9996) first publishes moq-quic, moq-congestion and moq-opus as kuic, kongest and kopus, [#10075](https://github.com/moq-dev/moq/pull/10075) proves the lite-07 timestamp arithmetic.
+  - warp-player: two dependabot PRs opened (#221, #222). cloudflare/moq-rs, moq-js, moqtail, google/quiche moqt, birneee, moqlivemock, moqtransport: no activity.
+- Interop runner: [Nov-30](https://englishm.github.io/moq-interop-runner/results/2026-11-30_001718/report.html) 406/292/50/9 of 757 (53.6%); [Dec-01](https://englishm.github.io/moq-interop-runner/results/2026-12-01_002143/report.html) 400/297/50/10 (52.8%), 21×20, target draft-18, classification unchanged. The quiche-moq remote-WebTransport column went from 7 passing cells to 0, while its Docker cells held at 8. Merged: [#210](https://github.com/englishm/moq-interop-runner/pull/210) (stitcher-moq clients to the moq-relay 0.17.18 train, Nov-30 22:47 UTC). Open: #209, #197 (updated Nov-30), #175, #158.
+- MoQ Monthly: not re-checked (still #2 on Nov-29). Wiki repo issues: none open.
+
+**Pages updated**:
+- [[interim-meetings]]: interim-31 marked held, with the topics and chat positions; Dec-14 row named interim-2026-moq-32; February row gets the London venue and 13:00 interop start.
+- [[moq-transport]]: new Key Concepts bullet on session-level (`.session`) tracks.
+- [[moq-dev]]: timestamp highlight extended with timestamp-keyed datagram tracks and untimed lite-05/06 copies.
+- [[interop-runner]]: Dec-01 is the Latest cut; Nov-29 → Prior, Nov-27 → Earlier.
+- [[discussions-2026-11]]: new top section *Activity (Nov 29–Dec 1)*. [[index]]: `last_updated` bumped.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Fill fetch is heading for "one at a time".* The chairs and editors framed #2069 and #2076 as simplifications, and nobody at the interim offered a concrete use case for several concurrent fills. The open cost is joins on tracks whose Group IDs don't increase.
+- *Subscriptions are catching up with FETCH on object state.* #2077 lets a live subscription say an object is Gone, which a player or relay needs to tell a deliberate gap from loss.
+- *Most of the interop drop is one hosted endpoint.* All of quiche-moq's remote WebTransport cells failed or timed out on Dec-01, while its Docker cells were unchanged.
 
 # 2026-11-29 — quiet weekend; moq-dev puts timestamps in Object IDs
 
