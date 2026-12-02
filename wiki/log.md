@@ -2,11 +2,48 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-02 — LOCMAF -02; moq-operations repo opens
+
+**TL;DR**:
+- LOCMAF -02 (packaging 0.4, MSF -02 alignment). Frindell opens moq-wg/moq-operations; MTI properties stay with text fixes (#2078).
+- Slack: afrind asks whether subscriptions spawned under an expired PUB_NS/SUB_TRACKS token must end; Sharma argues they should.
+- **Implementations**: moq-dev 69 merges (+25.7k/−113.3k, codecs moved to kodecs), no relay tag; moqlivemock v0.20.1, warp-player v0.18.1.
+- **Interop**: Dec-02 = 391/303/50 of 757 (51.7%), −0.9 pt vs Dec-01; remote flips (oracle, moqtail, red5); quiche-moq WT still 0.
+
+**Operation**: Update (manual; window Dec-01 08:42 UTC → Dec-02 12:10 UTC)
+**Sources**:
+- Slack: **checked**, Dec-01 08:42 UTC → Dec-02, all six channels plus `in:#moq is:thread after:2026-11-30`. `#moq`: Einarsson announced LOCMAF -02 and plans for MPEG's Dec-16 file-format meeting (Dec-01). afrind asked the auth design team whether subscriptions spawned under an expired PUBLISH_NAMESPACE or SUBSCRIBE_TRACKS must be ended; 11 replies with Aman Sharma (Dec-01/02). Marzot found the interim-31 recording on YouTube. Other channels quiet.
+- IETF Datatracker: [`draft-einarsson-moq-locmaf-02`](https://datatracker.ietf.org/doc/draft-einarsson-moq-locmaf/) (Dec-01 09:43 UTC, 46 pp). interim-31 recording and chatlog posted; no minutes yet.
+- Mailing list: Frindell *"moq-operations repo"* (Dec-01). Nothing else after Duke's Nov-30 February interim mail.
+- GitHub `moq-wg`: no merge. moq-transport: afrind opened [#2078](https://github.com/moq-wg/moq-transport/pull/2078) (a Setup Option per Mandatory Track Property; MUST refuse) and [#2079](https://github.com/moq-wg/moq-transport/pull/2079) (rename to UNSUPPORTED_MANDATORY_TRACK_PROPERTY), updated [#2005](https://github.com/moq-wg/moq-transport/pull/2005), recorded the Nov-30 MTP decision on #1984, moved #1692/#1693 to moq-operations and parked #1683 and #1939. Comments on #1999 and #2052 (Jennings: REDIRECT to a hostname, not a URI), #2059 (INCLUDE_PROPERTIES=0 rule; Simon wants it per publisher) and #2075 (Zanaty). cmsf: Einarsson opened [#30](https://github.com/moq-wg/cmsf/pull/30) (MSF -02 references without LOCMAF) and [#31](https://github.com/moq-wg/cmsf/pull/31) (DASH-IF Clear Key system ID) and updated #27. msf, loc, secure-objects, privacy-pass, catalog-format: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 69 merges (+25,706/−113,305). Releases moq-cli v0.14.19, moq-ffi v0.4.29, libmoq v0.6.28, obs-moq v0.6.28 (Dec-01 ~19:20–19:57 UTC); no moq-relay tag after v0.17.18. Codec and ingest crates moved to moq-dev/kodecs: [#10050](https://github.com/moq-dev/moq/pull/10050) Opus (−38.9k), [#10055](https://github.com/moq-dev/moq/pull/10055) NVENC (−32.7k), [#10053](https://github.com/moq-dev/moq/pull/10053) RTMP (−14.1k), [#10052](https://github.com/moq-dev/moq/pull/10052) V4L, [#10054](https://github.com/moq-dev/moq/pull/10054) H.264 parsing. Also [#9969](https://github.com/moq-dev/moq/pull/9969) reconciles the net/clock APIs before 0.22 (+5,389/−3,554), [#10112](https://github.com/moq-dev/moq/pull/10112) permanent skip vs retryable abort instead of per-group error codes, [#10138](https://github.com/moq-dev/moq/pull/10138) splits lite-07 SUBSCRIBE_DROP into DROP/SKIP/OLD, [#10130](https://github.com/moq-dev/moq/pull/10130) session liveness from idle timeout and PING, [#9817](https://github.com/moq-dev/moq/pull/9817) adds the `draft-lcurley-moq-socket` source (not on the datatracker).
+  - **Eyevinn/moqlivemock**: v0.20.0 (MSF draft-02 catalogs [#182](https://github.com/Eyevinn/moqlivemock/pull/182), LOCMAF 0.4 [#181](https://github.com/Eyevinn/moqlivemock/pull/181)) and v0.20.1 (DASH-IF Clear Key system ID [#185](https://github.com/Eyevinn/moqlivemock/pull/185), [#184](https://github.com/Eyevinn/moqlivemock/pull/184)). **Eyevinn/warp-player**: v0.18.0 ([#227](https://github.com/Eyevinn/warp-player/pull/227), [#223](https://github.com/Eyevinn/warp-player/pull/223), [#224](https://github.com/Eyevinn/warp-player/pull/224), [#225](https://github.com/Eyevinn/warp-player/pull/225)) and v0.18.1 ([#230](https://github.com/Eyevinn/warp-player/pull/230)). Eyevinn/locmaf v0.3.0.
+  - cloudflare/moq-rs: [#319](https://github.com/cloudflare/moq-rs/pull/319) priority-inversion fix for Quinn (open). moqtail: #511 SSTS backpressure (open), a dependabot PR. moq-js, google/quiche moqt, birneee, moqtransport: no activity.
+- Interop runner: [Dec-02](https://englishm.github.io/moq-interop-runner/results/2026-12-02_001911/report.html) 391/303/50/13 of 757 (51.7%), 21×20, target draft-18, classification unchanged. 15 flips, all on remote endpoints. No runner merge since #210 (Nov-30). New open PR [#211](https://github.com/englishm/moq-interop-runner/pull/211) registers moq-wasm (client and relay).
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-locmaf]]: -02 in the header, Status, implementation reports (Eyevinn at 0.4) and Recent Highlights (8 bullets); MPEG meeting date set to Dec-16; CMSF #27 described as still open, with #30 as the alternative.
+- [[moq-cmsf]]: #27 marked pending, #30 noted; new paragraph on the Clear Key system ID (#31).
+- [[moq-transport]]: Mandatory Track Properties bullet records the Nov-30 decision and #2078/#2005/#2079/#2059.
+- [[moqlivemock]]: Latest tag and packaging lines; new top highlight for v0.20.0/v0.20.1. [[warp-player]]: v0.18.0/v0.18.1 in Status.
+- [[moq-dev]]: Rust Packages notes the move of codec crates to moq-dev/kodecs.
+- [[interop-runner]]: Dec-02 is the Latest cut; Dec-01 → Prior, Nov-29 → Earlier.
+- [[interim-meetings]]: interim-31 row gets the follow-up outcomes and the recording link.
+- [[discussions-2026-12]]: **new page**, first section *Activity (Dec 1–2)*. [[index]]: LOCMAF row and the new digest.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Mandatory Track Properties survived.* afrind's IETF 127 deadline passed with Simon's redundant-publishers example on the table, and the WG kept the wire unchanged. The remaining work is editorial: declare support with a Setup Option and refuse otherwise.
+- *Auth expiry is the next auth-design question.* A PUBLISH_NAMESPACE token can expire while subscriptions it enabled are still flowing, and the spec does not say whether the relay must end them.
+- *LOCMAF 0.4 splits the implementations for now.* Eyevinn is at 0.4; Shaka, moq-playa and moqtail are at 0.3, and Shaka skips other versions.
 
 # 2026-12-01 — Nov-30 interim; February interim in London
 

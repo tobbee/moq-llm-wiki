@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 status: current
 updated: 2026-11-27
 ---
@@ -47,7 +47,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-mmt]] | draft-03 | Individual (**-03 2026-11-20**) | MPEG Media Transport (MMT) Packaging for Media over QUIC — maps MMTP packets → MoQ Objects, MPU boundaries → Groups, with S-TSID↔catalog conversion to bridge ATSC 3.0 / ARIB STD-B60 broadcast without transcoding; **-03 revised post-IETF 127** (Omar Ramadan, Blockcast) |
 | [[moq-fec]] | draft-01 → split | Individual (**spinouts → -01 2026-11-20**: fec-core / fec-block-codes / fec-catalog / fec-multicast; base fec-01 2026-10-28) | Forward Error Correction for Media over QUIC — catalog-signaled repair tracks + repair-object formats; **RaptorQ (RFC 6330)** MTI with an algorithm registry, ISO/IEC 23008-1 (MMT) block profile, ATSC 3.0 / ARIB STD-B60 compatible; the core/block-codes/catalog/multicast split revised to **-01 post-IETF 127** (Omar Ramadan, Blockcast) |
 | [[moq-multicast]] | draft-03 | Individual (**-03 2026-11-20**) | Multicast Delivery and Endpoint Discovery for MoQ — MMTP packets uniformly over native SSM / AMT / broadcast, catalog-based endpoint discovery, `bc-provenance` per-group signed-digest auth securing an integrity-unprotected UDP multicast channel; **-03 revised post-IETF 127** (Omar Ramadan, Blockcast) |
-| [[moq-locmaf]] | draft-01 | Individual (**-01 2026-07-05**; WG adoption intended — **MPEG Systems reply liaison received 2026-11-04**, WG to decide IETF-vs-MPEG-vs-joint before an adoption call) | Low Overhead CMAF for Media over QUIC — [[tobbe-einarsson|Torbjörn Einarsson]] + Hugo Björs; major rewrite (canonical, no IANA), [Eyevinn/locmaf](https://github.com/Eyevinn/locmaf) ref impl |
+| [[moq-locmaf]] | draft-02 | Individual (**-02 2026-12-01**, packaging version 0.4; adoption paused after IETF 127 pending the MPEG discussion) | Low Overhead CMAF for Media over QUIC — [[tobbe-einarsson|Torbjörn Einarsson]] + Hugo Björs; -02 aligns with MSF -02 and adds `mfhd` sequence numbers, [Eyevinn/locmaf](https://github.com/Eyevinn/locmaf) ref impl |
 | [[moq-live-agent-interaction]] | draft-02 | Individual (**-02 2026-09-28**) | Live Agent Interaction over MoQ — real-time AI-agent/voice profile (turns→Groups, tokens→Objects; -02 adds per-action tool authorization); Yanmei Liu + Dapeng Liu (Alibaba) |
 | [[moq-feedback]] | draft-03 | Individual (**-03 2026-11-18**) | MoQ Feedback — receiver→sender delivery-quality reports via a per-Object "Feedback Track" (Multimodal Feedback/MMF); Yanmei Liu + Minghui Jiang (Alibaba) + Ronghua Wu (Ant Group) |
 | [[moq-mocha]] | draft-00 (×6) | Individual (**NEW 2026-07-06**) | MOCHA — "MoQ Open Communication & Hosting Architecture": a 6-part RTC suite (chat, meetings, identity, MLS keying, reactions, address book) over MoQT; Cullen Jennings + Suhas Nandakumar (Cisco) |
@@ -145,6 +145,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

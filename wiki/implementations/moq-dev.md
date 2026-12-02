@@ -2,7 +2,7 @@
 title: "moq-dev/moq (Luke Curley)"
 tags: [implementation, rust, typescript, moq-lite, hang]
 date: 2026-04-12
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 status: current
 ---
 
@@ -49,6 +49,7 @@ The project diverged from strict IETF WG spec compliance when Luke pursued his o
 - `moq-ffi` / `libmoq` — C FFI surface for Go/Swift/Kotlin bindings; the July 11–12 expansion added a group-FETCH API ([PR #2142](https://github.com/moq-dev/moq/pull/2142)), a reworked raw-track C ABI ([PR #2171](https://github.com/moq-dev/moq/pull/2171)), track-info accessors ([PR #2177](https://github.com/moq-dev/moq/pull/2177)), raw-frame timestamps + track datagrams ([PR #2174](https://github.com/moq-dev/moq/pull/2174) / [PR #2175](https://github.com/moq-dev/moq/pull/2175)), JSON tracks, and a Go-wrapper catch-up ([PR #2168](https://github.com/moq-dev/moq/pull/2168)); July 13 layered ergonomic per-language wrappers on top — Swift JSON wrappers with explicit snapshot mode ([PR #2236](https://github.com/moq-dev/moq/pull/2236)), Go raw-frame-timestamp writes ([PR #2230](https://github.com/moq-dev/moq/pull/2230)), a compile+test Kotlin `just kt check` ([PR #2227](https://github.com/moq-dev/moq/pull/2227)), and a **Python `moq-rs` 0.3.2** release with JSON stream wrappers ([PR #2214](https://github.com/moq-dev/moq/pull/2214))
 - `moq-video` — native capture/encode/decode; gained **PipeWire screen capture on Linux** ([PR #2238](https://github.com/moq-dev/moq/pull/2238), July 13) and **macOS window/app/system-audio capture + device enumeration** ([PR #2293](https://github.com/moq-dev/moq/pull/2293), July 16) as native capture sources alongside the browser paths, and now **adapts encoder bitrate to the congestion-control estimate** ([PR #2303](https://github.com/moq-dev/moq/pull/2303), July 16 — the first congestion-control → encoder link, implementing roadmap [issue #2283](https://github.com/moq-dev/moq/issues/2283))
 - `moq-audio` — native audio capture/encode/decode; a **July-24 audio push** added a **PCM codec** ([PR #2493](https://github.com/moq-dev/moq/pull/2493)), **Opus pre-skip + encoder-control propagation** ([PR #2492](https://github.com/moq-dev/moq/pull/2492)), a **bounded capture-buffer queue** ([PR #2487](https://github.com/moq-dev/moq/pull/2487)), and **capture-source enumeration on Linux/Windows** ([PR #2486](https://github.com/moq-dev/moq/pull/2486)); a plan to upstream the **iroh-live native media stack** (playback engine + echo cancellation, [issue #2478](https://github.com/moq-dev/moq/issues/2478)/[#2481](https://github.com/moq-dev/moq/issues/2481)) is in flight
+- **Codec crates split out to [moq-dev/kodecs](https://github.com/moq-dev/kodecs)** (Dec-01, ahead of 0.22): the Opus codec (`kopus` → `kodecs-opus`, [#10050](https://github.com/moq-dev/moq/pull/10050)), NVENC ([#10055](https://github.com/moq-dev/moq/pull/10055)), V4L capture ([#10052](https://github.com/moq-dev/moq/pull/10052)) and the vendored RTMP module ([#10053](https://github.com/moq-dev/moq/pull/10053)) now live in a separate repo that this one depends on, and H.264 parsing uses `kodecs-h264` ([#10054](https://github.com/moq-dev/moq/pull/10054)). Together they removed about 97k lines from this repo.
 
 # TypeScript Packages (js/)
 

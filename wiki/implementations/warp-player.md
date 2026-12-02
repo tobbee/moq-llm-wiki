@@ -2,7 +2,7 @@
 title: "warp-player (Eyevinn)"
 tags: [implementation, typescript, player, eyevinn, cmsf]
 date: 2026-08-22
-last_updated: 2026-11-03
+last_updated: 2026-12-02
 status: current
 ---
 
@@ -27,6 +27,8 @@ It is one of the tracked repositories listed in this wiki's schema, alongside [[
 | [[moq-locmaf|LOCMAF]] | — | Low Overhead CMAF draft ([[tobbe-einarsson]] + Hugo Björs) |
 
 # Status
+
+**v0.18.0 (2026-12-01): MSF draft-02 and LOCMAF 0.4.** [PR #227](https://github.com/Eyevinn/warp-player/pull/227) reads [[moq-msf|MSF]] draft-02 catalogs, with [[moq-cmsf|CMSF]] as in its editor's copy. MSF forbids parsing an unknown catalog version, so the player had to ship before [[moqlivemock]] switched to `draft-02`. [PR #223](https://github.com/Eyevinn/warp-player/pull/223) plays [[moq-locmaf|LOCMAF]] packaging version 0.4 alongside 0.3 with one codec, and [#224](https://github.com/Eyevinn/warp-player/pull/224)/[#225](https://github.com/Eyevinn/warp-player/pull/225) keep per-group decode state apart when groups interleave. **v0.18.1** accepts the DASH-IF Clear Key system ID as well as the W3C Common SystemID ([#230](https://github.com/Eyevinn/warp-player/pull/230)).
 
 **Draft support: draft-18 + draft-22** since **v0.17.0** (2026-11-02, [PR #207](https://github.com/Eyevinn/warp-player/pull/207), release [#208](https://github.com/Eyevinn/warp-player/pull/208)). The player offers `moqt-22` and `moqt-18`, and a **Protocol Version** selector or `?draft=` pins one. On draft-22 it joins the catalog with a **fill** of its current group, falling back to a FETCH of that group when no fill arrives. A request abandoned after an error now resets its stream. It is paired with [[moqlivemock]] v0.18.0, whose mlmpub/mlmrel serve the catalog fill.
 
