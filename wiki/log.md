@@ -2,11 +2,45 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-03 — Object Flags merged; redundant-publishers draft
+
+**TL;DR**:
+- Editors merge six moq-transport PRs: Object Flags on Subgroup Objects (#2067, wire change) and the MTP fixes (#2078/#2005/#2079).
+- New draft-simon-moq-redundant-publishers-00, the first Mandatory Track Property user. Slack auth-expiry thread goes on.
+- **Implementations**: moq-dev 89 merges (+33.9k/−55.8k), moq-relay v0.17.19; bugs filed on moqtail (#515) and moq-rs (#321).
+- **Interop**: Dec-03 = 397/297/50 of 757 (52.4%), +0.7 pt vs Dec-02; oracle-relay recovers; quiche-moq WT still 0.
+
+**Operation**: Update (manual; window Dec-02 12:10 UTC → Dec-03 22:16 UTC)
+**Sources**:
+- Slack: **checked**, Dec-02 12:10 UTC → Dec-03, all six channels plus `in:#moq is:thread after:2026-12-01`. `#moq`: 9 new replies in the auth-expiry thread (Manu Gupta, afrind, Aman Sharma; Dec-02 18:57 UTC → Dec-03 03:17 UTC). `#moq-interop-runner`: Marzot asked for review of the PR #95 preview (Dec-03); English approved. Other channels quiet.
+- IETF Datatracker: [`draft-simon-moq-redundant-publishers-00`](https://datatracker.ietf.org/doc/draft-simon-moq-redundant-publishers/) (Dec-03 14:14 UTC, 17 pp), saved to `sources/ietf-drafts/`. No other new or revised draft. interim-31: still no minutes. interim-32 (Dec-14): agenda still "TBD".
+- Mailing list: Zanaty's reply to *"February Interim Details"* (Dec-02 17:04 UTC). Nothing else.
+- GitHub `moq-wg`: moq-transport merged [#2005](https://github.com/moq-wg/moq-transport/pull/2005), [#2078](https://github.com/moq-wg/moq-transport/pull/2078), [#2079](https://github.com/moq-wg/moq-transport/pull/2079), [#2057](https://github.com/moq-wg/moq-transport/pull/2057), [#2067](https://github.com/moq-wg/moq-transport/pull/2067) and [#2071](https://github.com/moq-wg/moq-transport/pull/2071) (Dec-03 18:56–19:56 UTC), closing issues #1984, #1939, #1950, #1703, #2032 and #1810. Closed unmerged: #2058 (replaced by #2067) and #1894 (replaced by #2071). Issue [#2081](https://github.com/moq-wg/moq-transport/issues/2081) (multi-version support, Manu Gupta) opened and closed. Comments on #2069 (Swett: keep the fill stream open on PAUSED=1?) and #2072 (Suhas: minor design, not editorial). Swett also refreshed #2033, #2070, #2076, #2077, #1955 and #2068. msf: Law opened issue [#238](https://github.com/moq-wg/msf/issues/238) and PR [#239](https://github.com/moq-wg/msf/pull/239) (VOD catalog example). loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 89 merges (+33,853/−55,786). Releases moq-relay v0.17.19 (Dec-02 23:36 UTC) and moq-cli v0.14.20. [#10406](https://github.com/moq-dev/moq/pull/10406) moves VA-API to kodecs-vaapi (−38.1k), [#10179](https://github.com/moq-dev/moq/pull/10179) makes kodecs-h265 the one H.265 parser, [#10184](https://github.com/moq-dev/moq/pull/10184) finishes the E2EE format as `moq-e2ee-01` (+4,447/−3,496), [#10304](https://github.com/moq-dev/moq/pull/10304) raw MPEG-TS passthrough in Hang and MSFTS, [#10343](https://github.com/moq-dev/moq/pull/10343) moq-hls server changes, [#10307](https://github.com/moq-dev/moq/pull/10307) drop accounting through relays, [#10378](https://github.com/moq-dev/moq/pull/10378) and [#10464](https://github.com/moq-dev/moq/pull/10464) kuic work (stream leases, per-path connection IDs).
+  - moqtail: issue [#515](https://github.com/moqtail/moqtail/issues/515) from Curley (fill for a group whose head predates the relay's upstream subscription is never answered, draft-22); #511 still open. cloudflare/moq-rs: issue [#321](https://github.com/cloudflare/moq-rs/issues/321) (SUBSCRIBE_OK without LARGEST_OBJECT on a node fed by another node, draft-18). moq-js, google/quiche moqt, birneee, moqlivemock, warp-player, moqtransport: no activity.
+- Interop runner: [Dec-03](https://englishm.github.io/moq-interop-runner/results/2026-12-03_002054/report.html) 397/297/50/13 of 757 (52.4%), 21×20, target draft-18, classification unchanged. 19 flips (11 to pass, 5 pass→fail, 3 fail→timeout). No runner merge since #210 (Nov-30; re-derived with `gh pr list`). Open: [#95](https://github.com/englishm/moq-interop-runner/pull/95) rebuilt and approved, new [#212](https://github.com/englishm/moq-interop-runner/pull/212) (pill counts, negotiated-version parsing) and [#213](https://github.com/englishm/moq-interop-runner/pull/213) (moqx relay prefers draft-22), #211.
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-redundant-publishers]]: **new page** for the -00 draft.
+- [[moq-transport]]: new top Recent Highlight (Object Flags and the Dec-03 merges); the End-of-Group, Mandatory Track Properties and Range Filters bullets under *Not in -23* record the outcomes.
+- [[interop-runner]]: Dec-03 is the Latest cut; Dec-02 → Prior, Dec-01 → Earlier; #95/#212/#213 noted.
+- [[gwendal-simon]] (organization Quortex, new draft), [[steven-riedl]] (co-author).
+- [[discussions-2026-12]]: new section *Activity (Dec 2–3)*. [[index]]: new draft row, digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Subgroup streams change on the wire in draft-24.* Per-Object flags replace three header type bits, so every draft-23 parser of SUBGROUP_HEADER objects needs an update. The Option C compromise from interim-30 is dropped.
+- *Mandatory Track Properties now have a user and a rule set.* The redundant-publishers draft arrived the same day the per-property Setup Option and MUST-refuse text merged.
+- *Redundant publishers is a media-operations feature.* It brings redundant-encoder failover at Group granularity to MoQ relays, with at most one truncated Group per failure and nothing new for single-session players beyond a Setup Option.
+- *Auth expiry is unresolved.* The open point is now whether a relay must keep an expiry timer for subscriptions after the PUBLISH_NAMESPACE request that authorized them has closed.
 
 # 2026-12-02 — LOCMAF -02; moq-operations repo opens
 

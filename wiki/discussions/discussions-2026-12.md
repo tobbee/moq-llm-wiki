@@ -2,11 +2,35 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 2–3): Object Flags merged; redundant-publishers draft; auth-expiry thread continues
+
+**Editors merge six PRs; the first draft-24 wire change.** On Dec-03 (18:56–19:56 UTC) the moq-transport editors merged:
+- [#2067](https://github.com/moq-wg/moq-transport/pull/2067) ([[ian-swett|Swett]], +63/−62): PROPERTIES, END_OF_GROUP and FIRST_OBJECT leave the SUBGROUP_HEADER type bits. Each Object in a Subgroup stream gets an **Object Flags** varint, as in OBJECT_DATAGRAM, with per-Object PROPERTIES and END_OF_GROUP and a 2-bit inline Object ID delta. It closes [#2032](https://github.com/moq-wg/moq-transport/issues/2032): a filter can no longer invalidate an End-of-Group promise made when the stream opened. afrind closed his own Option C PR ([#2058](https://github.com/moq-wg/moq-transport/pull/2058), the bit only on single-Object subgroups) with *"going a different direction"*.
+- The Mandatory Track Property set from the Nov-30 interim: [#2078](https://github.com/moq-wg/moq-transport/pull/2078) (a Setup Option per property; MUST refuse), [#2005](https://github.com/moq-wg/moq-transport/pull/2005) (parse FETCH Objects before FETCH_OK) and [#2079](https://github.com/moq-wg/moq-transport/pull/2079) (UNSUPPORTED_MANDATORY_TRACK_PROPERTY). On #2078 a reviewer noted this is not quite where the interim ended. afrind answered that the interim only rejected a single SETUP option listing property types; subscribers still have to tell the publisher somehow.
+- [#2057](https://github.com/moq-wg/moq-transport/pull/2057): a caching relay may update cached Track and Object Properties only by replacing the whole set, never by merging. Applications must not rely on updates, and differing Immutable Properties make the Track malformed.
+- [#2071](https://github.com/moq-wg/moq-transport/pull/2071) (Swett, +120/−33): FilterSets and Range Filter updates spelled out with examples. It supersedes #1894 and closes #1810.
+
+Still open: Swett asked on [#2069](https://github.com/moq-wg/moq-transport/pull/2069) whether a fill stream should stay open when REQUEST_UPDATE sets PAUSED=1, as some argued at the interim. [[suhas-nandakumar|Suhas]] wants the extensibility text ([#2072](https://github.com/moq-wg/moq-transport/pull/2072)) labelled minor design, not editorial. See [[moq-transport]].
+
+**`draft-simon-moq-redundant-publishers-00`.** [[gwendal-simon|Gwendal Simon]] (Quortex) and [[steven-riedl|Steven Riedl]] (Paramount) posted the redundant-publishers draft to the datatracker on Dec-03 (17 pp), a few hours before #2078 merged. Redundant encoders publish the same Track under a `REDUNDANT_PUBLISHERS` Mandatory Track Property. A relay binds each Group to one Original Publisher (chosen by role after a Selection Timeout), never mixes copies, and on failure truncates the Group and continues with the next from another source. Every Object carries a `PUBLISHER_TAG`. It already has the per-property Setup Option that #2078 requires. See [[moq-redundant-publishers]].
+
+**Slack: the auth-expiry thread continues.** Manu Gupta (Oracle) pointed at the draft-23 text saying a publisher that ends a subscription for an expired token SHOULD send PUBLISH_DONE with EXPIRED_AUTH_TOKEN. afrind said that is a different case and restated his: the relay accepted `PUB_NS foo` with `EXPIRES=60s`, subscribed to `foo--bar`, and after 60 seconds sends STOP_SENDING on the PUB_NS request. Must it also cancel the subscription? The relay's own SUBSCRIBE to the publisher carries no token. He sees why "yes" is right but finds it asymmetric with PUBLISH_NAMESPACE_DONE, which the draft says does not affect subscriptions opened under it. [[aman-sharma|Aman Sharma]] sees no problem: one is an authorization expiring, the other a publisher choosing to stop announcing. afrind's follow-up: does the relay then have to keep the expiry timer running after the PUB_NS request closes? Sharma: yes, otherwise it never learns that the child subscriptions' authorization expired. Still no reply from the auth design team channel.
+
+**Multi-version support.** Manu Gupta asked in [#2081](https://github.com/moq-wg/moq-transport/issues/2081) how players should support several draft versions, since ALPN alone does not cover the data-plane changes. afrind: the WG tries to keep the Object Model and API surface stable, makes no attempt at wire compatibility between drafts, and most changes translate (a fill-fetch API maps to a joining FETCH on draft-18). Suggestions on PRs that make multi-version support harder are welcome. Closed.
+
+**MSF.** [[will-law|Will Law]] filed [msf#238](https://github.com/moq-wg/msf/issues/238): the VOD catalog example needs `isComplete`, a media timeline track and several audio and video bitrates to be useful. His fix is [msf#239](https://github.com/moq-wg/msf/pull/239) (open).
+
+**February interim.** [[mo-zanaty|Mo Zanaty]] replied on the list (Dec-02) that he assumes Feb 8–9 interop and Feb 10–11 discussion, as usual. No chair reply yet.
+
+**Implementations.** [[moq-dev]] merged 89 PRs (+33.9k/−55.8k) and tagged **moq-relay v0.17.19** and moq-cli v0.14.20 (Dec-02). VA-API moved to kodecs ([#10406](https://github.com/moq-dev/moq/pull/10406), −38.1k) and H.265 parsing now comes from kodecs-h265 ([#10179](https://github.com/moq-dev/moq/pull/10179)). [#10184](https://github.com/moq-dev/moq/pull/10184) finishes the in-repo E2EE format as profile `moq-e2ee-01`: keys bind the broadcast, key budgets are gone, and the crate can be published. [#10304](https://github.com/moq-dev/moq/pull/10304) carries raw MPEG-TS passthrough in Hang and MSFTS. [[luke-curley|Curley]] filed [moqtail#515](https://github.com/moqtail/moqtail/issues/515): on draft-22 the [[moqtail]] relay never answers a fill for a group whose head predates the relay's own upstream subscription. A user filed [moq-rs#321](https://github.com/cloudflare/moq-rs/issues/321): a draft-18 [[moq-rs]] node that gets a track from another node omits LARGEST_OBJECT in SUBSCRIBE_OK, so subscribers to a rarely written track (a catalog) get nothing.
+
+**Interop runner.** [[giovanni-marzot|Giovanni Marzot]] asked `#moq-interop-runner` to review the rebuilt report in [#95](https://github.com/englishm/moq-interop-runner/pull/95): per-draft matrices, a latest-run landing page, history and filterable trends ([preview](https://englishm.github.io/moq-interop-runner/previews/pr-95/)). He may drop the "inferred" draft placement and is thinking of coalescing drafts 20 and 22, keeping the de facto rule of even drafts for interop. [[mike-english|Mike English]] approved (*"Let's merge it"*, Dec-03). The Dec-03 nightly read 397/297/50 of 757 (52.4%), +0.7 pt. See [[interop-runner]].
 
 # Activity (Dec 1–2): LOCMAF -02; moq-operations repo; who ends a subscription when auth expires
 
