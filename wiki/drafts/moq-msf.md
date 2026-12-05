@@ -2,7 +2,7 @@
 title: "MOQT Streaming Format (MSF)"
 tags: [draft, media, streaming-format]
 date: 2026-04-10
-last_updated: 2026-11-24
+last_updated: 2026-12-05
 status: current
 draft_version: "02"
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-msf/"
@@ -53,7 +53,9 @@ The draft-00 marks several sections as ToDo:
 - Content protection details
 - Security considerations — **added in msf-02** via [PR #223](https://github.com/moq-wg/msf/pull/223) (merged Nov-11; the section shipped in the 2026-11-15 I-D)
 
-**Known gap against transport-23** ([issue #237](https://github.com/moq-wg/msf/issues/237), Nov-23): the catalog section (§5) still tells subscribers to use *SUBSCRIBE with a Joining FETCH*, which [[moq-transport]] -23 removed. The issue proposes the -23 replacement: a SUBSCRIBE starting at the Next Object, with FILL_PARAMETERS to fill the current group from its start.
+**Known gap against transport-23** ([issue #237](https://github.com/moq-wg/msf/issues/237), Nov-23): the catalog section (§5) still tells subscribers to use *SUBSCRIBE with a Joining FETCH*, which [[moq-transport]] -23 removed. The issue proposes the -23 replacement: a SUBSCRIBE starting at the Next Object, with FILL_PARAMETERS to fill the current group from its start. [[will-law|Will Law]]'s [#240](https://github.com/moq-wg/msf/pull/240) (Dec-04, open) makes that change.
+
+**Open: paging the media timeline** ([#241](https://github.com/moq-wg/msf/pull/241), Law, Dec-04, +131/−23; fixes [#233](https://github.com/moq-wg/msf/issues/233) from [[gwendal-simon|Gwendal Simon]]). Today the first Object of every media timeline Group repeats all accessible records, which grows without limit on a track with no accessible window (about 43,000 records for a 24-hour event with 2 s Groups). The PR gives each Group one page of records, each record in exactly one Group, and adds an Object property `MSF_MEDIA_TIMELINE_INDEX` (0x7C) on Object 0 listing `[groupId, firstRecord]` for every accessible Group, so a subscriber can fetch only the pages it needs. The approach was approved at IETF 127. Also open: [#239](https://github.com/moq-wg/msf/pull/239) (a usable VOD catalog example), and on [#235](https://github.com/moq-wg/msf/issues/235) Law proposes removing the reserved `cat` URI key in favour of the explicit `%token%` variable substitution.
 
 # Recent Highlights
 

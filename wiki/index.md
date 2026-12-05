@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-03
+last_updated: 2026-12-05
 status: current
 updated: 2026-11-27
 ---
@@ -49,6 +49,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-multicast]] | draft-03 | Individual (**-03 2026-11-20**) | Multicast Delivery and Endpoint Discovery for MoQ — MMTP packets uniformly over native SSM / AMT / broadcast, catalog-based endpoint discovery, `bc-provenance` per-group signed-digest auth securing an integrity-unprotected UDP multicast channel; **-03 revised post-IETF 127** (Omar Ramadan, Blockcast) |
 | [[moq-locmaf]] | draft-02 | Individual (**-02 2026-12-01**, packaging version 0.4; adoption paused after IETF 127 pending the MPEG discussion) | Low Overhead CMAF for Media over QUIC — [[tobbe-einarsson|Torbjörn Einarsson]] + Hugo Björs; -02 aligns with MSF -02 and adds `mfhd` sequence numbers, [Eyevinn/locmaf](https://github.com/Eyevinn/locmaf) ref impl |
 | [[moq-redundant-publishers]] | draft-00 | Individual (**NEW 2026-12-03**) | Redundant Publishers for MoQ — a `REDUNDANT_PUBLISHERS` Mandatory Track Property so redundant encoders can publish one Track; relays deliver each Group from one Original Publisher and truncate on failure ([[gwendal-simon\|Simon]]/Quortex + [[steven-riedl\|Riedl]]/Paramount) |
+| [[moq-mlm-token-streams]] | draft-00 | Individual (**NEW 2026-12-04**) | MOQT Mapping for Token Streams of Multimodal AI — discrete tokens and continuous embeddings as tracks/groups/objects, one AI Data Unit per Object, importance-driven priority, datagrams vs subgroup streams; Rufael Mekuria (Huawei) |
 | [[moq-live-agent-interaction]] | draft-02 | Individual (**-02 2026-09-28**) | Live Agent Interaction over MoQ — real-time AI-agent/voice profile (turns→Groups, tokens→Objects; -02 adds per-action tool authorization); Yanmei Liu + Dapeng Liu (Alibaba) |
 | [[moq-feedback]] | draft-03 | Individual (**-03 2026-11-18**) | MoQ Feedback — receiver→sender delivery-quality reports via a per-Object "Feedback Track" (Multimodal Feedback/MMF); Yanmei Liu + Minghui Jiang (Alibaba) + Ronghua Wu (Ant Group) |
 | [[moq-mocha]] | draft-00 (×6) | Individual (**NEW 2026-07-06**) | MOCHA — "MoQ Open Communication & Hosting Architecture": a 6-part RTC suite (chat, meetings, identity, MLS keying, reactions, address book) over MoQT; Cullen Jennings + Suhas Nandakumar (Cisco) |
@@ -146,7 +147,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

@@ -2,11 +2,47 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-03
+last_updated: 2026-12-05
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-05 — AI token-streams draft; MSF timeline paging
+
+**TL;DR**:
+- New draft-mekuria-moq-moqt-mlm-token-streams-00 (AI tokens over MOQT). MSF #241 pages the media timeline (index property 0x7C).
+- `.session` tracks stay (#1682); #2082 asks for an experimental range. Slack auth-expiry thread still open.
+- **Implementations**: moq-dev 154 merges (+45.8k/−96.2k), lite-07 final and default (#10595), no tag; moqtail LOCMAF draft-02 (#517).
+- **Interop**: Dec-05 = 427/340/50 of 828 (51.6%), −2.2 pt vs Dec-04 (53.8%); moq-wasm joins (+71 cells); moqt-nr relay 20 → 0.
+
+**Operation**: Update (manual; window Dec-03 22:16 UTC → Dec-05 21:37 UTC)
+**Sources**:
+- Slack: **checked**, Dec-03 22:16 UTC → Dec-05, all six channels plus `in:#moq is:thread after:2026-12-02`. `#moq`: 5 new replies in the auth-expiry thread (Gupta, afrind; Dec-03 23:05 UTC → Dec-05 01:28 UTC). `#moq-interop-runner`: Marzot on merging #95, Sharma asking for reviews of #175 and approving the new report (Dec-04). Other channels quiet.
+- IETF Datatracker: [`draft-mekuria-moq-moqt-mlm-token-streams-00`](https://datatracker.ietf.org/doc/draft-mekuria-moq-moqt-mlm-token-streams/) (Dec-04 15:58 UTC, 17 pp), saved to `sources/ietf-drafts/`. No other new or revised draft. interim-31: still no minutes. interim-32 (Dec-14): agenda still "TBD".
+- Mailing list: nothing after Zanaty's Dec-02 reply.
+- GitHub `moq-wg`: moq-transport: no merge. New issue [#2082](https://github.com/moq-wg/moq-transport/issues/2082) (Marzot, experimental session-level track names), new PR [#2083](https://github.com/moq-wg/moq-transport/pull/2083) (afrind, Section 3 clarifications for #1987–#1989), comments on [#1682](https://github.com/moq-wg/moq-transport/issues/1682) (Altanai, Gurel, afrind); #1985 closed. msf: #236 merged (editorial); new PRs [#240](https://github.com/moq-wg/msf/pull/240) (catalog join text for -23) and [#241](https://github.com/moq-wg/msf/pull/241) (media timeline paging, +131/−23); Law's comment on #235. loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 154 merges (+45,759/−96,211), no release (moq-relay v0.17.19 stands). [#10595](https://github.com/moq-dev/moq/pull/10595) finalizes moq-lite-07 and makes it the default, [#10590](https://github.com/moq-dev/moq/pull/10590) drops FETCH on lite-05/06, [#10632](https://github.com/moq-dev/moq/pull/10632) timestamp Object IDs on every moq-transport draft, [#10710](https://github.com/moq-dev/moq/pull/10710) prunes audit snapshots and duplicate tests (−44.5k), [#10686](https://github.com/moq-dev/moq/pull/10686), [#10683](https://github.com/moq-dev/moq/pull/10683) and [#10689](https://github.com/moq-dev/moq/pull/10689) clean up the media, JS and FFI public APIs before 0.22.0, [#9477](https://github.com/moq-dev/moq/pull/9477) one NodeId type (Frando).
+  - **moqtail**: [#517](https://github.com/moqtail/moqtail/pull/517) LOCMAF draft-02 (+169/−81), #516 ABR controller in its own package, two dependabot merges; #496 (QMux over WebSocket) and #486 still open. moq-rs, moq-js, google/quiche moqt, birneee, moqlivemock, warp-player, moqtransport: no activity.
+- Interop runner: [Dec-04](https://englishm.github.io/moq-interop-runner/results/2026-12-04_002045/report.html) 407/292/50/8 of 757 (53.8%), 21×20. [Dec-05](https://englishm.github.io/moq-interop-runner/results/2026-12-05_001517/report.html) 427/340/50/11 of 828 (51.6%), 22×21, target draft-18, at 281 · ahead 518 · behind 29. Runner merges (re-derived with `gh pr list`): [#95](https://github.com/englishm/moq-interop-runner/pull/95) and [#211](https://github.com/englishm/moq-interop-runner/pull/211) (Dec-04), [#215](https://github.com/englishm/moq-interop-runner/pull/215), [#216](https://github.com/englishm/moq-interop-runner/pull/216), [#217](https://github.com/englishm/moq-interop-runner/pull/217), [#218](https://github.com/englishm/moq-interop-runner/pull/218) (Dec-05). #197 closed unmerged. New open: #219, #221, #222; issues #214, #220.
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-mlm-token-streams]]: **new page** for the -00 draft.
+- [[moq-msf]]: #240 against the known -23 gap; new paragraph on media timeline paging (#241) and the `cat` key proposal.
+- [[moq-transport]]: `.session` bullet records #1682 and #2082.
+- [[moq-locmaf]], [[moqtail]]: moqtail at LOCMAF draft-02 (packaging 0.4).
+- [[moq-dev]]: new top highlight (lite-07 default, timestamp IDs on all drafts). [[moq-lite]]: Implementation paragraph.
+- [[interop-runner]]: Dec-05 Latest, Dec-04 Prior; moq-wasm and moq-mbt in the registration history; report redesign merged.
+- [[discussions-2026-12]]: new section *Activity (Dec 3–5)*. [[index]]: new draft row, digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *MSF's media timeline gets a scalable form.* Paging plus an index property removes the unbounded per-Group history, which matters for long events and DVR.
+- *LOCMAF 0.4 now has two implementation families* (Eyevinn, moqtail) four days after -02. Shaka and moq-playa remain at 0.3.
+- *AI token transport arrives as a MoQ use case from Huawei*, with importance-based dropping at relays as the main argument for MOQT. Its end-of-group text is already behind the Dec-03 Object Flags change.
+- *The interop rate drop is not a regression in code.* Dec-05 fell because one hosted relay (moqt-nr) went dark and a new implementation entered at 52% pass.
 
 # 2026-12-03 — Object Flags merged; redundant-publishers draft
 

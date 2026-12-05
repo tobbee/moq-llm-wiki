@@ -2,7 +2,7 @@
 title: "Media over QUIC - Lite (moq-lite)"
 tags: [draft, transport, individual]
 date: 2026-04-13
-last_updated: 2026-09-27
+last_updated: 2026-12-05
 status: current
 draft_version: "06"
 ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/"
@@ -53,7 +53,7 @@ Hierarchical structure similar to [[moq-transport]] but simplified:
 
 # Implementation
 
-Luke Curley implements moq-lite in [[moq-dev]] (moq-dev/moq), with IETF adapter shims enabling interop with IETF-aligned implementations (draft-14 through draft-17).
+Luke Curley implements moq-lite in [[moq-dev]] (moq-dev/moq), with IETF adapter shims enabling interop with IETF-aligned implementations (draft-14 through draft-23, the last opt-in). **`moq-lite-07` was finalized in code on 2026-12-04 and is the default version** ([#10595](https://github.com/moq-dev/moq/pull/10595)), ahead of any -07 draft on the datatracker (-06 is the published revision). lite-07 splits SUBSCRIBE_DROP into DROP/SKIP/OLD and uses timestamp-based Object IDs; FETCH is no longer served on lite-05/06.
 
 # Version History
 
