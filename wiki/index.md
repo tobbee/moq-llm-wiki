@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-05
+last_updated: 2026-12-09
 status: current
 updated: 2026-11-27
 ---
@@ -22,17 +22,20 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-secure-objects]] | draft-01 | Active (**-01 2026-07-06**) | End-to-end authenticated encryption for MOQT objects (adds test vectors) |
 | [[moq-privacy-pass]] | draft-04 | Active (**-04 2026-11-02**) | Rebuilt on the AUTH design team model (AUTH CHALLENGE/REQUEST/RESPONSE, transport-23 alignment). Privacy-preserving authentication via Privacy Pass tokens (major MoQT-integration rebuild) |
 | [[moq-c4m]] | draft-02 | Active (**-02 2026-11-02**) | DPoP folded in (`ckt`), `moqt` claim versioning, connection-scoped replay. Authorization via CTA WAVE Common Access Tokens (CAT/CWT) — scoped bearer-token auth for MOQT |
-| [[moq-cmsf]] | draft-01 | Active | CMAF-compliant extension of MSF (-01 published 2026-06-03) |
+| [[moq-cmsf]] | draft-01 | Active | CMAF-compliant extension of MSF (-01 published 2026-06-03). Editor's copy now cites MSF -02 (#30) and the DASH-IF Clear Key ID (#31); Law's #33 aligns stream mapping, init data and MVFTS with MSF -02 |
 | [[moq-moqpack]] | draft-00 | Individual | QPACK compression for MOQT control messages |
 | [[moq-media-interop]] | draft-03 | Individual — **EXPIRED 2026-04-23**, no -04 | Media wire format over LOC for H.264/Opus/AAC ([[jordi-cenzano\|Jordi Cenzano]]); LOC media interop now relies on what is already implemented |
-| [[moq-e2ee]] | draft-00 | Individual (**NEW 2026-09-24**) | MoQ End-to-End Encryption Profile — shared 32-byte broadcast secret + publisher-minted epochs; HKDF-SHA-256 derives opaque track names and per-track AES-128-GCM keys; deliberately diverges from [[moq-secure-objects]] ([[luke-curley\|Luke Curley]]) |
-| [[moq-solicit]] | draft-00 | Individual (**NEW 2026-09-24**) | MoQ Solicit Extension — a `SOLICIT` setup option letting an endpoint refuse unsolicited `PUBLISH_NAMESPACE` and ask via `SUBSCRIBE_NAMESPACE` instead ([[luke-curley\|Luke Curley]]) |
-| [[moq-flate]] | draft-00 | Individual (**NEW 2026-09-24**) | DEFLATE Compressed Tracks for MoQ — one raw DEFLATE stream per subgroup, sync-flushed at each object boundary ([[luke-curley\|Luke Curley]]) |
-| [[moq-mpegts]] | draft-00 | Individual (**NEW 2026-09-24**) | MoQ MPEG-TS Catalog Extension — `mpegts` catalog section preserving PIDs, PMT descriptors, program identity and SI tables through demux ([[luke-curley\|Luke Curley]]) |
-| [[moq-lite]] | draft-06 | Individual (**-06 2026-09-24**) | Simplified transport protocol by Luke Curley; moq-dev code already references `lite-07` |
-| [[moq-cluster]] | draft-01 | Individual (**-01 2026-09-21**) | MoQ Cluster Extension — relay-mesh Hop-ID path vector + accumulated route cost (loop detection, lowest-cost routing); implemented over moq-transport in moq-dev PR #2629 ([[luke-curley\|Luke Curley]]) |
-| [[moq-hang]] | draft-03 | Individual (**-03 2026-09-24**) | Media over QUIC - Hang — real-time conferencing profile on moq-lite (rooms/participants/tracks; intended home for recording/DVR) ([[luke-curley\|Luke Curley]]) |
-| [[moq-timestamp]] | draft-01 | Individual (**-01 2026-08-04**) | MoQ Object Timestamp Extension — transport-level Timescale/Timestamp (framed on the LOC-registered properties) for age-based relay decisions; the unpublished editor's copy (*MoQ ID Timestamps*) carries decode time in Group/Object IDs, implemented in [[moq-dev]] ([[luke-curley\|Luke Curley]]) |
+| [[moq-e2ee]] | draft-01 | Individual (**-01 2026-12-08**) | MoQ End-to-End Encryption Profile (`moq-e2ee-01`) — shared broadcast secret; -01 binds the broadcast name into all names and keys, keys per Group, reversible AES-GCM track names, the publisher's route Identity instead of epochs ([[luke-curley\|Luke Curley]]) |
+| [[moq-solicit]] | draft-01 | Individual (**-01 2026-12-08**) | MoQ Solicit Extension — a `SOLICIT` setup option asking the peer not to send unsolicited `PUBLISH_NAMESPACE`; -01 drops enforcement (an unsolicited one is just processed) and merges duplicate advertisements ([[luke-curley\|Luke Curley]]) |
+| [[moq-flate]] | draft-01 | Individual (**-01 2026-12-08**) | DEFLATE Compressed Tracks for MoQ — one raw DEFLATE stream per subgroup; -01 adds transport signalling (moq-lite-07 TRACK_INFO; MOQT FLATE Setup Option + COMPRESSION/INFLATED_SIZE properties) and relay inflation for peers without it ([[luke-curley\|Luke Curley]]) |
+| [[moq-mpegts]] | draft-01 | Individual (**-01 2026-12-08**) | MoQ MPEG-TS Catalog Extension — `mpegts` catalog section keeping PIDs, PMT descriptors and SI through demux; -01 adds whole-packet passthrough (also listed as an MSFTS `mpeg2ts` track), `pesPacket`, PCR-derived timing and SCTE-35 rewrite ([[luke-curley\|Luke Curley]]) |
+| [[moq-lite]] | draft-07 | Individual (**-07 2026-12-08**, 47 pp) | Simplified transport protocol by Luke Curley. -07 names Groups by timestamp, drops FETCH for multi-Range SUBSCRIBE, splits drops into DROP/SKIP/OLD, adds hidden paths, an auth stream and relay path-vector routing; the moq-dev default since 0.22.0 |
+| [[moq-cluster]] | draft-02 | Individual (**-02 2026-12-08**) | MoQ Cluster Extension — relay-mesh Hop-ID path vector + accumulated route cost; -02 removes the "warm discount", treats a namespace as one broadcast for failover, keeps PUBLISH out of the mesh; implemented in moq-dev, moqx and moq5 ([[luke-curley\|Luke Curley]]) |
+| [[moq-hang]] | draft-04 | Individual (**-04 2026-12-08**, 29 pp) | Media over QUIC - Hang — now "the media format built on top of moq-lite": catalog `sync` section, audio `lang`, colour/HDR fields, `cts` container for B-frames, `cea608` captions and `transcript` tracks, HLS/DASH segment grid; Recording and MPEG-TS SI sections removed ([[luke-curley\|Luke Curley]]) |
+| [[moq-hidden]] | draft-00 | Individual (**NEW 2026-12-08**) | MoQ Hidden Extension — namespaces with a `.`-led field stay out of SUBSCRIBE_NAMESPACE / PUBLISH_NAMESPACE discovery unless the subscriber opts in (HIDDEN Setup Option + parameter); moq-lite-07 has the same rule built in ([[luke-curley\|Luke Curley]]) |
+| [[moq-socket]] | draft-00 | Individual (**NEW 2026-12-08**) | Client/Server Sockets over MoQ — point-to-point sessions, incl. a TCP-like `stream` protocol, from paired tracks under hidden `.server`/`.client` namespaces; no wire extension; moq-dev removed its socket code in Nov ([[luke-curley\|Luke Curley]]) |
+| [[moq-namespace-count]] | draft-00 | Individual (**NEW 2026-12-08**) | MoQ Namespace Count Extension — a count on SUBSCRIBE_NAMESPACE's REQUEST_OK so subscribers know when the initial NAMESPACE set is complete; was `active-count` in moq-dev ([[luke-curley\|Luke Curley]]) |
+| [[moq-timestamp]] | draft-02 | Individual (**-02 2026-12-08**) | MoQ ID Timestamps — decode time carried in Group and Object IDs (`ID_TIMESCALE` 0x40B70, `TIMESTAMP_TIE` 0x40B72), no per-object bytes when timestamps increase; used by moq-dev on every moq-transport draft ([[luke-curley\|Luke Curley]]) |
 | [[moq-timestamp-properties]] | draft-01 | Individual (**-01 2026-11-02**) | Timestamp Properties for MOQT — a richer, property-only timestamp set (TIMESCALE/CLOCK_ID/TIMESTAMP_ORIGIN/TIMESTAMP_MAPPING track props + OBJECT_TIMESTAMP) with origin/delta compression; Oct-6 list discussion framed it as the **foundational property layer** others (incl. [[moq-tempo]], [[moq-end-to-end-delivery-timeout]]) build on, alongside [[moq-timestamp]] ([[alan-frindell\|Alan Frindell]] + [[ian-swett\|Ian Swett]]) |
 | [[moq-end-to-end-delivery-timeout]] | draft-00 | Individual (**NEW 2026-10-06**) | End-to-End Delivery Timeouts for MOQT — a source-anchored object deadline (setup option + END_TO_END_OBJECT_DELIVERY_TIMEOUT parameter) so total age is bounded across relays instead of resetting each hop; builds on the timestamp drafts ([[aman-sharma\|Aman Sharma]]) |
 | [[moq-subscription-flow-control]] | draft-00 | Individual (**NEW 2026-10-07**) | Subscription Flow Control Extension for MOQT — subscription-level flow control (SUBSCRIPTION_FLOW_CONTROL setup option, MAX_SUB_STREAMS/MAX_SUB_BYTES limits, SUB_FLOW_CONTROL_UPDATE credit grants, SUB_STREAMS_BLOCKED/SUB_BYTES_BLOCKED signals) bounding total streams/bytes per subscription beyond QUIC's per-stream/per-session flow control ([[alan-frindell\|Alan Frindell]] + [[ian-swett\|Ian Swett]]) |
@@ -55,7 +58,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-mocha]] | draft-00 (×6) | Individual (**NEW 2026-07-06**) | MOCHA — "MoQ Open Communication & Hosting Architecture": a 6-part RTC suite (chat, meetings, identity, MLS keying, reactions, address book) over MoQT; Cullen Jennings + Suhas Nandakumar (Cisco) |
 | [[moq-tempo]] | draft-00 | Individual (**NEW 2026-07-06**) | TEMPO — synchronized media playout orchestration (publisher/relay timestamps + PlaySyncServer feedback); Suhas Nandakumar + Cullen Jennings (Cisco) |
 | [[moq-conditional-filtering]] | draft-01 | Individual (**-01 2026-09-14**) | Conditional Range Filters for MOQT — `RANGE_FILTER_CONDITION` lets a relay activate/deactivate filter sets autonomously on real-time metrics (no `REQUEST_UPDATE`), plus `PRIOR_SUBGROUP_ID_GAP` to distinguish shedding from loss; [[yu-you\|Yu You]] (Nokia). -01 renamed `draft-yuyou-conditional-filtering` → `draft-yuyou-moq-conditional-filtering` |
-| [[moq-discovery]] | moq-uri-01 | Individual (**-01 2026-11-02**; **WG-adoption call opened 2026-11-20**) | **MOQT URI and Discovery** — `draft-jennings-moq-discovery` **replaced by `draft-jennings-moq-uri-00`** (Oct-7, 14 pp, Standards Track): now defines the `moqt` URI scheme + resolution + X.509 (SAN-only) cert matching **alongside** SVCB/HTTPS + SRV + DNS-SD/mDNS discovery — the external home for the URI definition transport #1971 moves out of scope; co-chair [[magnus-westerlund|Magnus Westerlund]] opened a **WG adoption call** on-list Nov-20 after IETF 127. Cullen Jennings + Suhas Nandakumar (Cisco) |
+| [[moq-discovery]] | moq-uri-01 | **WG-adopted 2026-12-07** (-01 2026-11-02; no `draft-ietf-moq-uri-00` yet) | **MOQT URI and Discovery** — `draft-jennings-moq-discovery` **replaced by `draft-jennings-moq-uri-00`** (Oct-7, 14 pp, Standards Track): now defines the `moqt` URI scheme + resolution + X.509 (SAN-only) cert matching **alongside** SVCB/HTTPS + SRV + DNS-SD/mDNS discovery — the external home for the URI definition transport #1971 moves out of scope; co-chair [[magnus-westerlund|Magnus Westerlund]] opened a **WG adoption call** on-list Nov-20 after IETF 127. Cullen Jennings + Suhas Nandakumar (Cisco) |
 | [[moq-overview]] | draft-02 | Individual (**-02 2026-11-02; authors request WG adoption**) | Media over QUIC Overview — Informational suite survey; co-chair Magnus Westerlund (Ericsson) + Zaheduzzaman Sarker (Nokia) |
 | [[compressed-mp4]] | draft-00 | Individual | Varint compression scheme for ISO BMFF / fMP4 (96 → ~21 bytes per fragment) |
 
@@ -68,7 +71,7 @@ For a complete list of all 24+ related individual Internet-Drafts, see the [IETF
 - [[subgroups-and-objects]] - Data model: tracks, groups, subgroups, objects (+ wire-format diff 14/16/17)
 - [[streams-and-framing]] - Stream classes and code points across drafts 14/16/17
 - [[joining-fetch]] - Joining a live stream mid-session: **fill fetch** and `FILL_PARAMETERS` (shipped draft-20, replacing Joining FETCH)
-- [[qmux]] - QUIC multiplexing over TCP for fallback transport
+- [[qmux]] - QUIC multiplexing over TCP for fallback transport; also covers `draft-lcurley-qmux-websocket` (QMux over WebSocket, **-01 2026-12-08**)
 - [[track-properties]] - Object and track metadata system (Extensions → Properties rename)
 
 # Design Debates
@@ -147,7 +150,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

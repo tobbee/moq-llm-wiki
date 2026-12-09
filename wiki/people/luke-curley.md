@@ -2,7 +2,7 @@
 title: "Luke Curley"
 tags: [person, implementer]
 date: 2026-04-13
-last_updated: 2026-08-22
+last_updated: 2026-12-09
 status: current
 ---
 
@@ -12,8 +12,13 @@ status: current
 # Contributions
 
 - Creator of the original moq-rs (now [[moq-dev]]), which also spawned [[moq-rs]] (Cloudflare) and [[moq-js]] (video-dev) as sibling forks
-- Author of [[moq-lite]] ([draft-lcurley-moq-lite-05](https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/)) — simplified transport protocol, at **-05** (2026-06-30); **moq-lite-06** wire work (broadcast epochs, ended/VOD broadcasts, relay-hops) is authored in-repo ahead of a datatracker submission
-- Author of [[moq-timestamp|draft-lcurley-moq-timestamp-01]] (-00 posted 2026-06-12, **-01 2026-08-04**) — MoQ Object Timestamp Extension: track-level Timescale + object-level Timestamp + optional Duration, so relays make age-based drop/timeout decisions without parsing media; lifts the moq-lite-05 per-frame timestamp wire change into a portable MOQT extension
+- Author of a family of individual drafts that follow the [[moq-dev]] code. On **2026-12-08** he posted twelve at once, after aligning the text with the 0.22.0 release:
+  - [[moq-lite|draft-lcurley-moq-lite-07]]: the simplified transport protocol (-05 2026-06-30, -06 2026-09-24, -07 2026-12-08); lite-07 is the moq-dev default
+  - [[moq-hang|draft-lcurley-moq-hang-04]]: media catalog and container layer on moq-lite
+  - [[moq-timestamp|draft-lcurley-moq-timestamp-02]]: timescale and timestamps for MoQ Objects (-00 2026-06-12, -01 2026-08-04)
+  - [[moq-cluster|draft-lcurley-moq-cluster-02]], [[moq-solicit|draft-lcurley-moq-solicit-01]], [[moq-e2ee|draft-lcurley-moq-e2ee-01]], [[moq-flate|draft-lcurley-moq-flate-01]], [[moq-mpegts|draft-lcurley-moq-mpegts-01]]
+  - [[qmux|draft-lcurley-qmux-websocket-01]]: QMux over WebSocket (-00 2026-08-03)
+  - new: [[moq-hidden|draft-lcurley-moq-hidden-00]], [[moq-socket|draft-lcurley-moq-socket-00]], [[moq-namespace-count|draft-lcurley-moq-namespace-count-00]]
 - Runs public interop infrastructure at `cdn.moq.dev`
 - Author of [[compressed-mp4|draft-lcurley-compressed-mp4-00]] — varint compression scheme for ISO BMFF reducing per-fragment overhead from ~96 to ~21 bytes
 - Created the qmux library for TCP fallback

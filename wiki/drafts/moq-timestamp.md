@@ -1,63 +1,116 @@
 ---
-title: "MoQ Object Timestamp Extension"
+title: "MoQ ID Timestamps (moq-timestamp)"
 tags: [draft, transport, extension, timestamp, individual]
 date: 2026-06-13
-last_updated: 2026-11-29
+last_updated: 2026-12-09
 status: current
-draft_version: "01"
+draft_version: "02"
 ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-timestamp/"
 ---
 
-> **2026-10-06 note**: **A second timestamp draft exists — and the Oct-6 list discussion framed the two as layerable, not strictly rival.** [[alan-frindell|Alan Frindell]] (Meta) and [[ian-swett|Ian Swett]] (Google) posted **[[moq-timestamp-properties|`draft-frindell-moq-timestamp-00`]]** ("Timestamp Properties for MOQT", 2026-10-05, 13 pp) and announced it on-list the same day. It covers the same ground as this draft — object presentation time for age-based relay decisions — but with a **richer, property-only** design: four Track properties (**TIMESCALE** required; **CLOCK_ID**, **TIMESTAMP_ORIGIN**, **TIMESTAMP_MAPPING** optional) plus an **OBJECT_TIMESTAMP** object property, with an origin/delta compression scheme and a mapping that can derive timestamps from object IDs. This draft (lcurley's) remains the minimal **Timescale / Timestamp / Duration** triple framed on the LOC-registered properties. In the *"Timestamp Draft"* thread (Oct-6) [[alan-frindell|Frindell]] described his draft as **factoring timestamps out as a reusable property layer** others build semantics on; [[luke-curley|Curley]] welcomed timestamps broadly (and noted he dropped **DURATION** in favour of a timestamped empty frame at each group's end); and [[aman-sharma|Aman Sharma]] wrote **[[moq-end-to-end-delivery-timeout|`draft-sharma-moq-end-to-end-delivery-timeout`]]** on top of the timestamp work. Which design (or a merge) the WG adopts is still open for the Seattle interim; see [[moq-timestamp-properties]], [[moq-end-to-end-delivery-timeout]], [[discussions-2026-10]].
->
-> **2026-08-05**: **`draft-lcurley-moq-timestamp` bumped to -01 (2026-08-04, 6 pages)** by [[luke-curley|Luke Curley]], submitted in the same ~02:08 UTC batch as the new [[moq-cluster|`draft-lcurley-moq-cluster-00`]] and [[moq-hang|`draft-lcurley-moq-hang-02`]]. The -01 abstract **re-frames the extension around the [[moq-loc|LOC]]-registered properties**: it now specifies "the transport-level use of the **TIMESTAMP and TIMESCALE properties registered by [loc]**, independent of the LOC container itself" — a track-level **Timescale** establishing units and an object-level **Timestamp** carrying presentation time — rather than defining its own property IDs. That change follows the **LOC-04 registry fix** (published July 20, which relocated the LOC Timestamp code point) and moq-dev's in-code adoption of it ([PR #2581](https://github.com/moq-dev/moq/pull/2581)), so the draft and the moq-dev wire now cite the same LOC registration. The core goal is unchanged: exposing media time to the transport lets [[relays]] make consistent age-based drop/timeout decisions without parsing the container. Individual submission, not WG-adopted. See [[moq-loc]], [[moq-dev]], [[discussions-2026-08]].
->
-> **2026-06-13**: **New individual I-D — `draft-lcurley-moq-timestamp-00` posted June 12 2026** by [[luke-curley|Luke Curley]] (expires Dec 14 2026), out of the formal London interim. It lifts the per-frame timestamp+duration carriage Luke merged on the moq-lite-05 wire ([[moq-dev|moq-dev/moq]] [PR #1681](https://github.com/moq-dev/moq/pull/1681), June 12) into a **portable, container-agnostic [[moq-transport]] extension**: a track-level **Timescale** property + an object-level **Timestamp** property + an optional **Duration** property, so that **relays can make consistent age-based drop/timeout decisions without parsing the media container**. It is the concrete spec behind [[martin-duke|Martin Duke]]'s June-12 mailing-list thread *"How timestamps totally solve delivery timeout"* — the same delivery-timeout question behind the June-11 close of moq-transport [Issue #1489](https://github.com/moq-wg/moq-transport/issues/1489) and the long-running `TIMESTAMP` / `SUBGROUP_DELIVERY_TIMEOUT` property work in draft-18 §15.8. Individual submission, not yet WG-adopted. See [[discussions-2026-06]], [[moq-transport]], [[moq-dev]].
+**draft-lcurley-moq-timestamp-02** "MoQ ID Timestamps" | Individual submission (not WG-adopted) | Informational | **submitted 2026-12-08** | 8 pages | expires 2027-06-11 | [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-timestamp/)
 
-**draft-lcurley-moq-timestamp-01** | Individual submission | -00 posted 2026-06-12, **-01 posted 2026-08-04** | 6 pages | [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-timestamp/)
+| Rev | Date | Pages | Design |
+|---|---|---|---|
+| -00 | 2026-06-12 | 7 | "MoQ Object Timestamp Extension": own TIMESCALE, TIMESTAMP and DURATION properties (0x915C0, 0x915C2, 0x915C4) |
+| -01 | 2026-08-04 | 6 | Reuses [[moq-loc\|LOC]]'s TIMESCALE (0x08) and TIMESTAMP (0x10); no new code points; DURATION dropped |
+| -02 | 2026-12-08 | 8 | Retitled "MoQ ID Timestamps": decode time carried in Group and Object IDs |
 
 # Authors
 - [[luke-curley|Luke Curley]]
 
 # Abstract
 
-This extension for [[moq-transport]] defines how to attach **media presentation timestamps and durations to objects**. Without a common timestamp, intermediate [[relays]] cannot reason about object age uniformly — buffering, jitter, and clock differences mean each hop might drop or time out objects inconsistently. By carrying a timestamp on the object itself, every relay along the path makes the **same age-based decision** (drop, prioritize, or apply a delivery timeout) regardless of where it sits, and **without having to parse the media payload / container** to recover timing.
+From -02:
+
+> This document specifies how a [moqt] track carries transport-level decode timestamps in its Group IDs and Object IDs using two MOQ Properties: ID_TIMESCALE (0x40B70, Track scope) and TIMESTAMP_TIE (0x40B72, Object scope). On a track declaring ID_TIMESCALE, each Group ID is the group's start time and each object's timestamp is Group ID + Object ID - TIMESTAMP_TIE (with absent TIMESTAMP_TIE equal to 0).
+
+The goal has not changed since -00: give [[relays]] a media timeline so they can make the same age-based drop decisions at every hop without parsing the container. -02 gets there with no per-object bytes in the common case.
+
+The draft states that it was generated by an AI model from the [[moq-dev]] implementation and is maintained alongside it.
 
 # Key Technical Details
 
-Three key-value pairs:
+## Properties
 
-- **Timescale** (track-level property) — establishes the time unit for timestamps on the track (e.g. ticks per second), so timestamps are integers rather than fractional seconds.
-- **Timestamp** (object-level property) — the object's presentation time, in `Timescale` units.
-- **Duration** (object-level property, optional) — how long the object's media is presented for.
+| Property | Code point | Scope | Value |
+|---|---|---|---|
+| `ID_TIMESCALE` | 0x40B70 | Track | Units per second for Group and Object IDs (e.g. 1000, 1000000, 48000, 90000). 0 is invalid. Fixed for the track's lifetime. |
+| `TIMESTAMP_TIE` | 0x40B72 | Object | Ticks subtracted from Group ID + Object ID. Sent only when non-zero, at most once per object. |
 
-Because timing lives in transport-layer properties rather than inside the codec/container payload, the extension is **container-agnostic**: it works the same whether the payload is [[moq-loc|LOC]], CMAF, or any other packaging, and a relay never needs to crack open the media to apply age-based logic.
+- `ID_TIMESCALE` travels in Track Properties (SUBSCRIBE_OK, PUBLISH, REQUEST_OK). It still applies when a subscriber suppresses properties with `INCLUDE_PROPERTIES=0`.
+- No SETUP negotiation. A peer that does not know the properties ignores them.
+- A track without `ID_TIMESCALE` is untimed. There is no default timescale.
+- Using a new code point instead of LOC's TIMESCALE (0x08) lets LOC tracks and ID-timed tracks coexist. LOC's 0x08 and 0x10 pass through relays unchanged.
 
-The three properties above describe the **published -01**. The editor's copy has since moved to a different design (next section).
+## Timestamps in IDs
 
-# Editor's copy: "MoQ ID Timestamps" (unpublished -02/-03)
+- **Group ID** is the group's start time in `ID_TIMESCALE` ticks. The first object has Object ID 0 and no tie, so its timestamp equals the Group ID. A receiver refuses a group where that does not hold.
+- **Object timestamp** = Group ID + Object ID − `TIMESTAMP_TIE`.
+- **Decode time, not presentation time.** Timestamps never decrease within a group. A stream with B-frames stamps decode time and carries the presentation offset in its media container (for example the [[moq-hang|Hang]] `cts` container, or a CMAF composition offset). -01 carried presentation time.
+- **IDs are sparse.** Object IDs on a timed track are tick offsets from the group start, not frame counters. Unused Group IDs and Object IDs are skipped.
 
-The draft source in the moq-dev repo ([`drafts/draft-lcurley-moq-timestamp.md`](https://github.com/moq-dev/moq/blob/main/drafts/draft-lcurley-moq-timestamp.md)) is now titled **"MoQ ID Timestamps"**. Its changelog lists a -02 and a -03, but neither has been submitted to the Datatracker, which still shows -01. Timestamps move out of object properties and into the IDs. This is the "Group ID + Object ID is the timestamp" idea [[luke-curley|Curley]] floated after IETF 127.
+**Publisher algorithm.** For each frame with decode time `dts` in a group starting at `group_id`: `oid = max(dts − group_id, prev_oid + 1)` (0 for the first frame), and `tie = group_id + oid − dts`. When timestamps strictly increase, every tie is 0 and no object property bytes are sent. Frames that share a timestamp, such as parameter sets or the slices of one picture, take consecutive Object IDs with ties 1, 2, ...
 
-- **`ID_TIMESCALE`** (`0x40B70`, track property) gives Group and Object IDs a unit (ticks per second). It replaces LOC's `TIMESCALE` (`0x08`), so LOC tracks and ID-timed tracks can coexist. A track without it is **untimed**, and there is no default timescale.
-- **Group ID = the group's start time.** An object's timestamp is `Group ID + Object ID − TIMESTAMP_TIE`, where **`TIMESTAMP_TIE`** (`0x40B72`, object property) is sent only when it is non-zero. Frames that share a timestamp (parameter sets, multi-slice pictures) take consecutive Object IDs and a tie value. When timestamps strictly increase, no per-object property bytes are sent.
-- **The timestamps are decode times and never decrease within a group.** A B-frame stream stamps decode time and carries the presentation offset in its container (e.g. a CTS offset). This differs from -01, which carried presentation time.
-- **Object IDs are derived in order from the group's first object**, so every copy of a group yields the same IDs, also after failover. A relay that lacks the first object must fetch it or refuse. Datagrams carry the timestamp in the Group ID with Object ID 0.
-- **Age-based dropping** compares Group IDs, and a group may be dropped once a newer group supersedes it and an age threshold is reached. The newest group never expires. Untimed tracks may only use arrival time at the hop.
+**Datagrams.** An OBJECT_DATAGRAM uses Object ID 0 and a Group ID equal to its timestamp.
 
-[[moq-dev]] implements this at transport draft-23 ([#9794](https://github.com/moq-dev/moq/pull/9794), Nov-28) and creates every group from its frame 0 ([#9848](https://github.com/moq-dev/moq/pull/9848), Nov-29). Draft-18 to -22 keep the old `TIMESCALE` with dense Object IDs as a temporary shim. For media, the main change is that Object IDs on a timed track are sparse timestamp offsets, not frame counters, so a player cannot count frames by Object ID on such a track.
+## Relays
 
-# Relationship to other work
+- A relay keeps Group ID, Object ID and `TIMESTAMP_TIE` unchanged between moq-transport peers, and converts to or from transport timestamps when bridging to other MoQ dialects such as [[moq-lite]].
+- Object IDs depend on every earlier object in the group, so they are derived in order from the first object. Every copy of a group then yields the same IDs, also after failover. A relay without the first object must fetch it or refuse. A relay missing an interior object serves only what ends before it.
 
-- **moq-lite-05 wire (implementation precursor)**: [[moq-dev|moq-dev/moq]] [PR #1681](https://github.com/moq-dev/moq/pull/1681) (MERGED June 12) already carries per-frame **timestamp + duration** on the moq-lite-05 FRAME wire and negotiates lite-05 by default. This I-D is the standards-track, [[moq-transport]]-extension form of that change.
-- **Delivery timeout**: directly motivated by [[martin-duke|Martin Duke]]'s *"How timestamps totally solve delivery timeout"* list thread (June 12) — object timestamps give relays a uniform basis for delivery-timeout / age-drop decisions, the gap behind moq-transport [Issue #1489](https://github.com/moq-wg/moq-transport/issues/1489) (Reconnect/delivery timeout, CLOSED June 11).
-- **Draft-18 property codepoints**: overlaps the existing draft-18 `TIMESTAMP` (0x06) / `TIMESCALE` (0x08) property assignments in [[moq-transport]] §15.8 and the [[moq-loc|LOC]] property-ID coordination dispute ([moq-wg/loc Issue #20](https://github.com/moq-wg/loc/issues/20)) — codepoint alignment will be a question if/when this is taken up by the WG.
+## Untimed tracks and age-based dropping
 
-# Notes
+- An untimed track stays untimed. A receiver must not invent a timeline from arrival times, and a relay must not add `ID_TIMESCALE` downstream. A relay may still drop an untimed group once its successor arrived at least the age threshold ago.
+- On a timed track, a relay serving a live subscription may drop a group once a newer group supersedes it and either the group trails the live media edge by the threshold or its successor arrived the threshold ago. The newest group never expires. Timestamps inform dropping, not delivery order.
 
-This is an individual submission by Luke Curley (not yet adopted by the MOQ working group). Posted June 12 2026 during the formal London interim. It is one of several Luke Curley individual drafts ([[moq-lite]], [[compressed-mp4]]) that prototype mechanisms first in the moq-dev/moq stack and then surface as portable transport extensions.
+## Security and IANA
+
+Publishers can send misleading IDs to defeat age-based dropping or cause overflow, so receivers use checked arithmetic and do not base security decisions on them. The draft asks for provisional First Come First Served registrations of 0x40B70 and 0x40B72 in the MOQ Properties registry. Both are even (bare varints) and outside the Mandatory Track Property range 0x4000–0x7FFF.
+
+# Changes in -02
+
+- Replaced LOC's TIMESCALE (0x08) with `ID_TIMESCALE` (0x40B70). The LOC TIMESTAMP object property is no longer used.
+- Group ID is the group start time. Per-object timestamps come from Object ID and the optional `TIMESTAMP_TIE` (0x40B72).
+- Timestamps are decode times and never decrease in a group. Relays no longer raise timestamps.
+- Object IDs are derived from the group's first object, so all copies agree.
+- The wall-clock arrival-time fallback is gone. A track without `ID_TIMESCALE` is untimed.
+- A receiver refuses a group whose first object's timestamp is not the Group ID. Malformed datagrams are dropped.
+
+The moq-dev editor's copy had changelog entries for an unpublished -02 and -03. [#11191](https://github.com/moq-dev/moq/pull/11191) merged them into the published -02.
+
+Why it matters for media: on a timed track an Object ID no longer counts frames, so a player cannot use it as a frame index. The wire timestamp is DTS, so the container must carry the PTS offset for reordered video. The timescale is per track, so audio can use its sample rate (e.g. 48000) and video the 90 kHz clock.
+
+# Implementation
+
+[[moq-dev|moq-dev/moq]] implements -02:
+- [#9794](https://github.com/moq-dev/moq/pull/9794) (Nov-28): ID timestamps on moq-transport draft-23.
+- [#9848](https://github.com/moq-dev/moq/pull/9848) (Nov-29): every group is created from its frame 0.
+- [#10632](https://github.com/moq-dev/moq/pull/10632) (Dec-05): ID timestamps on every supported moq-transport draft (18, 20, 22, 23). The old shim with TIMESCALE (0x08) and dense Object IDs on drafts 18–22 is gone, and 0x08 passes through as an unknown LOC property. This breaks timed-track interop over moq-transport between 0.22 and `moq-net` 0.3.24 peers. The PR notes that sparse Object IDs are legal on drafts 18, 20 and 22. It shipped in the 0.22.0 release (Dec-07).
+- Open conformance bugs from the pre-publication audit are tracked in [#11187](https://github.com/moq-dev/moq/issues/11187).
+
+[[moq-e2ee]]-01 handles these sparse IDs: on a timed track its nonce uses the write-order frame index, not the Object ID.
+
+# History and related work
+
+- **Origin (-00, June 12).** Posted during the London interim. It lifted the per-frame timestamp and duration that moq-dev had put on the moq-lite-05 wire ([PR #1681](https://github.com/moq-dev/moq/pull/1681)) into a container-agnostic [[moq-transport]] extension. It was the spec behind [[martin-duke|Martin Duke]]'s list thread *"How timestamps totally solve delivery timeout"* (June 12), the question behind moq-transport [Issue #1489](https://github.com/moq-wg/moq-transport/issues/1489).
+- **LOC alignment (-01, Aug 4).** After the LOC-04 registry fix (July 20) and the property-ID discussion in [moq-wg/loc Issue #20](https://github.com/moq-wg/loc/issues/20), -01 reused LOC's TIMESCALE and TIMESTAMP instead of its own code points. moq-dev adopted the same code points ([PR #2581](https://github.com/moq-dev/moq/pull/2581)). -01 has no DURATION. On the list (Oct 6) Curley said a timestamped empty frame at the end of each group replaces it.
+- **Competing design.** [[alan-frindell|Alan Frindell]] and [[ian-swett|Ian Swett]] posted [[moq-timestamp-properties|`draft-frindell-moq-timestamp`]] (-00 Oct 5, -01 Nov 2) with a larger property set, including a TIMESTAMP_MAPPING that derives timestamps from object IDs. At IETF 127 that design was called too complicated. Curley then proposed that "Group ID + Object ID is the timestamp", which became -02. The WG has adopted neither draft.
+- **Delivery timeout.** [[aman-sharma|Aman Sharma]]'s [[moq-end-to-end-delivery-timeout|`draft-sharma-moq-end-to-end-delivery-timeout`]] builds on object timestamps.
+- **Hang.** [[moq-hang|Hang]]-04 follows the same rule that transport timestamps never decrease in a group, and its `cts` container sends DTS on the wire with a composition offset in the frame.
+
+-02 was posted on 2026-12-08 in [[luke-curley|Luke Curley]]'s batch of 12 individual drafts. See [[discussions-2026-12]].
 
 # Links
 
 - **Datatracker**: https://datatracker.ietf.org/doc/draft-lcurley-moq-timestamp/
-- **Discussion**: moq@ietf.org mailing list (*"How timestamps totally solve delivery timeout"*, June 12 2026)
+- **Source**: [`drafts/draft-lcurley-moq-timestamp.md`](https://github.com/moq-dev/moq/blob/main/drafts/draft-lcurley-moq-timestamp.md) in moq-dev/moq
+- **Discussion**: moq@ietf.org (*"How timestamps totally solve delivery timeout"*, June 12 2026; *"Timestamp Draft"*, Oct 6 2026)
+
+# Related
+- [[moq-timestamp-properties]]: the Frindell/Swett timestamp property draft
+- [[moq-loc]]: LOC's TIMESCALE and TIMESTAMP properties
+- [[moq-locmaf]]: compresses decode timestamps inside a group on the media side
+- [[moq-transport]]: the protocol this extends
+- [[moq-lite]] / [[moq-hang]]: moq-dev's own transport and media format
+- [[relays]]: age-based dropping

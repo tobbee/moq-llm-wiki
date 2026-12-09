@@ -2,79 +2,171 @@
 title: "Media over QUIC - Lite (moq-lite)"
 tags: [draft, transport, individual]
 date: 2026-04-13
-last_updated: 2026-12-05
+last_updated: 2026-12-09
 status: current
-draft_version: "06"
+draft_version: "07"
 ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/"
 ---
 
-**draft-lcurley-moq-lite-06** | **submitted 2026-09-24** | [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/)
-**draft-lcurley-moq-lite-05** | Expires 2027-01-01
+**draft-lcurley-moq-lite-07** | Individual submission (not WG-adopted) | posted **2026-12-08** | 47 pages | Informational | expires 2027-06-11 | [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/)
 
-**-06 landed in the Sep-24 IETF-127 cutoff batch.** Note the usual code-before-draft lead: [[moq-dev|moq-dev/moq]] commits already reference **`lite-07`** ([#4224](https://github.com/moq-dev/moq/pull/4224), Sep-27) three days after -06 published. Revision contents not yet reviewed here.
-
-> **2026-07-01**: **`draft-lcurley-moq-lite-05` is now on the Datatracker (published June 30) — the `-05` revision the wiki flagged "presumably forthcoming" since May 5 finally lands, and [[moq-dev|moq-dev/moq]] ships the matching wire the same 48 hours.** Datatracker bumps **-04 → -05** (2026-06-30, Informational, expires 2027-01-01), catching the published spec up to the **Lite05 / DRAFT_05** wire version that has been in flight in moq-dev's code since [PR #1374](https://github.com/moq-dev/moq/pull/1374) (May 4). On the implementation side, moq-dev landed a **moq-lite-05 wire push** across June 29–July 1: **[PR #1954](https://github.com/moq-dev/moq/pull/1954) MERGED** *"moq-net: moq-lite-05 SETUP message + PATH parameter"* (+828/−116), **[PR #1963](https://github.com/moq-dev/moq/pull/1963) MERGED** *"moq-net: hook up rest of moq-lite-05 wire (TRACK_INFO, SUBSCRIBE_END, frame timestamps)"* (+854/−64), and — a notable design pivot — **[PR #1962](https://github.com/moq-dev/moq/pull/1962) MERGED** *"moq-net: drop per-frame compression, restore Publisher Max Latency to TRACK_INFO"* (+149/−614), walking back the per-frame DEFLATE experiment (the code side of Luke's June-26 [[discussions-2026-06|"MoQ + Compression" thread]]) and restoring the `max_latency` filter to `TRACK_INFO`. So the published draft and the reference implementation are re-converged on the -05 wire. See [[moq-dev]], [[discussions-2026-06]].
->
-> **lite-06 wire work has begun in code (2026-07-28)** — still `-05` on the Datatracker (no `-06` submitted). [[moq-dev|moq-dev/moq]] merged [PR #2550](https://github.com/moq-dev/moq/pull/2550) *"drop Exclude Hop from ANNOUNCE_REQUEST in lite-06"* (+189/−98), the first in-code sign of a next moq-lite revision — the same in-code-before-Datatracker pattern the -05 wire followed. Watch the Datatracker for a `draft-lcurley-moq-lite-06` submission.
->
-> **Lite05 origin** (historical): [[luke-curley]] opened [moq-dev/moq PR #1374](https://github.com/moq-dev/moq/pull/1374) on **May 4 2026 22:57 UTC** introducing wire version **Lite05 / DRAFT_05** (ALPN `moq-lite-05`, code `0xff0dad05`). Added an opt-in **DATAGRAMS control stream `0x6`** + QUIC datagram delivery (`subscribe_id | sequence | payload`, 1200B cap), 33ms publisher cache, per-subscriber `max_latency` filter. Spec text lives in the separate `moq-wg/moq-drafts` repo; the Datatracker `-05` (June 30) is the published counterpart.
-
-# Author
-- [[luke-curley]] (kixelated@gmail.com)
+**Author**: [[luke-curley]] (kixelated@gmail.com)
+**Wire version**: ALPN `moq-lite-07`, version code `0xff0dad07`
+**Implementation**: [[moq-dev]] (moq-dev/moq), where the draft source lives in `drafts/draft-lcurley-moq-lite.md`
+**Previous revision**: -06 (2026-09-24, 58 pages)
 
 # Abstract
 
-moq-lite is a simplified protocol designed to fanout live content 1->N across the internet. It uses QUIC to prioritize important content during congestion while avoiding head-of-line blocking and respecting encoding dependencies. Though media-focused, the protocol is payload-agnostic and can be proxied by relays/CDNs without access to decryption keys or codec knowledge.
-
-# Relationship to moq-transport
-
-moq-lite is explicitly derived from [[moq-transport]]. The author states: "This draft is based on MoqTransport. The concepts, motivations, and terminology are very similar."
-
-The key difference is design philosophy — moq-lite removes complexity by eliminating what it characterizes as "too many messages, optional modes, and half-baked features" in the full standard.
-
-# Key Simplifications (vs moq-transport)
-
-- **Stream-based architecture** replaces request IDs
-- **Pull-only model** — no unsolicited publishing
-- **Simplified FETCH** — operates as single request/response (unlike moq-transport's multi-group approach)
-- **Extension negotiation** via stream probing rather than parameters
-- **Removed features**: subgroups, object properties, datagrams, paused subscriptions, 30+ message types
-- **UTF-8 strings** replace byte arrays for names
-- **Default subscriptions** start at latest group automatically
-
-# Data Model
-
-Hierarchical structure similar to [[moq-transport]] but simplified:
-- **Sessions** — connections between client and server
-- **Broadcasts** — collections of content from a single source
-- **Tracks** — series of independent content groupings
-- **Groups** — ordered sequences within tracks
-- **Frames** — individual data units
-
-# Implementation
-
-Luke Curley implements moq-lite in [[moq-dev]] (moq-dev/moq), with IETF adapter shims enabling interop with IETF-aligned implementations (draft-14 through draft-23, the last opt-in). **`moq-lite-07` was finalized in code on 2026-12-04 and is the default version** ([#10595](https://github.com/moq-dev/moq/pull/10595)), ahead of any -07 draft on the datatracker (-06 is the published revision). lite-07 splits SUBSCRIBE_DROP into DROP/SKIP/OLD and uses timestamp-based Object IDs; FETCH is no longer served on lite-05/06.
-
-# Version History
-
-| Version | Date | Notes |
-|---------|------|-------|
-| draft-04 | 2026-04-09 | Current |
-| draft-03 | 2026-03-10 | — |
-| draft-02 | 2026-01-13 | — |
-| draft-01 | 2025-10-20 | — |
-| draft-00 | 2025-07-07 | Initial submission |
+From -07: "moq-lite is a real-time 1-to-N live content delivery protocol over QUIC, WebTransport, and QMux." It splits data into Broadcasts, Tracks, Groups and Frames, so relays can fan out, cache, prioritize and drop stale content without head-of-line blocking and without reading payloads. The abstract lists what -07 adds: timestamp-addressed groups, multi-range subscriptions, path-vector relay routing, in-band authorization grants, track listings, per-group DEFLATE compression and datagram tracks.
 
 # Status
 
-Individual submission — not adopted by the MOQ working group. This draft represents Luke Curley's alternative vision for the MOQ protocol, focusing on simplicity over the full feature set of [[moq-transport]].
+Individual submission by Luke Curley. It is not adopted by the MOQ working group. The "Note to Readers" says the text was generated by an AI model from the moq-dev/moq implementation and is maintained alongside it. The draft is Curley's simpler alternative to [[moq-transport]]; -07 calls it a "streamlined companion" to it.
+
+# Relationship to moq-transport
+
+moq-lite reuses the concepts and much of the terminology of [[moq-transport]], and its shared error codes (below 0x20) match moq-transport draft-18 and later. Appendix B of -07 lists the structural differences from moq-transport draft-23:
+
+- **Streams instead of Request IDs**: each transaction (subscription, track info, track listing, auth grant, probe, goaway) has its own bidirectional stream.
+- **Pull-only tracks**: no unsolicited PUBLISH. Tracks are found through the Tracks Stream or an application catalog.
+- **Non-blocking setup**: each peer sends SETUP on a unidirectional stream and does not wait for the other side.
+- **Groups addressed by start timestamp**, not sequential Group IDs. No subgroups, Object ID gaps or object properties.
+- **No FETCH**: single-group and frame-slice reads are bounded SUBSCRIBE Ranges.
+- **Routing and auth are built in**: path-vector relay routing, `/`-delimited UTF-8 paths and in-band prefix-grant AUTH streams are part of the core protocol, not extensions.
+
+# Data Model (-07)
+
+- **Session**: a QUIC, WebTransport or QMux connection.
+- **Broadcast**: a set of Tracks, named by a UTF-8 path (at most 32 segments and 4,096 bytes) and an **Identity**. `(path, Identity, Minted)` names one continuous stream. A restart that keeps timestamps increasing may keep its Identity and raise its **Epoch**.
+- **Track**: either a Track of Groups or a datagram Track, fixed for its lifetime.
+- **Group**: an append-only sequence of Frames, typically one independently decodable unit such as a GOP. A Group is addressed by its **start**: the timestamp of its frame 0. moq-lite has no Group sequence numbers. Group spans `[start, End)` never overlap.
+- **Frame**: an opaque payload with a transport timestamp in the Track's Timescale.
+
+# Session and Version Negotiation
+
+- **QUIC**: TLS ALPN `moq-lite-07`.
+- **WebTransport over HTTP/3**: `WT-Available-Protocols` / `WT-Protocol` headers (QUIC ALPN stays `h3`).
+- **[[qmux|QMux]] over TCP/TLS or WebSocket**: `qmux-VV.moq-lite-07` (or bare `qmux-VV`). The WebSocket binding is in the separate `draft-lcurley-qmux-websocket`.
+- **Fallback**: if no subprotocol negotiation is available, a draft-14-style CLIENT_SETUP (0x20) / SERVER_SETUP (0x21) exchange on a bidirectional stream, with version codes `0xff0dad00 + draft number`.
+
+Each endpoint opens one unidirectional Setup Stream and sends one SETUP message. Parameters: Probe (0x1), Path (0x2), Role (0x3), Cost (0x4), Node ID (0x5), Implementation (0x6), Token (0x7). All integers use moq-transport's leading-ones varint (1 to 9 bytes). Every message except FRAME is capped at 65,535 bytes.
+
+# Streams (-07)
+
+| Stream | ID | Direction | Creator | Purpose |
+|---|---|---|---|---|
+| Group | 0x0 | uni | Publisher | GROUP, FRAMEs, GROUP_END |
+| Setup | 0x1 | uni | Either | one SETUP, then FIN |
+| Subscribe | 0x2 | bidi | Subscriber | SUBSCRIBE / SUBSCRIBE_UPDATE; SUBSCRIBE_START, _END, _DROP, _SKIP, _OLD |
+| Announce | 0x3 | uni | Either | all discovery and routing messages, one per peer |
+| Probe | 0x4 | bidi | Subscriber | bandwidth reports or active probing |
+| Goaway | 0x5 | bidi | Either | graceful shutdown, optional new session URI |
+| Track | 0x6 | bidi | Subscriber | TRACK → immutable TRACK_INFO |
+| Auth | 0x7 | bidi | Either | AUTH → AUTH_OK (prefix grants) / AUTH_ERROR |
+| Tracks | 0x8 | bidi | Subscriber | track listing: TRACKS_ADD / _REMOVE / _FINISH, SYNCED |
+| Datagrams | 0x9 | bidi | Subscriber | subscribe to a datagram Track |
+
+An unknown stream type is reset with NOT_SUPPORTED (0x30). It never closes the session.
+
+# Discovery, Routing and Auth
+
+- **Claims**: a publisher advertises path prefixes with ANNOUNCE_START / UPDATE / END. A claim says paths under the prefix *may* be served; it does not say a broadcast exists. Claims carry Identity, Minted, Epoch, Cost, Priority, flags (Unavailable, Draining, Marked) and a Chain of relays for loop prevention across routing domains. A subscriber edits the set of prefixes it wants with ANNOUNCE_REQUEST.
+- **Hidden paths**: a claim with a path segment starting with `.` below the requested prefix is left out unless ANNOUNCE_REQUEST sets Hidden = 1. Hiding affects discovery only. [[moq-hidden]] defines the same idea for moq-transport.
+- **Relay routing**: relays that both send the Node ID parameter form a path-vector mesh with ROUTE, ROUTE_END, DEAD, DRAIN and ANNOUNCE_FLOOR. Routes have at most 32 hops. Ranking prefers non-draining routes, then higher priority, lower cost, unmarked routes and shorter paths. Other sessions exchange claims only. [[moq-cluster]] is the separate moq-transport extension for relay meshes.
+- **Resolution**: a request resolves against the longest covering prefix. Refusals are terminal; they never fall through to a shorter prefix or move to a sibling claim. Ties break on a 64-bit FNV-1a rendezvous hash of path and Identity.
+- **Failover**: a relay may move a live subscription between claims with the same Identity (including to a higher Epoch), resuming at the next missing frame. It must not splice across different Identities.
+- **Auth Stream**: either side presents a token; the peer answers AUTH_OK with publish and subscribe prefix grants and an expiry, or AUTH_ERROR. An empty token asks for the grant of the connection credential. The active scope is the union of all open grants.
+
+# Subscriptions and Delivery
+
+- **Ranges**: SUBSCRIBE carries one or more Ranges. Each Range has a Start and End Anchor, its own Subscriber Priority and its own Group Order (descending or ascending). Anchor types: None, Time (the Group whose span holds a timestamp), Position (Group start + frame index), Live (join at the live edge minus Min Age, with a Max Age staleness budget) and Joined (resume a live join at a Position). One subscription can ask for the live edge at high priority and history in the background.
+- **One-round-trip reads**: a subscriber can FIN right after SUBSCRIBE to get its bounded Ranges. This replaces FETCH.
+- **Accounting**: the publisher must account for every in-range start. SUBSCRIBE_DROP means not delivered on this subscription only (relays must not cache it). SUBSCRIBE_SKIP means the publisher will never produce a Group there (permanent and cacheable; also stream reset code SKIP, 0x3A). SUBSCRIBE_OLD means expired under a finite live-join Max Age and carries that Max Age.
+- **Expiration**: only Groups reached through a live join expire for staleness. A Group never expires before its successor arrives. Age is timestamp age or arrival age, whichever first reaches Max Age.
+- **Priority**: Subscriber Priority (per Range) wins over Publisher Priority (in TRACK_INFO). Both are u8, higher is more urgent, 128 is the default.
+- **Metadata subscriptions**: with SUBSCRIBE.Meta = 1, the publisher sends Group Streams with frame headers only (sizes and timestamps, no payloads). Example uses are a standby watching a feed or a recording index.
+- **Probe**: the Probe parameter selects None, Report (publisher reports bitrate and RTT) or Increase (publisher pads up to a target within the congestion window).
+
+# Media-Relevant Points
+
+- **Timestamps on the wire**: each frame has a timestamp in the Track's Timescale (from TRACK_INFO). Frame 0's timestamp is the Group start. Later frames carry unsigned deltas, and timestamps never decrease within a Group. Timescale = 0 means a scale-less Track: Group starts are bare numbers and frames carry no deltas.
+- **PTS or DTS is up to the payload format**. A format with B-frames stamps decode time and carries the composition offset in its payload, "as hang's cts container does" (see [[moq-hang]]). Relays forward timestamps unchanged.
+- **Time-based join**: a Time Anchor names a Group by media time. A Live Anchor joins a given number of milliseconds behind the live edge.
+- **Refresh**: TRACK_INFO can set a Refresh ratio and a Refresh Interval. A live-edge join then asks the publisher for a new Group (for video, typically a new GOP) if the bytes after frame 0 in the newest Group exceed Refresh × the size of frame 0. The request goes upstream through SUBSCRIBE_UPDATE.Wanted Start and is rate-limited by Refresh Interval.
+- **Compression**: TRACK_INFO Compression = 1 enables per-group DEFLATE ([[moq-flate]]); FRAME then carries Inflated Size.
+- **Datagram Tracks**: a separate Track kind for unreliable payloads, only over QUIC and WebTransport. Each datagram is `Type (0x0), Subscribe ID, Timestamp, Payload` and at most 1,200 bytes. The timestamp is the datagram's only key.
+- **Payload-agnostic**: relays never parse codecs or containers. End-to-end confidentiality needs an application layer such as [[moq-e2ee]].
+
+# Changes in -07 (from -06)
+
+Based on the -07 changelog and a diff against -06. Most of this is wire-incompatible with lite-06.
+
+- **Groups addressed by timestamp**: Group sequence numbers are replaced by the Group start timestamp. New GROUP_END (Payload Length 0 + End Delta) closes a Group's span. Every Group has at least frame 0.
+- **FRAME reworked**: Payload Length comes first (length + 1; 0 means GROUP_END). Timestamp Delta becomes unsigned and non-decreasing; -06 used signed zigzag deltas. Frame 0 has no delta. Optional Inflated Size for compressed Tracks.
+- **SUBSCRIBE reworked; FETCH removed**: the Fetch Stream (0x3) and single-bounds SUBSCRIBE are replaced by multi-Range Anchors. SUBSCRIBE_OK becomes per-Range SUBSCRIBE_START (with the largest Group). SUBSCRIBE_DROP with an error code becomes DROP / SKIP / OLD. Per-Range Group Order returns; -06 had made newest-first mandatory.
+- **Announce moved to a unidirectional stream**: the bidirectional Announce Stream (0x1) becomes one unidirectional Announce Stream (0x3) per peer. Hop ID lists and Warm/Cold route costs are replaced by Node IDs, path-vector ROUTE messages and a single additive Cost. The Hop SETUP parameter (0x5) becomes Node ID (0x5). Claims gain Identity / Minted / Epoch.
+- **New streams**: Auth (0x7), Tracks (0x8) and Datagrams (0x9). Group datagrams are replaced by separate datagram Tracks. New SETUP parameters Implementation (0x6) and Token (0x7).
+- **TRACK_INFO additions**: Refresh, Refresh Interval, Compression, optional Publisher Max Age and Timescale = 0.
+- **Encoding and errors**: moq-transport's leading-ones varint throughout, a 65,535-byte message cap, and decode errors on control streams close the session. New session codes TOO_MANY_REQUESTS, MALFORMED_AUTH_TOKEN, EXPIRED_AUTH_TOKEN and NOT_SUPPORTED. NO_CAPACITY and its single re-resolution are removed, so every refusal is terminal.
+- **Expiration**: arrival-age expiry comes back (it was removed in -06) and is the only measure on scale-less Tracks.
+- **Scope trimmed**: rules for mapping onto earlier versions and onto moq-transport, and internal relay bookkeeping, are removed. The draft shrank from 58 to 47 pages.
+
+# What -06 Contained (2026-09-24)
+
+-06 was posted in the IETF-127 cutoff batch and was not reviewed on this page at the time. Its main changes from -05:
+
+- Error code registries: separate session and stream codes, with the shared codes taken from moq-transport (stream reset 0x0 became INTERNAL_ERROR, CANCELLED 0x1). It assigned moq-lite stream codes in 0x30–0x39 (NO_CAPACITY, CONTROL_TIMEOUT, GROUP_TOO_LARGE, NOT_FOUND, OLD, EVICTED, UNROUTABLE, WRONG_SIZE, FRAME_TOO_LARGE, TIMESTAMP_MISMATCH).
+- ANNOUNCE_BROADCAST split into ANNOUNCE_START / END / UPDATE with implicit Announce IDs. Announcements became prefix routes ("capability, not inventory") with longest-prefix resolution.
+- Warm and Cold Route Cost fields, SETUP Cost (0x4) and Hop (0x5) parameters, and first-hop identity failover. Exclude Hop was removed from ANNOUNCE_REQUEST.
+- Frame Start / Frame End on SUBSCRIBE and FETCH, Frame Start on GROUP, and "Positions" for starting or ending mid-Group.
+- SUBSCRIBE_END.Group became exclusive. Group Start became an absolute floor, with the start resolved from Subscriber Max Age.
+- Max Latency renamed Max Age. Timestamp age was measured from a Group's "reach" and wall-clock age was removed. Subscriber/Publisher Ordered were removed (newest-first only).
+- SETUP Path can carry `?query`. The QMux-over-WebSocket binding moved to `draft-lcurley-qmux-websocket`. The GOAWAY URI is capped at 8,192 bytes and is server-only.
+
+-06 still had the bidirectional Announce Stream, a Fetch Stream, Group sequence numbers, signed zigzag frame timestamp deltas and single-frame Group datagrams. -07 replaced all of these.
+
+# Implementation
+
+[[moq-dev]] (moq-dev/moq) is the reference implementation. Its `moq-net` crate speaks moq-lite-01 through -07 and moq-transport drafts 18, 20 and 22, with draft-23 opt-in. It bridges between moq-lite and moq-transport sessions.
+
+- moq-lite-07 has been the default since [#10595](https://github.com/moq-dev/moq/pull/10595) (merged 2026-12-04). That PR renamed the interim ALPN `moq-lite-07-wip` to `moq-lite-07`. The first release with it is **moq-relay v0.22.0** (2026-12-07).
+- `moq-lite-08-wip` was added on `main` in [#10847](https://github.com/moq-dev/moq/pull/10847) (merged 2026-12-07). It is off by default and offered only when a caller names it. The source says its wire is still lite-07's. It is not in the 0.22.0–0.22.2 release tags, which were cut from an earlier commit.
+- [#11191](https://github.com/moq-dev/moq/pull/11191) "polish and align all drafts with implementation for publish" audited all drafts in `drafts/` against the Rust and TypeScript code. It merged at 23:02 UTC on 2026-12-08, about 50 minutes after the datatracker posting.
+
+# Version History
+
+| Rev | Posted | Pages | Notes |
+|---|---|---|---|
+| -07 | 2026-12-08 | 47 | Timestamp-addressed Groups, multi-Range SUBSCRIBE, path-vector routing, Auth/Tracks/Datagrams streams. Posted with 11 other Curley drafts. |
+| -06 | 2026-09-24 | 58 | Prefix routes, Warm/Cold costs, Positions, error registries. IETF-127 cutoff batch. |
+| -05 | 2026-06-30 | 40 | Setup Stream, Track Stream + TRACK_INFO, Timescale, SUBSCRIBE_END, frame timestamps, group datagrams, QMux bindings. (Datatracker time 2026-07-01 00:41 UTC.) |
+| -04 | 2026-04-09 | 23 | Hop ID list + Exclude Hop, GOAWAY stream, PROBE RTT. |
+| -03 | 2026-03-17 | 22 | ALPN version negotiation, FETCH, PROBE, SUBSCRIBE_DROP. |
+| -02 | 2025-11-12 | 18 | SessionCompat stream. |
+| -01 | 2025-07-22 | 17 | Message Length on all messages. |
+| -00 | 2025-07-22 | 15 | Initial submission. |
+
+Implementation milestones in [[moq-dev]]. moq-dev usually ships a wire version in code before the matching draft:
+
+- **Lite05**: first prototyped in [#1374](https://github.com/moq-dev/moq/pull/1374) (opened 2026-05-04, closed unmerged) as wire version Lite05, ALPN `moq-lite-05`, code `0xff0dad05`. It had an opt-in DATAGRAMS control stream, QUIC datagram delivery with a 1,200-byte cap, a 33 ms publisher cache and a per-subscriber `max_latency` filter. The -05 wire landed on 2026-06-30, the same day the draft was posted: [#1954](https://github.com/moq-dev/moq/pull/1954) (SETUP + PATH), [#1963](https://github.com/moq-dev/moq/pull/1963) (TRACK_INFO, SUBSCRIBE_END, frame timestamps) and [#1962](https://github.com/moq-dev/moq/pull/1962) (dropped per-frame compression and restored Publisher Max Latency to TRACK_INFO; see [[discussions-2026-06]]).
+- **Lite06**: code work began on 2026-07-28 with [#2550](https://github.com/moq-dev/moq/pull/2550) (drop Exclude Hop from ANNOUNCE_REQUEST), two months before the -06 draft.
+- **Lite07**: work under `moq-lite-07-wip` was underway by 2026-09-27 ([#4224](https://github.com/moq-dev/moq/pull/4224)), three days after -06 was posted. It was finalized and made the default on 2026-12-04 ([#10595](https://github.com/moq-dev/moq/pull/10595)) and published as -07 on 2026-12-08.
+- **Lite08**: `moq-lite-08-wip` on `main` since 2026-12-07 ([#10847](https://github.com/moq-dev/moq/pull/10847)), opt-in.
 
 # External Links
 - [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/)
+- [-07 text](https://www.ietf.org/archive/id/draft-lcurley-moq-lite-07.txt)
 - [moq-dev/moq implementation](https://github.com/moq-dev/moq)
 - [Documentation](https://doc.moq.dev/)
 
 # Related
-- [[moq-transport]] — The IETF WG standard that moq-lite simplifies
-- [[moq-dev]] — Implementation of moq-lite
-- [[luke-curley]] — Author
+- [[moq-transport]] — the WG protocol that moq-lite simplifies
+- [[moq-dev]] — reference implementation
+- [[luke-curley]] — author
+- [[moq-cluster]] — relay-mesh extension for moq-transport (moq-lite-07 has its own routing)
+- [[moq-hidden]] — hidden paths for moq-transport
+- [[moq-flate]] — per-group DEFLATE used by TRACK_INFO Compression
+- [[moq-timestamp]] — the same idea for moq-transport: timestamps carried in Group and Object IDs
+- [[moq-hang]] — Curley's media format carried over moq-lite
+- [[moq-e2ee]] — end-to-end encryption layer
+- [[qmux]] — QMux transport binding

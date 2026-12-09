@@ -2,11 +2,53 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-05
+last_updated: 2026-12-09
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-09 — Twelve Curley drafts; moq-dev 0.22.0; moq-uri adopted
+
+**TL;DR**:
+- Curley posts 12 individual drafts on Dec-08 (moq-lite-07, hang-04, three new -00s). Chairs adopt moq-uri (Dec-07).
+- CMSF #30/#31 merged; Law's #33 aligns CMSF with MSF -02. moq-transport merges #2056 (reserved namespaces).
+- **Implementations**: moq-dev 0.22.0 (relay v0.17.19 → v0.22.1), 231 merges; moqtail #519; Eyevinn moqtransport v0.16.0.
+- **Interop**: Dec-09 = 434/335/51 of 831 (52.2%), +0.6 pt vs Dec-05; moq-dev-rs relay broke Dec-07, back Dec-09.
+
+**Operation**: Update (manual; window Dec-05 21:37 UTC → Dec-09 17:30 UTC)
+**Sources**:
+- Slack: **checked**, Dec-05 21:37 UTC → Dec-09, all six channels plus `in:#moq is:thread after:2026-12-04`. `#moq`: 4 more replies in the auth-expiry thread (Gupta, afrind; Dec-05 23:47 → Dec-06 00:10 UTC); Chris Lemmons on the COSE Composite Claims adoption call (Dec-07, also in `#moq-auth-design-team`); afrind on GOAWAY vs REQUEST_UPDATE (Dec-09, no replies). Other channels quiet.
+- IETF Datatracker: twelve `draft-lcurley-*` revisions on Dec-08 22:11 UTC: moq-lite-07 (47 pp), cluster-02, e2ee-01, flate-01, hang-04 (29 pp), mpegts-01, solicit-01, timestamp-02, qmux-websocket-01, and new hidden-00, socket-00, namespace-count-00; all saved to `sources/ietf-drafts/` (previous revisions diffed in a scratch directory only). `draft-jennings-moq-uri` state → *Adopted by a WG* (Dec-07). No other MoQ draft. interim-31: still no minutes. interim-32 (Dec-14): agenda still "TBD". draft-cenzano-moq-media-interop: still -03 (expired).
+- Mailing list: Westerlund *"Re: WG adoption of draft-jennings-moq-uri-01"* (Dec-07); Secretariat *"Milestones changed"* (Dec-07: WARP milestone → draft-ietf-moq-msf; Privacy Pass milestone → draft-ietf-moq-privacy-pass-auth); weekly GitHub digest (Dec-06); Law *"February Interim - visa letter of invitation"* (Dec-09).
+- GitHub `moq-wg`: moq-transport merged [#2056](https://github.com/moq-wg/moq-transport/pull/2056) (Dec-08, closes #1943). New: [#2084](https://github.com/moq-wg/moq-transport/issues/2084) (Duke, out-of-range FETCH objects), [#2085](https://github.com/moq-wg/moq-transport/pull/2085) (afrind, INCLUDE_PROPERTIES=0 needs Track Properties, for #2059). Reviews/comments on #2070 (SWITCH_FROM: Simon, Law, Suhas), #2069 (Vasiliev approved; Suhas), #2083 (Vasiliev, Swett), #2048, #2003, #1681, #1857, #1983; #1853 rebased. cmsf: [#30](https://github.com/moq-wg/cmsf/pull/30) and [#31](https://github.com/moq-wg/cmsf/pull/31) merged (Dec-07); Law's issue [#32](https://github.com/moq-wg/cmsf/issues/32) and PR [#33](https://github.com/moq-wg/cmsf/pull/33) (+540/−53, MSF -02 alignment; Simon reviewed); #29 reply to Jennings. msf, loc, secure-objects, privacy-pass, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 231 merges (+1,794,523/−673,379, of which the 0.22.0 cut merge [#10834](https://github.com/moq-dev/moq/pull/10834) is +1.43M/−404k; the other 229: +363.6k/−269.5k). Releases moq-relay **v0.22.0** (Dec-07 01:10 UTC) and **v0.22.1** (Dec-08 07:21 UTC); moq-cli, moq-ffi, libmoq, moq-gst v0.22.0/0.22.1/0.22.2. [#10805](https://github.com/moq-dev/moq/pull/10805) shared 0.22.0 version for 41 packages, [#10757](https://github.com/moq-dev/moq/pull/10757) MIGRATE.md, [#10847](https://github.com/moq-dev/moq/pull/10847) moq-lite-08-wip (opt-in), [#10865](https://github.com/moq-dev/moq/pull/10865) session credential on moq-transport requests, [#10816](https://github.com/moq-dev/moq/pull/10816) live-group FETCH capped at Largest Object, [#11191](https://github.com/moq-dev/moq/pull/11191) drafts aligned for publication, [#10636](https://github.com/moq-dev/moq/pull/10636)/[#10642](https://github.com/moq-dev/moq/pull/10642) CEA-608 caption tracks, [#9598](https://github.com/moq-dev/moq/pull/9598) MP4 import, [#10781](https://github.com/moq-dev/moq/pull/10781) audio rendition languages, [#10858](https://github.com/moq-dev/moq/pull/10858) moq-transcribe; WebVTT/SubRip export ([#10828](https://github.com/moq-dev/moq/pull/10828)) reverted ([#11071](https://github.com/moq-dev/moq/pull/11071)).
+  - **moqtail**: [#519](https://github.com/moqtail/moqtail/pull/519) TypeScript API improvements (+596/−171); new [#520](https://github.com/moqtail/moqtail/pull/520)/[#521](https://github.com/moqtail/moqtail/pull/521) (Video.js v10 adapter, Christian Pillsbury); #511 still open. **Eyevinn/moqtransport**: v0.16.0 ([#34](https://github.com/Eyevinn/moqtransport/pull/34), quic-go v0.66.0, webtransport-go v0.14.0). Eyevinn/warp-player: dependency PRs only. google/quiche moqt: one commit (`WireTrackNamespace` constructor). moq-rs, moq-js, birneee, moqlivemock, locmaf: no activity.
+- Interop runner: [Dec-06](https://englishm.github.io/moq-interop-runner/results/2026-12-06_001625/report.html) 429/339/51/12 of 831 (51.6%); [Dec-07](https://englishm.github.io/moq-interop-runner/results/2026-12-07_001620/report.html) 417/352/51/11 (50.2%); [Dec-08](https://englishm.github.io/moq-interop-runner/results/2026-12-08_001451/report.html) 427/342/51/11 (51.4%); [Dec-09](https://englishm.github.io/moq-interop-runner/results/2026-12-09_001502/report.html) 434/335/51/11 (52.2%), 22×21, target draft-18, at 247 · ahead 555 · behind 29. Runner merges (re-derived with `gh pr list`): #213, #219, #221, #222 (Dec-05), #223 (Dec-06), #225, #227 (Dec-07), #226, #228 (Dec-08). Issues #224 and #220 closed. Open: #229, #212, #175.
+- MoQ Monthly: still #2. Wiki repo issues: none open. Nightly job host mbp1 unreachable over SSH (no nightly commits since Dec-05).
+
+**Pages updated**:
+- [[moq-lite]], [[moq-hang]], [[moq-timestamp]], [[moq-cluster]], [[moq-solicit]], [[moq-mpegts]], [[moq-flate]], [[moq-e2ee]]: new revisions described; the never-reviewed moq-lite-06 contents summarized; dated blockquotes on moq-lite, moq-hang and moq-timestamp folded into version tables. Corrections: moq-lite -00 to -03 dates, moq-dev #1374 and #2179 closed unmerged, cluster #2585 date, timestamp -01 had no Duration property.
+- [[moq-hidden]], [[moq-socket]], [[moq-namespace-count]]: **new pages**.
+- [[qmux]]: new section on `draft-lcurley-qmux-websocket-01`. [[moq-timestamp-properties]]: overlap paragraph updated for timestamp-02.
+- [[moq-discovery]]: adopted by the WG; old dated blockquotes folded into the Status lineage.
+- [[moq-transport]]: `.session` bullet (#2056 merged), Mandatory Track Properties (#2085), fill-fetch (#2048/#2069), new SWITCH_FROM bullet (#2070), consensus-call deadline passed.
+- [[moq-cmsf]]: #30/#31 merged; new highlights for #33 (MSF -02 alignment) and #29 (capability preflight).
+- [[moq-c4m]]: COSE Composite Claims dependency and its adoption call.
+- [[moq-dev]]: new top highlight for 0.22.0 and the Dec-08 draft batch; Protocol section states lite-07/lite-08-wip.
+- [[moqtransport]]: v0.16.0. [[luke-curley]]: current draft list.
+- [[interop-runner]]: Dec-09 Latest, Dec-06–08 Prior; older December cuts shortened; registration notes for #213, #225, #227, #228.
+- [[interim-meetings]]: London visa letters; interim-32 agenda still TBD.
+- [[discussions-2026-12]]: new section *Activity (Dec 5–9)*. [[index]]: draft rows, digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *moq-lite and MOQT keep moving apart, and extensions bridge them.* lite-07 names Groups by time, has no FETCH and routes relays itself. The hidden, namespace-count, solicit and cluster drafts bring moq-lite behaviour to MOQT as extensions, which is how moq-dev interoperates.
+- *Hang is now a media format spec with broadcast features*: CEA-608 captions, colour and HDR metadata, a composition-offset container for B-frames, and HLS/DASH segment rules. Recording left the draft.
+- *moq-dev carries decode time in Group and Object IDs on every moq-transport draft* (timestamp-02). That differs from the property-based timestamp drafts and breaks timed-track interop with older moq-net peers.
+- *CMSF's open question is whether the CMAF header may change inside a MOQT track.* Law's #33 allows it per Group, for DRM rotation; Simon argues a CMAF track has exactly one header.
+- *The interop dip was a deployment break, not a protocol one.* moq-relay 0.22.0's stricter auth broke the runner's adapter for two nightly runs, and the fixed relay passes more cells than before.
 
 # 2026-12-05 — AI token-streams draft; MSF timeline paging
 
