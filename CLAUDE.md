@@ -52,7 +52,10 @@ only the creation date and is not shown. Quartz's own alias list does not
 include `last_updated`, so `quartz/plugins/transformers/frontmatter.ts` adds it
 — without that patch every page silently displayed its creation date instead.
 So a page whose `last_updated` is not bumped will look stale on the site even
-after a real update. There is deliberately **no** reading-time estimate: it was
+after a real update. Never add `updated:`, `modified:`, `lastmod:` or
+`last-modified:` as well: Quartz reads those before `last_updated`, so a stale
+one freezes the displayed date (the index page showed 2026-11-27 for two weeks
+this way). The pre-commit frontmatter check rejects them. There is deliberately **no** reading-time estimate: it was
 removed from `ContentMeta` and the OG card because it drifts as pages grow.
 
 ### Cross-References

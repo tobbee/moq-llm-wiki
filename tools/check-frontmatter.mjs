@@ -31,17 +31,31 @@ for (const file of process.argv.slice(2)) {
     continue
   }
 
+  let data
   try {
-    yaml.load(lines.slice(1, end).join("\n"))
+    data = yaml.load(lines.slice(1, end).join("\n"))
   } catch (err) {
     // Reported verbatim: line numbers are relative to the frontmatter block,
     // matching what the failing `npx quartz build` prints.
     console.error(`${file}: ${err.message}\n`)
     failed++
+    continue
+  }
+
+  // Quartz takes the displayed "Updated" date from the first of these keys it
+  // finds (quartz/plugins/transformers/frontmatter.ts), and `last_updated`
+  // comes last. Any of the others silently wins over `last_updated`: the
+  // index page carried a stale `updated:` and showed 2026-11-27 for two weeks.
+  const shadowing = ["modified", "lastmod", "updated", "last-modified"]
+  for (const key of shadowing) {
+    if (data && typeof data === "object" && key in data) {
+      console.error(`${file}: '${key}:' overrides 'last_updated:' on the site; remove it and use 'last_updated:' only\n`)
+      failed++
+    }
   }
 }
 
 if (failed > 0) {
-  console.error(`${failed} page(s) with invalid frontmatter -- \`npx quartz build\` would fail on these.`)
+  console.error(`${failed} frontmatter problem(s) -- fix them before the site is built.`)
   process.exit(1)
 }
