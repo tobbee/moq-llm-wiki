@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: current
 ---
 
@@ -149,7 +149,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

@@ -2,11 +2,46 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-10 — Fill-fetch and SWITCH_FROM review; CMSF header debate
+
+**TL;DR**:
+- No new drafts or merges. moq-transport review: Jennings requests changes on #2069; Simon finds a fill-failure gap in #2070.
+- Marzot's #2086 allows provisional session-level track names. Einarsson backs Simon on CMSF #33: one CMAF header per track.
+- **Implementations**: moq-dev 8 merges (+10.3k/−1.5k), kuic multipath route (#11208), no tag; moqtail `perf` load test (#522).
+- **Interop**: Dec-10 = 432/333/51 of 831 (52.0%), −0.2 pt vs Dec-09; Red5 remote relay 8 → 0 passing cells.
+
+**Operation**: Update (manual; window Dec-09 17:30 UTC → Dec-10 10:00 UTC)
+**Sources**:
+- Slack: **checked**, Dec-09 17:30 UTC → Dec-10, all six channels plus `is:thread after:2026-12-08`. `#moq`: two replies in afrind's GOAWAY vs REQUEST_UPDATE thread (Marzot 18:50 UTC, afrind 20:31 UTC). Other channels quiet.
+- IETF Datatracker: no new or revised MoQ draft (no `new_revision` event for a `moq` document since Dec-09 17:00 UTC). interim-31: still no minutes. interim-32 (Dec-14): agenda document still reads "TBD". draft-cenzano-moq-media-interop: still -03 (expired).
+- Mailing list: nothing after Law's Dec-09 visa-letter message.
+- GitHub `moq-wg`: moq-transport: no merge. New PR [#2086](https://github.com/moq-wg/moq-transport/pull/2086) (Marzot, provisional registrations for session-level track names, fixes #2082). [#2069](https://github.com/moq-wg/moq-transport/pull/2069): Swett commit `cdd8598` clarifying which REQUEST_UPDATEs reset a fill; Jennings CHANGES_REQUESTED (Dec-09 23:43 UTC); Suhas suggestion. [#2070](https://github.com/moq-wg/moq-transport/pull/2070): Suhas and Simon review thread (Dec-09 21:17 → Dec-10 07:09 UTC). cmsf: four review comments by Einarsson on [#33](https://github.com/moq-wg/cmsf/pull/33) (Dec-09 21:24–22:02 UTC). msf, loc, secure-objects, privacy-pass, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 8 merges (+10,294/−1,510), no release (moq-relay v0.22.1 stands). [#11208](https://github.com/moq-dev/moq/pull/11208) kuic many-path route for multipath QUIC, RFC 10069 (dawsinb, +3,538/−903); [#11222](https://github.com/moq-dev/moq/pull/11222) backports five stability fixes to `release` (+3,189/−245); [#11221](https://github.com/moq-dev/moq/pull/11221), [#11233](https://github.com/moq-dev/moq/pull/11233), [#11244](https://github.com/moq-dev/moq/pull/11244) lite-06/lite-07 route-claim fixes; [#11234](https://github.com/moq-dev/moq/pull/11234) imports 22 triaged GitHub issues as quests.
+  - **moqtail**: [#522](https://github.com/moqtail/moqtail/pull/522) client `perf` mode (+3,329/−1,586, replaces `scripts/perf-test.sh`); client published as a Docker image too; #520/#521 marked ready for review; #508–#510 and #515 labelled `bug`. moq-rs, moq-js, google/quiche moqt, birneee, moqlivemock, warp-player, moqtransport, locmaf: no activity.
+- Interop runner: [Dec-10](https://englishm.github.io/moq-interop-runner/results/2026-12-10_001752/report.html) 432/333/51/15 of 831 (52.0%), 22×21, target draft-18, at 247 · ahead 555 · behind 29. Versus Dec-09: 8 pass→fail and 4 fail→timeout, all against red5-moq-relay (remote); 6 fail→pass (moq-net-media-ts → moqx ×3, imquic and quic-zig → moqtail draft-22, aiomoqt → moq-go). moqt-nr relay 0 pass for a sixth night. Runner merges (re-derived with `gh pr list`): none since #228 (Dec-08). Open: #229, #212, #175.
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-transport]]: `.session` bullet (#2086), Fill-Fetch bullet (#2069 review), SWITCH_FROM bullet (the X/X+10 flow and the fill-failure gap).
+- [[moq-cmsf]]: #33 highlight records Einarsson's review.
+- [[moqtail]]: new Components bullet for the Rust test client and its `perf` mode.
+- [[interop-runner]]: Dec-10 Latest; Dec-09 folded into the Prior paragraph.
+- [[interim-meetings]]: interim-32 agenda still TBD as of Dec-10.
+- [[discussions-2026-12]]: new section *Activity (Dec 9–10)*. [[index]]: digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Fill fetch is close but not settled.* Vasiliev approved #2069, but Jennings blocks it on unclear relay behaviour and on coalescing, which he would rather forbid.
+- *SWITCH_FROM's "best effort" needs a failure model.* Simon's walk-through shows the PR handles a relay that is ahead, but a failed fill would leave a gap on both tracks.
+- *CMSF's time model for switching is unsettled.* MSF's switch points count Objects, so tracks with different frame rates or GOP lengths break it; Einarsson wants one keyframe per Group in CMSF draft-02 and the question taken to MSF.
+- *Red5's remote relay looks like an endpoint outage, not a regression*: every one of its passing pairs failed on both transports in the same night.
 
 # 2026-12-09 — Twelve Curley drafts; moq-dev 0.22.0; moq-uri adopted
 
