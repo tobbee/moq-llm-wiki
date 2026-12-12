@@ -2,11 +2,51 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-12 — LOCMAF design team proposed; draft-21 consensus call
+
+**TL;DR**:
+- Chairs propose a WG design team with MPEG experts for LOCMAF's content coding, led by Einarsson (Dec-11).
+- Duke closes the draft-20 call and opens -20 → -21 (due Jan-4); Dec-14 agenda: LOCMAF, SWITCH, Subgroup Properties.
+- **Implementations**: moq-dev 130 merges (+48.7k/−60.8k), relay v0.22.2, drops Dart and OBS; moqtail #520 Video.js.
+- **Interop**: Dec-12 = 424/338/51 of 831 (51.0%), −1.0 pt vs Dec-10; quiche-moq remote endpoint down since Dec-11.
+
+**Operation**: Update (manual; window Dec-10 10:00 UTC → Dec-12 07:20 UTC)
+**Sources**:
+- Slack: **checked**, Dec-10 10:00 UTC → Dec-12 07:20 UTC, all six channels plus `is:thread after:2026-12-09` (workspace-wide). Nothing new; the last message is afrind's Dec-09 20:31 UTC reply in the GOAWAY thread.
+- IETF Datatracker: no new or revised MoQ draft (no `new_revision` event for a MoQ-related draft since Dec-10 09:00 UTC). interim-32: agenda rev-01 and chair slides posted Dec-10 23:19 UTC. interim-31: still no minutes. draft-cenzano-moq-media-interop: still -03 (expired).
+- Mailing list: Frindell *"Draft Agenda for 12/14 Interim"* (Dec-10 21:37 UTC); Duke *"Re: Draft-20 diff consensus call"* (closed, Dec-10 23:09 UTC) and *"draft-20 to -21 consensus call"* (Dec-10 23:17 UTC); Westerlund *"Proposed way forward with LOCMAF"* (Dec-11). All four read from the archive.
+- GitHub `moq-wg`: moq-transport merged [#2083](https://github.com/moq-wg/moq-transport/pull/2083) (Dec-10 19:18 UTC, closes #1987–#1989); closed #1674. Approvals on [#2064](https://github.com/moq-wg/moq-transport/pull/2064) (Swett, Frindell, Vasiliev), [#2085](https://github.com/moq-wg/moq-transport/pull/2085) (Swett) and [#1853](https://github.com/moq-wg/moq-transport/pull/1853) (Swett). Review threads on [#2069](https://github.com/moq-wg/moq-transport/pull/2069) and #1853. New: [#2089](https://github.com/moq-wg/moq-transport/pull/2089) (Frindell, application-specific vs Private Use ranges), [#2088](https://github.com/moq-wg/moq-transport/pull/2088) (Gupta, heading fix), issue [#2087](https://github.com/moq-wg/moq-transport/issues/2087) (Rathee, unplanned publisher disconnection). cmsf: Law's reply and Simon's two reviews with suggestions on [#33](https://github.com/moq-wg/cmsf/pull/33) (Dec-10). msf, loc, secure-objects, privacy-pass, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 130 merges (+48,727/−60,814). Releases moq-relay v0.22.2 and moq-cli, moq-ffi, moq-gst, libmoq v0.22.3 (Dec-11 ~03:40–04:25 UTC). [#11240](https://github.com/moq-dev/moq/pull/11240) kuic extra paths (+9,556/−816); [#11332](https://github.com/moq-dev/moq/pull/11332) deletes Dart/Flutter bindings (−9.8k); [#11347](https://github.com/moq-dev/moq/pull/11347) OBS to moq-dev/obs (−19.6k); [#11334](https://github.com/moq-dev/moq/pull/11334) moq-transcribe to moq.pro; [#10666](https://github.com/moq-dev/moq/pull/10666)/[#10667](https://github.com/moq-dev/moq/pull/10667)/[#10696](https://github.com/moq-dev/moq/pull/10696) relay embedder hooks (Frando); [#11130](https://github.com/moq-dev/moq/pull/11130) direct named-broadcast reads; [#10978](https://github.com/moq-dev/moq/pull/10978) iOS capture.
+  - **moqtail**: [#520](https://github.com/moqtail/moqtail/pull/520) merged (`<moqtail-video>` on the Video.js v10 adapter, +372/−232); [#524](https://github.com/moqtail/moqtail/pull/524) opened (`<moqtail-canvas>` for LOC).
+  - **Eyevinn**: moqlivemock [#187](https://github.com/Eyevinn/moqlivemock/pull/187) (moqtransport v0.16.0, quic-go v0.66.0, webtransport-go v0.14.0); moqtransport [#35](https://github.com/Eyevinn/moqtransport/pull/35) (`x/net` v0.64.0). No releases.
+  - moq-rs, moq-js, google/quiche moqt, birneee, warp-player, locmaf: no activity.
+- Interop runner: [Dec-11](https://englishm.github.io/moq-interop-runner/results/2026-12-11_001807/report.html) 413/349/51/18 (49.7%) and [Dec-12](https://englishm.github.io/moq-interop-runner/results/2026-12-12_001736/report.html) 424/338/51/18 (51.0%), 22×21, target draft-18, at 247 · ahead 555 · behind 29. Dec-10 → Dec-11: 22 pass→fail, 3 fail→pass, 3 fail→timeout. Dec-11 → Dec-12: 14 fail→pass, 3 pass→fail. summary.json diffed per cell; one quiche-moq log read (connect timeout to `quichemoq.dev:443`). Runner merges (re-derived with `gh pr list`): none since #228 (Dec-08). Open: #229, #212, #175.
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-locmaf]]: status line and a new bullet for the chairs' Dec-11 design-team proposal; Dec-16 MPEG meeting time.
+- [[moq-transport]]: Fill-Fetch bullet (Dec-10 replies, #2064), SWITCH_FROM bullet (#1674 closed, Dec-14 slot), new bullets on registry ranges (#1853/#2089) and unplanned disconnection (#2087), consensus-call highlight (draft-20 closed, -21 opened).
+- [[moq-cmsf]]: #33 highlight records Law's agreement and Simon's suggested text.
+- [[interim-meetings]]: interim-32 agenda.
+- [[interop-runner]]: Dec-12 Latest; Dec-10 and Dec-11 folded into the Prior paragraph.
+- [[moq-dev]]: new highlight on post-0.22 pruning and kuic multipath; 0.22.3 patch train.
+- [[moqtail]]: Components bullet for the player elements.
+- [[tobbe-einarsson]]: LOCMAF -02 and the proposed design-team lead role.
+- [[discussions-2026-12]]: new section *Activity (Dec 10–12)*. [[index]]: LOCMAF row and digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *The LOCMAF venue question has a proposed answer.* The IETF would specify the content coding in an open design team with MPEG experts, while MPEG looks at ISOBMFF additions and a possible CMAF profile. It is still a proposal, with feedback invited before and at the Dec-14 interim.
+- *The WG is ratifying old diffs before draft-24.* The draft-20 call closed and the editorial -21 call runs to Jan-4, with -22 next, while the January target remains draft-24.
+- *CMSF drops in-track header changes.* With Law agreeing, `cmaf` tracks are limited to `inline` and `track-property` init data, so DRM key rotation cannot rely on a new header per Group.
+- *Most of the interop drop is endpoint outages, not regressions.* quiche-moq's remote endpoint stopped answering; oracle-relay and aiomoqt-relay dipped for one night and came back.
 
 # 2026-12-10 — Fill-fetch and SWITCH_FROM review; CMSF header debate
 

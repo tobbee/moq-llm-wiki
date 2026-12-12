@@ -2,7 +2,7 @@
 title: "MOQtail"
 tags: [implementation, relay, publisher, subscriber]
 date: 2026-04-10
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 status: current
 ---
 
@@ -21,6 +21,7 @@ MOQ Transport protocol libraries for publisher, subscriber, and relay components
 - **Subscriber** — media subscription library
 - **Demo apps** — real-time, live, and on-demand examples, plus `apps/client-js` (browser subscriber) and `apps/meet` (WebRTC-over-MoQ video-conferencing demo)
 - **Test client** (`apps/client`, Rust) — `run` publishes, subscribes, fetches and discovers namespaces against a relay; `perf` (since Dec 2026, [PR #522](https://github.com/moqtail/moqtail/pull/522)) load-tests a relay with timestamped tracks and many subscriber sessions spread over forked worker processes, with a terminal view of throughput, gaps and latency and an optional JSON report. It replaces the old `scripts/perf-test.sh`.
+- **Player elements** — `<moqtail-video>` is built on a Video.js v10 media adapter (`MOQtailVideoAdapter`, [PR #520](https://github.com/moqtail/moqtail/pull/520), Christian Pillsbury, Dec 2026), so MOQtail playback also works from Video.js for React. Open [PR #524](https://github.com/moqtail/moqtail/pull/524) (Deniz Ugur) adds `<moqtail-canvas>`, which plays live LOC on a `<canvas>`, and makes `client-js` prefer it with `<moqtail-video>` as fallback.
 - **Transports** — WebTransport and raw QUIC (raw-QUIC support added June 2026, [PR #204](https://github.com/moqtail/moqtail/pull/204) / [#205](https://github.com/moqtail/moqtail/pull/205))
 
 # Draft support
