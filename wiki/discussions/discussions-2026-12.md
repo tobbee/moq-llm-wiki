@@ -2,11 +2,29 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 12–14): LOCMAF design-team plan; quiet weekend before the interim
+
+**LOCMAF design team: how it would run.** On Dec-13 [[tobbe-einarsson|Einarsson]] posted his plan for the design team the chairs proposed on Dec-11 ([list](https://mailarchive.ietf.org/arch/msg/moq/8bcJ3uAfwY0LAagKgKXZSJcHE2k/)), to be discussed at the Dec-14 interim. The mission is the LOCMAF content coding only, starting from -02 with MPEG experts invited: how a CMAF chunk's metadata is encoded in a LOCMAF Object and how a receiver rebuilds the chunk. The MOQT mapping and catalog signaling stay with the WG, and CMAF profiles and ISOBMFF go to MPEG WG 3. Membership is open and public; work happens in GitHub issues and PRs, with decisions summarized on the list, rare online calls with published notes, a status report before each interim and IETF meeting, and a target of a WG document by mid-2027. He cites implementations from four sources (Eyevinn, moqtail, Red5's moq-playa and moqxr, Shaka Player) and a 20-vector test corpus that moqtail and Red5 already match byte for byte, and he asks the chairs for a separate design-team mailing list and whether the draft and vectors can stay in Eyevinn's GitHub organization. He will also raise the design team at MPEG's open File Format and CMAF meeting on Dec-16 at 16:00 UTC. See [[moq-locmaf]].
+
+**moq-transport.** One editorial merge, [#2088](https://github.com/moq-wg/moq-transport/pull/2088) (Gupta, Authorization Payloads heading). Frindell's comments, mostly from a Dec-14 review pass:
+- On [#2089](https://github.com/moq-wg/moq-transport/pull/2089) (application-specific vs Private Use ranges), [[suhas-nandakumar|Suhas]] asked whether scarce one-byte code points should rather go to specs MOQT depends on, such as secure objects, C4M, Privacy Pass and MSF. Frindell answered that the range is for MSF, as agreed with [[victor-vasiliev|Vasiliev]], and could shrink to 8 or 16 points, since relays cannot act on them.
+- On [#2087](https://github.com/moq-wg/moq-transport/issues/2087) (unplanned publisher disconnection) he said tearing the broadcast down is relay policy, not a spec requirement, and suggested a PUBLISHER_LOST error code; a subscriber-set reconnect timeout ([#1489](https://github.com/moq-wg/moq-transport/issues/1489)) was closed without action last year. He also asked the reporter for shorter issues.
+- He approved Swett's [#2072](https://github.com/moq-wg/moq-transport/pull/2072) (extensibility and version compatibility) with nits, and unparked [[cullen-jennings|Jennings]]'s [#1971](https://github.com/moq-wg/moq-transport/pull/1971), which moves the URI definition to the now-adopted moq-uri draft, asking for a rebase and merge.
+- On SWITCH_FROM ([#2070](https://github.com/moq-wg/moq-transport/pull/2070)) [[yu-you|Yu You]] proposed a switch priority that applies only while a switch is pending, instead of reusing SUBSCRIBER_PRIORITY.
+
+See [[moq-transport]] and [[moq-discovery]].
+
+**Slack and list.** The MoQ channels were quiet. In the workspace's `#general` channel, Red5's Paul Gregoire posted quicst, a Rust QUIC stack he wrote with Claude after reading about kuic and mvfstr. Matt Joras said it follows much of mvfstr's architecture and invited contributions instead, and [[luke-curley|Curley]] noted that its benchmark ran kuic on a baseline harness instead of its fast driver. On the list, apart from Einarsson's message, only the weekly GitHub digest (Dec-13). No new or revised MoQ draft. The Dec-14 interim materials are unchanged since Dec-10, and the Nov-30 interim still has no minutes.
+
+**Implementations.** [[moq-dev]] merged 216 PRs (+76.8k/−30.7k), nearly all relay performance and kuic work, and released moq-gst and moq-ffi 0.22.4 (Dec-14); moq-relay stays at v0.22.2. kuic moves traffic off a silent path ([#11395](https://github.com/moq-dev/moq/pull/11395)), adapts its ACK frequency to the congestion window ([#11325](https://github.com/moq-dev/moq/pull/11325)) and grants connection credit in priority order ([#11411](https://github.com/moq-dev/moq/pull/11411), backported to `release`). A tiered live-group cache keeps a ~1 MiB warm-start head so a joiner starts without a round trip ([#10988](https://github.com/moq-dev/moq/pull/10988)). Media fixes: MSF catalogs with a repeated member name are rejected and a disabled video rendition no longer creates an `altGroup` ([#11468](https://github.com/moq-dev/moq/pull/11468)), and Chromium's Opus pre-skip is rescaled to 48 kHz ([#11512](https://github.com/moq-dev/moq/pull/11512)). [birneee/quiche_moq](https://github.com/birneee/quiche_moq) got its first outside pull requests: seven from Hendrik Cech (TU Munich) on delivery timeouts per track, fMP4 timestamps and durations across gaps, WebTransport FIN handling and measurement aids. google/quiche moqt added a `MoqtSubgroup` class for buffered subgroups. moq-rs, moq-js, moqtail and the Eyevinn repos were quiet.
+
+**Interop runner.** Dec-13 and Dec-14 both read 424/338/51 of 831 (51.0%), the same as Dec-12, with 10 and 17 cells flipping in both directions. The quiche-moq remote endpoint is still unreachable, the Red5 remote relay has had no passing cell for five nights and the Nokia moqt-nr relay for ten. No runner PR merged. See [[interop-runner]].
 
 # Activity (Dec 10–12): LOCMAF design-team proposal; draft-20 call closed, -21 opened; Dec-14 agenda
 

@@ -2,7 +2,7 @@
 title: "MoQ URI and Discovery (draft-jennings-moq-uri; was moq-discovery)"
 tags: [draft, wg-adopted, discovery, dns, mdns, uri, cert-matching]
 date: 2026-08-16
-last_updated: 2026-12-09
+last_updated: 2026-12-14
 status: current
 draft_version: "moq-uri-01 (replaces moq-discovery-02)"
 ietf_url: "https://datatracker.ietf.org/doc/draft-jennings-moq-uri/"
@@ -20,7 +20,7 @@ As of the **`draft-jennings-moq-uri-00`** consolidation, the draft specifies **b
 
 # Key Ideas
 
-- **The `moqt` URI scheme itself (new in -uri-00).** Defines URI syntax, **fragment identifiers**, **dereferencing procedures**, and **normalization rules** — the content being pulled out of [[moq-transport]] by [PR #1971](https://github.com/moq-wg/moq-transport/pull/1971).
+- **The `moqt` URI scheme itself (new in -uri-00).** Defines URI syntax, **fragment identifiers**, **dereferencing procedures**, and **normalization rules** — the content being pulled out of [[moq-transport]] by [PR #1971](https://github.com/moq-wg/moq-transport/pull/1971). With moq-uri adopted, Frindell removed the PR's *Parked* label on Dec-14 and asked for it to be rebased onto `main` and merged.
 - **X.509 certificate matching (new in -uri-00).** Specifies how a TLS certificate matches a `moqt` URI — SAN-only matching (DNS names, URIs, IPs), ignoring the legacy Common Name, per the interim-23 requirements Cullen presented (see Status).
 - **SVCB / HTTPS records for the `moqt` scheme.** Clients use the modern DNS service-binding record types to obtain connection parameters (endpoint, ALPN/supported protocols, ports) for an `moqt` URI in a single lookup, rather than hard-coding host/port.
 - **SRV records as a backup path.** Traditional SRV records provide load balancing and failover for deployments/resolvers that do not yet support SVCB/HTTPS.

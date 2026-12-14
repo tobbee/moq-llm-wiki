@@ -2,11 +2,49 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-14 — LOCMAF design-team plan; quiet weekend
+
+**TL;DR**:
+- Einarsson posts how the proposed LOCMAF design team would run (Dec-13): content coding only, open, GitHub-first, mid-2027.
+- moq-transport merges editorial #2088 only; Frindell replies on #2089 and #2087, approves #2072, unparks #1971.
+- **Implementations**: moq-dev 216 merges (+76.8k/−30.7k), gst/ffi 0.22.4; quiche_moq gets 7 outside PRs; quiche 1 commit.
+- **Interop**: Dec-14 = 424/338/51 of 831 (51.0%), flat third night vs Dec-12; quiche-moq, Red5, moqt-nr remote still down.
+
+**Operation**: Update (manual; window Dec-12 07:20 UTC → Dec-14 12:00 UTC)
+**Sources**:
+- Slack: **checked**, Dec-12 07:20 UTC → Dec-14 12:00 UTC, all six channels plus a workspace-wide `is:thread after:2026-12-11`. MoQ channels: nothing new. `#general`: Paul Gregoire's quicst thread (Dec-13, 15 replies, incl. Curley and Matt Joras on kuic and mvfstr).
+- IETF Datatracker: no new or revised MoQ draft (126 `new_revision` events since Dec-12 07:00 UTC, none MoQ). `draft-ietf-moq-uri` not yet posted. interim-32 (today 17:30 UTC): materials unchanged since Dec-10 (agenda rev-01, chair slides). interim-31: still no minutes. draft-cenzano-moq-media-interop: still -03 (expired).
+- Mailing list: Einarsson *"LOCMAF design team: how I intend to run it"* (Dec-13 22:06 UTC, read in full); weekly GitHub digest (Dec-13). No replies yet to Westerlund's Dec-11 LOCMAF message.
+- GitHub `moq-wg`: moq-transport merged [#2088](https://github.com/moq-wg/moq-transport/pull/2088) (Dec-14 06:43 UTC, editorial). Comments: [#2089](https://github.com/moq-wg/moq-transport/pull/2089) (Suhas Dec-12, Frindell Dec-12/13), [#2087](https://github.com/moq-wg/moq-transport/issues/2087) (Frindell Dec-14), [#1971](https://github.com/moq-wg/moq-transport/pull/1971) (Frindell, *Parked* label removed Dec-14). Reviews: [#2072](https://github.com/moq-wg/moq-transport/pull/2072) approved by Frindell; [#2070](https://github.com/moq-wg/moq-transport/pull/2070) comment by Yu You. msf, loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 216 merges (+76,784/−30,708; 196 by kixelated). Releases moq-gst and moq-ffi v0.22.4 (Dec-14 ~04:02 UTC); moq-relay stays v0.22.2. [#11349](https://github.com/moq-dev/moq/pull/11349) TLS configs into `moq_crypto::tls` (+4,974/−4,529), [#11475](https://github.com/moq-dev/moq/pull/11475) backports prioritized send admission and a bounded route outbox to `release`, [#11395](https://github.com/moq-dev/moq/pull/11395) kuic path failover (dawsinb), [#11325](https://github.com/moq-dev/moq/pull/11325) ACK frequency, [#10988](https://github.com/moq-dev/moq/pull/10988) tiered live-group cache, [#11070](https://github.com/moq-dev/moq/pull/11070) per-track egress stats (wrangelvid), [#11468](https://github.com/moq-dev/moq/pull/11468) catalog conformance fixes, [#11512](https://github.com/moq-dev/moq/pull/11512) Opus pre-skip at 48 kHz.
+  - **birneee/quiche_moq**: PRs [#1](https://github.com/birneee/quiche_moq/pull/1)–[#7](https://github.com/birneee/quiche_moq/pull/7) opened by Hendrik Cech (TUM), Dec-14, all open (largest #4, +159/−24).
+  - **google/quiche moqt**: `a497c89a` adds `MoqtSubgroup`. moq-rs, moq-js, moqtail, moqlivemock, warp-player, moqtransport, locmaf, locmaf-id: no activity.
+- Interop runner: [Dec-13](https://englishm.github.io/moq-interop-runner/results/2026-12-13_001927/report.html) 424/338/51/18 (51.0%; 5 fail→pass, 5 pass→fail vs Dec-12) and [Dec-14](https://englishm.github.io/moq-interop-runner/results/2026-12-14_001938/report.html) 424/338/51/18 (51.0%; 8 fail→pass, 7 pass→fail, 1 pass→timeout, 1 timeout→fail), 22×21, target draft-18, at 247 · ahead 555 · behind 29; summary.json diffed per cell. Relay passes Dec-14: moq-dev-rs 34, moqx 27, quiche-moq 8 (Docker only), red5-moq-relay 0, moqt-nr 0. Runner merges (re-derived with `gh pr list`): none since #228 (Dec-08); no PR opened or updated since Dec-11. Open: #229, #212, #175.
+- MoQ Monthly: still #2. Wiki repo issues: none open.
+
+**Pages updated**:
+- [[moq-locmaf]]: new bullet on Einarsson's design-team plan. [[tobbe-einarsson]]: one sentence on it.
+- [[moq-transport]]: #2089 and #2087 bullets (Frindell's replies), SWITCH_FROM bullet (Yu You), new #2072 bullet.
+- [[moq-discovery]]: #1971 unparked.
+- [[quiche-moq]]: birneee/quiche_moq paragraph records the first outside PRs.
+- [[moq-dev]]: gst/ffi 0.22.4 in the 0.22 highlight.
+- [[interop-runner]]: Dec-14 Latest; Dec-12/13 folded into the Prior paragraph, older December cuts shortened.
+- [[interim-meetings]]: interim-32 row notes the LOCMAF plan and unchanged materials.
+- [[discussions-2026-12]]: new section *Activity (Dec 12–14)*. [[index]]: digest summary.
+- [[log]]: this entry.
+
+**Key findings**:
+- *The LOCMAF design team now has a concrete charter to discuss.* It is narrow (content coding only), leaves the MOQT mapping with the WG and CMAF/ISOBMFF with MPEG, and asks the chairs two practical questions: a separate list, and whether the work can stay in Eyevinn's GitHub.
+- *Code-point space is getting attention.* Frindell would size the one-byte application-specific property range for MSF at 8–16 points, a sign the one-byte space is being rationed.
+- *Relay-loss semantics may come back.* Frindell is open to a PUBLISHER_LOST error code, which would let relays tell subscribers that a publisher vanished, without the spec mandating teardown.
+- *The interop rate is stuck by outages, not regressions.* Three remote relays (quiche-moq, Red5, moqt-nr) contribute no passes, and the rest of the matrix churns evenly night to night.
 
 # 2026-12-12 — LOCMAF design team proposed; draft-21 consensus call
 
