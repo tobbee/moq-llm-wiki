@@ -2,7 +2,7 @@
 title: "Implementations Overview"
 tags: [implementation, overview, comparison]
 date: 2026-07-09
-last_updated: 2026-11-03
+last_updated: 2026-12-14
 status: current
 ---
 
@@ -27,7 +27,7 @@ At-a-glance comparison of the open-source MoQ implementations the wiki tracks. E
 | [[quiche-moq]] | C++ | Google (QUICHE / Chromium) | 16 · 18 (on `main`) | Pub · Sub · Relay | 41/41 conformance; relay/server/chat/simulator tools; object-ACK work Aug 2026 |
 | [[shaka-player]] | JS | Google (shaka-project) | **18 · 20 · 21** (14 · 16 deprecated) | Sub · Player | Production browser player on MoQ; CMSF + LOC + **LOCMAF** + m2ts; multi-DRM; experimental build only ² |
 | [[moqintosh]] | Swift | T. Igarashi (t-gazzy) | 14 | Sub (client-only) | First pure-Swift / Apple-native client |
-| [[openmoq]] | C++ (moxygen fork) | Consortium (Akamai, Cisco, RED5, YouTube…) | 16 · 18 (moqx; d14 dropped Sep-28) · 21 (moqxr v0.4.0) | Relay · Pub | Consortium; `moqx` server; CAT-token auth; relay testing; `moqxr` publisher |
+| [[openmoq]] | C++ (moxygen fork) | Consortium (Akamai, Cisco, RED5, YouTube…) | 16 · 18 · 22 (moqx) · 21 (moqxr v0.4.0) | Relay · Pub | Consortium; [`moqx`](https://github.com/openmoq/moqx) MoQ relay; CAT-token auth; relay testing; `moqxr` publisher |
 | **Moqtopus** (no page yet) | C++ / MsQuic | [[kota-yatagai\|Kota Yatagai]] | 18 | Client | Unreal Engine client ([kota-yata/Moqtopus](https://github.com/kota-yata/Moqtopus)); at-target in the runner |
 | [[mediamtx\|MediaMTX]] | Go | bluenviron | **16 · 17 · 18 · 19** | Pub · Sub | Multi-protocol production media server; MSF + LOC; not in the runner |
 | [[moq-go]] | Go | V. Strukchinsky (floatdrop) | **19** | Pub · Sub · Relay | Session library + reference relay; the runner's only **ahead-of-target** endpoint |

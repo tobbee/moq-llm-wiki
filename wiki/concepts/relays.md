@@ -2,7 +2,7 @@
 title: "Relays"
 tags: [concept, transport, infrastructure]
 date: 2026-04-10
-last_updated: 2026-09-02
+last_updated: 2026-12-14
 status: current
 ---
 
@@ -29,6 +29,10 @@ Relays forward PUBLISH_NAMESPACE from connected publishers. In draft-18 (PR #154
 
 ## Fill fetch
 **Fill fetch shipped in draft-20** ([PR #1673](https://github.com/moq-wg/moq-transport/pull/1673), merged in the Aug-31 cut; proposed during the draft-18/19 cycle). A relay satisfies a subscription's request for past Groups on a dedicated unidirectional FETCH-format stream, rather than correlating the separate Joining FETCH request it previously had to track — [[victor-vasiliev]] noted this removes Joining FETCH's correlation hazards for relays. Per draft-20 §7, a relay receiving a `SUBSCRIBE` with `FILL_PARAMETERS` **serves the fill from cache where it can**, and otherwise goes upstream with either a `SUBSCRIBE` carrying `FILL_PARAMETERS` or a FETCH; draft-20 also adds that **a relay MUST send an upstream FETCH to at least one publisher** ([#1804](https://github.com/moq-wg/moq-transport/pull/1804)) and discusses the tradeoffs of **aggregating downstream filters onto one upstream subscription** ([#1735](https://github.com/moq-wg/moq-transport/pull/1735)). See [[joining-fetch]].
+
+# Implementations
+
+Open-source relays the wiki tracks, in the order of the [[overview|implementations overview]], which lists their drafts and roles: [[moq-dev]] (`moq-relay`), [[moq-rs]], [[moxygen]], [[libquicr]], [[aiomoqt]], [[xquic-moq]], [[moqlivemock]], [[moqtail]], [[imquic]], [[quiche-moq]], [[openmoq|moqx]], [[moq-go]] and [[laps|LAPS]].
 
 # Public Relay Endpoints
 
