@@ -2,7 +2,7 @@
 title: "Relays"
 tags: [concept, transport, infrastructure]
 date: 2026-04-10
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: current
 ---
 
