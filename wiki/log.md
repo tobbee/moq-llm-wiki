@@ -8,6 +8,32 @@ status: current
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
+# 2026-12-15 (supplemental) — Contributor PR merged; wiki-repo checks added
+
+**TL;DR**:
+- Marzot's PR #5 merged (squash 0e65096) and closed issue #4; it also fixes the stale OpenMOQ row in the overview.
+- CLAUDE.md: every run lists the wiki's open issues and PRs and re-checks each Sources line; Dec-14 line fixed.
+- **Implementations**: not re-checked (the Dec-15 entry covers them).
+- **Interop**: no new run since Dec-15.
+
+**Operation**: Update (manual; wiki maintenance, no source window)
+**Sources**:
+- tobbee/moq-llm-wiki: PR [#5](https://github.com/tobbee/moq-llm-wiki/pull/5) (gmarzot, opened Dec-14 18:32 UTC, "Fixes #4") and issue [#4](https://github.com/tobbee/moq-llm-wiki/issues/4). The Claude Code transcripts of the Dec-1 to Dec-15 manual runs.
+- Not checked in this entry: Slack, GitHub `moq-wg` and implementations, mailing list, Datatracker, interop runner and MoQ Monthly. The Dec-15 entry checked them up to 10:52 UTC.
+
+**Pages updated** (the first three through PR #5):
+- [[openmoq]]: licence (Apache-2.0), container image `ghcr.io/openmoq/moqx`, transports, and a separate openmoq/moxygen entry. The PR's other OpenMOQ changes were already on `main` from the Dec-15 entry, so the conflict was resolved by keeping main's moqx section.
+- [[overview]]: the OpenMOQ row lists drafts 16 · 18 · 22 for moqx and links the repository. It still said "16 · 18 (moqx; d14 dropped Sep-28)".
+- [[relays]]: new Implementations section listing the 13 relays the overview tracks.
+- [[log]]: this entry. The Dec-14 Sources line on MoQ Monthly and wiki issues now says they were not checked.
+- `CLAUDE.md`: Update Workflow step 6 (MoQ Monthly), step 7 (this wiki's open issues **and** PRs) and a rule that every Sources line comes from a check made in the same run. moq-operations, Eyevinn/locmaf and Eyevinn/locmaf-id added to the repository lists, which runs already checked.
+
+**Key findings**:
+- *Why issue #4 was missed on Dec-14.* That run listed GitHub issues only for the `moq-wg`, implementation and runner repositories. Its Sources still ended with "Wiki repo issues: none open", copied from earlier entries; its session also held the Dec-10 run's empty issue list. The other manual runs from Dec-1 to Dec-12 all listed the wiki's issues. The step was never in the CLAUDE.md workflow.
+- *Why PR #5 was missed on Dec-15.* That run used `gh issue list`, which leaves out pull requests. It then corrected the same OpenMOQ facts on `main`, which put the PR in conflict.
+- *Landing a contributor PR without a force push.* `main` was merged into the PR branch (the contributor allows maintainer edits), the conflict resolved there, and the PR squash-merged. `main` stays linear and the contributor keeps the credit.
+- *The nightly job is still down.* mbp1 did not answer on SSH on Dec-15, as on Dec-09; the last log entry from the nightly job is Nov-22. Its prompt lives only on mbp1 (`scripts/` is gitignored), so the new steps don't reach it until the prompt there is updated.
+
 # 2026-12-15 — Interim-32: SWITCH_FROM, Subgroup Properties, FilterSets
 
 **TL;DR**:
@@ -68,7 +94,7 @@ Chronological record of all ingestions, queries, and maintenance operations.
   - **birneee/quiche_moq**: PRs [#1](https://github.com/birneee/quiche_moq/pull/1)–[#7](https://github.com/birneee/quiche_moq/pull/7) opened by Hendrik Cech (TUM), Dec-14, all open (largest #4, +159/−24).
   - **google/quiche moqt**: `a497c89a` adds `MoqtSubgroup`. moq-rs, moq-js, moqtail, moqlivemock, warp-player, moqtransport, locmaf, locmaf-id: no activity.
 - Interop runner: [Dec-13](https://englishm.github.io/moq-interop-runner/results/2026-12-13_001927/report.html) 424/338/51/18 (51.0%; 5 fail→pass, 5 pass→fail vs Dec-12) and [Dec-14](https://englishm.github.io/moq-interop-runner/results/2026-12-14_001938/report.html) 424/338/51/18 (51.0%; 8 fail→pass, 7 pass→fail, 1 pass→timeout, 1 timeout→fail), 22×21, target draft-18, at 247 · ahead 555 · behind 29; summary.json diffed per cell. Relay passes Dec-14: moq-dev-rs 34, moqx 27, quiche-moq 8 (Docker only), red5-moq-relay 0, moqt-nr 0. Runner merges (re-derived with `gh pr list`): none since #228 (Dec-08); no PR opened or updated since Dec-11. Open: #229, #212, #175.
-- MoQ Monthly: still #2. Wiki repo issues: none open.
+- MoQ Monthly and wiki repo issues: not checked in this run. This line first read "MoQ Monthly: still #2. Wiki repo issues: none open.", copied from earlier entries, while issue #4 had been open since Dec-12 22:14 UTC (corrected Dec-15; see the supplemental entry).
 
 **Pages updated**:
 - [[moq-locmaf]]: new bullet on Einarsson's design-team plan. [[tobbe-einarsson]]: one sentence on it.

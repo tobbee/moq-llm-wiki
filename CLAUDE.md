@@ -131,8 +131,8 @@ Rules:
 5. Append to `wiki/log.md`
 
 ### Ingest GitHub Activity
-1. Check repos under `moq-wg/` org: moq-transport, msf, loc, secure-objects, privacy-pass, cmsf, catalog-format
-2. Check key implementation repos: cloudflare/moq-rs, video-dev/moq-js, moq-dev/moq, google/quiche (quiche/quic/moqt), moqtail/moqtail, birneee/quiche_moq, Eyevinn/moqlivemock, Eyevinn/warp-player, Eyevinn/moqtransport
+1. Check repos under `moq-wg/` org: moq-transport, msf, loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations
+2. Check key implementation repos: cloudflare/moq-rs, video-dev/moq-js, moq-dev/moq, google/quiche (quiche/quic/moqt), moqtail/moqtail, birneee/quiche_moq, Eyevinn/moqlivemock, Eyevinn/warp-player, Eyevinn/moqtransport, Eyevinn/locmaf, Eyevinn/locmaf-id
 3. Review open issues and recent PRs
 4. Update draft summary pages with active issues
 5. Append to `wiki/log.md`
@@ -151,7 +151,7 @@ Rules:
 - **AI Minutes**: https://ietfminutes.org/minutes/wg/moq.html
 
 ### GitHub
-- **WG org**: https://github.com/moq-wg/ (moq-transport, msf, loc, secure-objects, privacy-pass, cmsf, catalog-format)
+- **WG org**: https://github.com/moq-wg/ (moq-transport, msf, loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations)
 - **cloudflare/moq-rs**: https://github.com/cloudflare/moq-rs — Rust relay (IETF-aligned fork)
 - **video-dev/moq-js**: https://github.com/video-dev/moq-js — JS client (community project)
 - **moq-dev/moq**: https://github.com/moq-dev/moq — Luke Curley's moq-lite / Transfork
@@ -161,6 +161,8 @@ Rules:
 - **Eyevinn/moqlivemock**: https://github.com/Eyevinn/moqlivemock — Go test app simulating a live MoQ video+audio publisher with bundled subscriber (Tobbe / Eyevinn; mlmtest interop client)
 - **Eyevinn/warp-player**: https://github.com/Eyevinn/warp-player — TypeScript player for CMSF media over MoQ using MSE playback (Eyevinn)
 - **Eyevinn/moqtransport**: https://github.com/Eyevinn/moqtransport — Go MoQ Transport implementation (Eyevinn)
+- **Eyevinn/locmaf** and **Eyevinn/locmaf-id**: https://github.com/Eyevinn/locmaf, https://github.com/Eyevinn/locmaf-id — LOCMAF reference implementation and test vectors, and the LOCMAF Internet-Draft source (Eyevinn)
+- **tobbee/moq-llm-wiki**: https://github.com/tobbee/moq-llm-wiki — this wiki; outside contributors file issues and PRs here
 
 ### Chat & Community
 - **Slack**: `#moq` channel in quicdev workspace (C046V0QF3CK)
@@ -179,10 +181,14 @@ To update the wiki, run Claude Code in this repo and say "update the wiki".
 This will trigger a check of all sources:
 
 1. **Slack** - Read latest messages from #moq (and related channels)
-2. **GitHub** - Check new issues, PRs, and commits on moq-wg repos
+2. **GitHub** - Check new issues, PRs, and commits on the moq-wg repos and the implementation repos listed under *Ingest GitHub Activity*
 3. **Mailing List** - Fetch recent threads from the IETF archive
-4. **IETF Drafts** - Check datatracker for new draft versions
-5. **Interop Runner** - Check latest test results, **and** list runner PRs with `gh pr list -R englishm/moq-interop-runner --state merged --limit 20`. Never carry a "no runner PR after #N" claim forward from an earlier entry; re-derive it each run.
+4. **IETF Drafts** - Check datatracker for new draft versions and for meeting materials (slides, minutes, recordings)
+5. **Interop Runner** - Check latest test results, **and** list runner PRs with `gh pr list -R englishm/moq-interop-runner --state merged --limit 20`.
+6. **MoQ Monthly** - Check https://buttondown.com/moqmonthly/archive/ for a new issue.
+7. **This wiki's own issues and PRs** - Run both `gh issue list -R tobbee/moq-llm-wiki --state open` and `gh pr list -R tobbee/moq-llm-wiki --state open`; `gh issue list` does not show PRs. Outside contributors use these to report wrong facts. Check each claim against its source before changing a page. If an open PR changes a page this run would also edit, say so in the log rather than rewriting the same lines on `main`, which leaves the contributor's PR in conflict.
+
+**Write every Sources line from a check made in this run.** A log entry's **Sources** section has one line per source above, saying what was read, over what window and what it found. Never copy a line such as "MoQ Monthly: still #2", "Wiki repo issues: none open" or "no runner PR after #N" from an earlier entry, even when the session still holds that entry's results. Start each source's window where the last entry that actually checked that source ended. A source not checked in this run gets "<source>: not checked". The Dec-14 entry broke this: it said "Wiki repo issues: none open" without checking, while issue #4 had been open for 38 hours.
 
 The update should:
 - Add new discussion entries for the current month
