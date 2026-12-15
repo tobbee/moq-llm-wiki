@@ -14,7 +14,7 @@ Immutable source documents. Never modified by the LLM.
 ### Layer 2: Wiki (`wiki/`)
 LLM-generated and maintained markdown pages with Obsidian-compatible formatting.
 - `wiki/index.md` - Content-oriented catalog of all pages
-- `wiki/log.md` - Chronological log of all ingestions and updates
+- `wiki/log.md` - Chronological log for the current month; earlier months are in `wiki/log-YYYY-MM.md`
 - `wiki/drafts/` - Summary pages for each IETF draft
 - `wiki/concepts/` - Protocol concept explainers
 - `wiki/people/` - Key contributors and their roles
@@ -89,6 +89,7 @@ Rules:
 - Each bullet ≤120 characters where possible; PR numbers and concrete numbers (interop scores, LOC) are welcome.
 - Keep the existing **Operation** / **Sources** / **Pages updated** / **Key findings** sections below the TL;DR — those are the detail layer.
 - Newest entry goes at the top of `log.md` (chronological-reverse, as the file already is).
+- `log.md` holds the current month only. After writing an entry, run `python3 -I tools/rotate_log.py`: on the first entry of a new month it moves the previous month to `wiki/log-YYYY-MM.md` and rebuilds the *Earlier months* links under the log's intro. Otherwise it changes nothing. Edit an archived month only to correct an error in it.
 
 ### Entity Pages Are Reference, Not Logs
 Pages under `implementations/`, `drafts/`, `people/`, `concepts/`, and `interop/` are **stable reference documents**, not rolling changelogs. The chronological, day-by-day record lives in **`wiki/log.md` only** (and, for narrative context, the monthly `discussions/` digests). Do not turn an entity page into a second copy of the log.
@@ -117,7 +118,7 @@ Rules:
 ### Ingest Slack Discussion
 1. Read recent messages from `#moq` channel in quicdev Slack (channel ID: C046V0QF3CK)
 2. Also check `#moq-rs` (C09CG9V7A2Y), `#moq-js` (C09BZ7KH0BZ), `#libquicr` (C08ER7J16BF), `#moq-interop-runner` (C0B2KQLJGN7), `#moq-auth-design-team` (C0C58SLLA6B), including new replies on older threads
-   - **Read from the last log entry that actually checked Slack**, not just the last log entry. The nightly job on mbp1 has no Slack access and writes `Slack: not checked (no Slack access in this run)` in its Sources. Skip such entries so the days they missed are backfilled.
+   - **Read from the last log entry that actually checked Slack**, not just the last log entry (early in a month it may be in the previous month's archive). The nightly job on mbp1 has no Slack access and writes `Slack: not checked (no Slack access in this run)` in its Sources. Skip such entries so the days they missed are backfilled.
    - If Slack tools are unavailable in a run, write that same `Slack: not checked` line; never describe Slack as quiet when it was not read.
 3. Summarize key discussions in `wiki/discussions/`
 4. Update relevant entity/concept/interop pages
@@ -181,12 +182,12 @@ To update the wiki, run Claude Code in this repo and say "update the wiki".
 This will trigger a check of all sources:
 
 1. **Slack** - Read latest messages from #moq (and related channels)
-2. **GitHub** - Check new issues, PRs, and commits on the moq-wg repos and the implementation repos listed under *Ingest GitHub Activity*
-3. **Mailing List** - Fetch recent threads from the IETF archive
-4. **IETF Drafts** - Check datatracker for new draft versions and for meeting materials (slides, minutes, recordings)
-5. **Interop Runner** - Check latest test results, **and** list runner PRs with `gh pr list -R englishm/moq-interop-runner --state merged --limit 20`.
+2. **GitHub** - Check new issues, PRs, and commits on the moq-wg repos and the implementation repos listed under *Ingest GitHub Activity*: `python3 -I tools/gh_activity.py --since <window start> --comments`.
+3. **Mailing List** - Fetch recent threads from the IETF archive: `python3 -I tools/ietf_activity.py --since <window start> --bodies`.
+4. **IETF Drafts** - Check datatracker for new draft versions and for meeting materials (slides, minutes, recordings): the same `ietf_activity.py` call.
+5. **Interop Runner** - Check latest test results with `python3 -I tools/interop.py diff`, **and** list runner PRs with `gh pr list -R englishm/moq-interop-runner --state merged --limit 20` (the *Interop runner* section of `gh_activity.py` runs it, sorted by merge time).
 6. **MoQ Monthly** - Check https://buttondown.com/moqmonthly/archive/ for a new issue.
-7. **This wiki's own issues and PRs** - Run both `gh issue list -R tobbee/moq-llm-wiki --state open` and `gh pr list -R tobbee/moq-llm-wiki --state open`; `gh issue list` does not show PRs. Outside contributors use these to report wrong facts. Check each claim against its source before changing a page. If an open PR changes a page this run would also edit, say so in the log rather than rewriting the same lines on `main`, which leaves the contributor's PR in conflict.
+7. **This wiki's own issues and PRs** - Run both `gh issue list -R tobbee/moq-llm-wiki --state open` and `gh pr list -R tobbee/moq-llm-wiki --state open`; `gh issue list` does not show PRs. The *This wiki* section of `gh_activity.py` lists both. Outside contributors use these to report wrong facts. Check each claim against its source before changing a page. If an open PR changes a page this run would also edit, say so in the log rather than rewriting the same lines on `main`, which leaves the contributor's PR in conflict.
 
 **Write every Sources line from a check made in this run.** A log entry's **Sources** section has one line per source above, saying what was read, over what window and what it found. Never copy a line such as "MoQ Monthly: still #2", "Wiki repo issues: none open" or "no runner PR after #N" from an earlier entry, even when the session still holds that entry's results. Start each source's window where the last entry that actually checked that source ended. A source not checked in this run gets "<source>: not checked". The Dec-14 entry broke this: it said "Wiki repo issues: none open" without checking, while issue #4 had been open for 38 hours.
 
@@ -198,6 +199,20 @@ The update should:
 - Append all changes to `wiki/log.md` — this is the single home for the chronological, day-by-day record
 
 **Note on drafts**: The Datatracker page lists both adopted WG documents and related individual Internet-Drafts. Track WG documents closely. For individual drafts, focus on those actively discussed or referenced in implementations (e.g., subscribe-rewind, qlog-moq-events, moq-lite, cdn-provisioning, relay-dos, nmsf). Always distinguish WG documents from individual drafts in wiki pages.
+
+## Helper Scripts (`tools/`)
+
+Checked-in helpers for the mechanical part of an update. Use them instead of writing one-off scripts each run. When a source changes its format, fix the helper.
+
+- `python3 -I tools/gh_activity.py --since <ISO time>` — every tracked repository: merges with +/- lines, issues and PRs touched, releases; google/quiche commits under `quiche/quic/moqt`; the runner's last 20 merged PRs and its open PRs; this wiki's open issues and PRs. `--comments` adds the comments and reviews made in the window, for the moq-wg repositories and this wiki; `--only wg,impl,quiche,runner,wiki` narrows it.
+- `python3 -I tools/ietf_activity.py --since <ISO time>` — Datatracker revisions of MoQ documents (WG drafts, individual drafts, meeting materials) and the mailing list's messages from the window's start day. `--bodies` prints each message; `ietf_activity.py msg <url>` prints one.
+- `python3 -I tools/interop.py diff [OLD NEW]` — the headline numbers for two nightly runs (default: the two newest), every cell that changed, and the remote relays' pass counts. `runs` lists runs and `show [RUN]` summarizes one.
+- `python3 -I tools/rotate_log.py` — moves earlier months out of `log.md` (see *Log Entry Format*).
+- `node tools/check-frontmatter.mjs <pages>` — the frontmatter check the pre-commit hook runs.
+
+The helpers print `ERROR` for a query that failed and `no activity` for a quiet source, so a failed check never reads as a quiet one. Their repository lists must match the GitHub sections above.
+
+The nightly job runs `scripts/update-wiki.sh` with `scripts/update-prompt.md`; see `scripts/README.md`.
 
 ## Focus Areas
 - Media-related aspects (codecs, containers, streaming formats)

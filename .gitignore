@@ -17,11 +17,10 @@ public/
 .quartz-cache/
 prof/
 
-# Local scripts (personal paths, update logs)
-scripts/
+# Nightly update logs (the scripts themselves are tracked)
+scripts/*.log
 
 # OS
 .DS_Store
 Thumbs.db
-scripts/
 .claude/
