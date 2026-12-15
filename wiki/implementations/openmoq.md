@@ -2,7 +2,7 @@
 title: "OpenMOQ Software Consortium"
 tags: [implementation, consortium, organization]
 date: 2026-04-12
-last_updated: 2026-10-02
+last_updated: 2026-12-15
 status: current
 ---
 
@@ -37,11 +37,12 @@ An industry consortium advancing MOQ-based technology through high-performance, 
 
 # Repositories
 
-## openmoq/moxygen (moqx)
-- **GitHub**: [openmoq/moxygen](https://github.com/openmoq/moxygen)
-- Fork of Meta's [[moxygen]] relay, serving as the buffer repo for the planned **moqx** server/relay
-- C++
-- **Version set: drafts 16 + 18 (draft-14 dropped, late Sep 2026).** The relay config now rejects `moqt_versions: 14` and the published image defaults to `[16, 18]`. The interop client offers only `moqt-18, moqt-16` ([moqx #770](https://github.com/openmoq/moqx/pull/770), merged Sep-28), and the runner registration change is [runner #131](https://github.com/englishm/moq-interop-runner/pull/131) (OPEN, approved). Before that it was a draft-14/16 "floor relay" (see Recent Highlights). The codebase also carries a [[qmux]] listener. See Interop.
+## openmoq/moqx — the relay
+- **GitHub**: [openmoq/moqx](https://github.com/openmoq/moqx) (C++, created 2026-01-16). It builds on [openmoq/moxygen](https://github.com/openmoq/moxygen), OpenMOQ's fork of Meta's [[moxygen]].
+- **Releases**: latest stable **v0.3.9** (2026-12-01); **v0.4.0-rc1** (Dec-11) and **v0.4.0-rc2** (Dec-15) are pre-releases ([releases](https://github.com/openmoq/moqx/releases)).
+- **Draft versions** ([config docs](https://github.com/openmoq/moqx/blob/main/docs/config.md#listeners)): `moqt_versions` accepts **16, 18 and 22**; any other value is rejected. Draft-22 support is partial (moxygen implements part of it, including the Location Filter and fill fetch). The list order is the server's ALPN preference. With `moqt_versions` empty or omitted the binary offers **only 16**; the container image defaults to **`[16, 18, 22]`** (`MOQX_MOQT_VERSIONS`), so a client that also offers 16 settles on 16. The interop client image offers `moqt-22, moqt-18, moqt-16` (`MOQT_VERSIONS`). History: a draft-14/16 "floor relay" until late September 2026, when draft-14 was dropped and the default became `[16, 18]` ([moqx #770](https://github.com/openmoq/moqx/pull/770)); draft-22 came later.
+- **QUIC stacks**: mvfst (default), picoquic, or a proxygen [[qmux]] listener. The relay also implements [[moq-cluster|MoQ Cluster]] -01 over draft-18.
+- **Public relay**: `moqt://moqx-main.ci.openmoq.org:4433` and `https://moqx-main.ci.openmoq.org:4433/moq-relay` (CI-deployed). See Interop.
 
 ## openmoq/moq-relay-test
 - **GitHub**: [openmoq/moq-relay-test](https://github.com/openmoq/moq-relay-test)
@@ -93,7 +94,7 @@ Day-by-day PR/issue history lives in [[log|the wiki log]]; this section keeps on
 - **Alan Frindell's OpenMOQ consulting arrangement disclosed (July 20, 2026)** — in an IETF "Change in employment disclosure" to the MoQ list, [[alan-frindell|Alan Frindell]] noted he has moved from **full-time to part-time at Meta** (Meta still sponsors his IETF participation, which remains on Meta's behalf), and in his non-Meta hours now **runs a consulting business contracted with OpenMOQ to build open-source software — specifically the `moqx` relay.** This formalizes the sponsorship behind the moqx work he has driven on the fork, and gives OpenMOQ a named, funded relay project.
 - **Multi-threaded relay scaling** — [[alan-frindell|Alan Frindell]] (afrind, Meta) drove a sustained effort (late May–June) making moqx deployable with `threads > 1`: a cBPF reuseport worker-steering filter, `recvmmsg` batch receives, per-thread local forwarders, and a `relay_thread` config knob, plus follow-on lock-free-mode relay-correctness hardening.
 - **CAT-token authentication** — [[mondain|Paul Mondain]]'s [PR #264](https://github.com/openmoq/moqx/pull/264) (merged June 3, the largest single moqx merge) added opt-in CAT-style token auth/authorization for MOQT relay services, verifying signed CWT/HMAC `exp`/`moqt`/`moqt-reval` claims; afrind then refactored it into per-session auth filters, and a CAT4MOQ / [[moq-c4m|C4M]] issuer utility followed.
-- **Floor-relay version policy** — moxygen (moqx) deliberately defaults to advertising **draft 14/16** and excludes draft-18 (June 16–17), staying a stable floor relay while `moq-rs-draft-18` carries the at-target draft-18 interop cells. A known hazard ([Issue #472](https://github.com/openmoq/moqx/issues/472)) is that the default version order can cap negotiation at 16 even when 18 is mutually supported. **Superseded late September 2026**: moqx dropped draft-14 and now defaults to `[16, 18]` with 18 preferred ([#770](https://github.com/openmoq/moqx/pull/770)). The nightly shows it as a persistent moq-rs-draft-14 → moqx failure from Sep-29, and it is the first implementation to leave the runner's draft-14 band on purpose.
+- **Floor-relay version policy** — moxygen (moqx) deliberately defaults to advertising **draft 14/16** and excludes draft-18 (June 16–17), staying a stable floor relay while `moq-rs-draft-18` carries the at-target draft-18 interop cells. A known hazard ([Issue #472](https://github.com/openmoq/moqx/issues/472)) is that the default version order can cap negotiation at 16 even when 18 is mutually supported. **Superseded late September 2026**: moqx dropped draft-14 and defaulted to `[16, 18]` with 18 preferred ([#770](https://github.com/openmoq/moqx/pull/770)); it has since added partial draft-22 (see Repositories). The nightly shows it as a persistent moq-rs-draft-14 → moqx failure from Sep-29, and it is the first implementation to leave the runner's draft-14 band on purpose.
 - **London hackathon (June 9)** — afrind brought the relay up as a public draft-18 endpoint and shipped `moq_decode.py`, a standalone draft-18 wire decoder for interop debugging, entering [[interim-meetings|London]] with CAT-token auth, auto-regression CI, and the multi-thread stack in place.
 - **draft-18 codebase capabilities** — although the default relay stays on 14/16, the codebase gained draft-18 message handling (akash-a-n's SUBSCRIBE_TRACKS port, [PR #411](https://github.com/openmoq/moqx/pull/411)) and a [[qmux]] listener ([PR #420](https://github.com/openmoq/moqx/pull/420)), the latter landing the same day [[moq-dev|moq-dev/moq]] added its own qmux listener.
 - **Observability + deployment hardening (July)** — afrind added a self-contained live Prometheus metrics dashboard and perf-test client metrics; [[giovanni-marzot|gmarzot]] added in-memory PKCS#12 TLS bundle support ([PR #460](https://github.com/openmoq/moqx/pull/460)), a no-sudo onboarding quickstart, and native Debian/Ubuntu build support.
@@ -102,13 +103,13 @@ Day-by-day PR/issue history lives in [[log|the wiki log]]; this section keeps on
 
 # Interop
 
-- **openmoq/moxygen (moqx)** in the [[interop-runner]] since Apr 2026 — strong results as a relay: moq-dev-js ↔ moqx 6/6, moq-rs-draft-16 ↔ moqx 5–6/6, moq-rs ↔ moqx all pass.
+- **`moqx`** in the [[interop-runner]] since Apr 2026 (repository [openmoq/moqx](https://github.com/openmoq/moqx), drafts 16, 18 and 22, client and relay; remote relay `moqx-main.ci.openmoq.org:4433`) — strong results as a relay: moq-dev-js ↔ moqx 6/6, moq-rs-draft-16 ↔ moqx 5–6/6, moq-rs ↔ moqx all pass.
 - **moxygen relay endpoint** at `fb.mvfst.net:9448` on versions 14/16/18 — the first publicly-announced draft-18 relay endpoint (brought up June 9); see [[interop-endpoints]].
 - **First cross-impl draft-18 interop attempt**: mondain/moqxr ↔ [[imquic]] (May 19–20) surfaced a bidi-vs-uni SETUP-stream divergence, fixed within ~10 hours.
 
 # Related
 
-- [[moxygen]] - Meta's original relay that openmoq/moxygen forks
+- [[moxygen]] - Meta's original relay; openmoq/moxygen is the fork that moqx builds on
 - [[interop-runner]] - Interop testing (moq-relay-test is a related tool)
 - [[will-law]] - Akamai, charter member
 - [[suhas-nandakumar]] - Cisco, charter member

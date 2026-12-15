@@ -2,7 +2,7 @@
 title: "Moxygen (Meta)"
 tags: [implementation, cpp, meta]
 date: 2026-04-10
-last_updated: 2026-09-27
+last_updated: 2026-12-15
 status: current
 ---
 
@@ -14,7 +14,7 @@ status: current
 
 # Overview
 
-Meta's open-source C++ MOQ implementation built on their mvfst QUIC library. Includes relay, client, and protocol library. [[openmoq|OpenMOQ]] maintains a fork ([openmoq/moxygen](https://github.com/openmoq/moxygen)) as a buffer repo for their planned moqx server.
+Meta's open-source C++ MOQ implementation built on their mvfst QUIC library. Includes relay, client, and protocol library. [[openmoq|OpenMOQ]] maintains a fork ([openmoq/moxygen](https://github.com/openmoq/moxygen)) that its **moqx** relay builds on; moqx has its own repository, [openmoq/moqx](https://github.com/openmoq/moqx), and is released (v0.3.9, 2026-12-01).
 
 # History
 

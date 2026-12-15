@@ -2,11 +2,52 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
+
+# 2026-12-15 — Interim-32: SWITCH_FROM, Subgroup Properties, FilterSets
+
+**TL;DR**:
+- Interim-32 narrows SWITCH_FROM to Group alignment with a wall-clock timeout; a Subgroup Properties poll reads 8–4–2.
+- Swett's #2090 folds five Range Filter parameters into two so updates replace all filters; interim-31 minutes out.
+- **Implementations**: moq-dev 163 merges (+39.7k/−23.2k), no release; quiche_moq merges #1–#2; moqtail #511.
+- **Interop**: Dec-15 = 427/335/51 of 831 (51.4%), +0.4 pt vs Dec-14; 4 cells up, 1 down; 3 remote relays still dark.
+
+**Operation**: Update (manual; window Dec-14 12:00 UTC → Dec-15 10:52 UTC)
+**Sources**:
+- Slack: **checked**, Dec-14 12:00 UTC → Dec-15 10:52 UTC, all six channels plus a workspace-wide `is:thread after:2026-12-13`. `#moq`: three messages during the interim (English: Meetecho froze at the show of hands; Law: 10-second dropouts). `#moq-interop-runner`: Yusuke Nakamura joined. Others empty. `#general`: Curley on rind (`kixel-ai/rind`, Lean-verified crypto) and on Gregoire's kuic benchmark.
+- IETF Datatracker: no new or revised MoQ draft (118 `new_revision` events since Dec-14 11:00 UTC; the MoQ ones are meeting materials). interim-32: slides *LOCMAF way forward*, *Subgroup Properties options*, *MOQT issues and PRs* (Dec-14 15:24–17:32 UTC); bluesheets, chat log, poll and [recording](https://youtu.be/4ZhL_fJNL5E) posted afterwards. No interim-32 minutes yet. interim-31 minutes posted Dec-14 18:23 UTC.
+- Mailing list: one new message, Westerlund *"Minutes for 2026-11-30 Interim"* (Dec-14), read in full.
+- GitHub `moq-wg`: moq-transport has had no merge since #2088 (Dec-14 06:43 UTC). New: [#2090](https://github.com/moq-wg/moq-transport/pull/2090) (Swett, Dec-14 19:22 UTC, +138/−230, fixes #2075) and issue [#2091](https://github.com/moq-wg/moq-transport/issues/2091) (yangfurong, Dec-15 03:16 UTC). [#2070](https://github.com/moq-wg/moq-transport/pull/2070): changes requested by Jennings (Dec-14 14:13 UTC), comment by Gürel, retitled and rebased onto `main` by Swett (19:00–19:35 UTC), four Swett suggestions (Dec-14 22:18 → Dec-15 01:37 UTC). [#2085](https://github.com/moq-wg/moq-transport/pull/2085): approvals from Suhas, sharmafb and sandarsh. Comments by Frindell on [#1662](https://github.com/moq-wg/moq-transport/issues/1662), [#2003](https://github.com/moq-wg/moq-transport/issues/2003) (close Dec-18; relabelled NotTransport) and [#1681](https://github.com/moq-wg/moq-transport/issues/1681) (BLOCKED removed). #2069 and #1997 were only merged up from `main`. msf, loc, secure-objects, privacy-pass, cmsf, catalog-format and moq-operations: flat.
+- GitHub implementations:
+  - **moq-dev/moq**: 163 merges (+39,670/−23,248; 160 by kixelated), no release or tag in the window. [#11831](https://github.com/moq-dev/moq/pull/11831) native video delay-target estimation (+2,678/−2,389), [#11903](https://github.com/moq-dev/moq/pull/11903) leaf client-certificate serial reported to auth servers, [#11868](https://github.com/moq-dev/moq/pull/11868) nonzero NodeId throughout the `kixel-net` router (breaking), [#11580](https://github.com/moq-dev/moq/pull/11580) relay dials cluster peers from its listening socket, [#11772](https://github.com/moq-dev/moq/pull/11772) live bitrate caps on WebSocket sessions, [#11749](https://github.com/moq-dev/moq/pull/11749) Kotlin and Swift interop clients, [#11761](https://github.com/moq-dev/moq/pull/11761) SCReAMv2 synced with draft-03.
+  - **birneee/quiche_moq**: [#1](https://github.com/birneee/quiche_moq/pull/1) and [#2](https://github.com/birneee/quiche_moq/pull/2) (Cech) merged Dec-14 ~14:00 UTC, plus one Birne commit; #3–#7 still open.
+  - **moqtail**: [#511](https://github.com/moqtail/moqtail/pull/511) SSTS backpressure algorithm (fatih-alperen), merged Dec-14 16:14 UTC.
+  - **Eyevinn/warp-player**: Dependabot only. moq-rs, moq-js, google/quiche moqt, moqlivemock, moqtransport, locmaf: no activity.
+  - **openmoq/moqx** (not a tracked repo): v0.4.0-rc2, Dec-15 01:37 UTC.
+- Interop runner: [Dec-15](https://englishm.github.io/moq-interop-runner/results/2026-12-15_001828/report.html) 427/335/51/18 (51.4%), 22×21, target draft-18, at 247 · ahead 555 · behind 29; summary.json diffed per cell against Dec-14. Fail→pass: moq-go → moq-dev-rs (WT), moq-wasm → moq-dev-rs (WT), moq-rs-draft-14 → moq-rs-draft-14 (WT), moq-dev-js → moqx (Docker). Pass→fail: stitcher-moq-media → moq-rs-draft-18 (Docker). Relay passes: moq-dev-rs 36, moqx 28, quiche-moq 8 (Docker only), red5-moq-relay 0, moqt-nr 0. Runner merges (re-derived with `gh pr list`): none since #228 (Dec-08); no new PR since #229 (Dec-09).
+- MoQ Monthly: still #2.
+- Wiki repo issues: [#4](https://github.com/tobbee/moq-llm-wiki/issues/4) (gmarzot, opened Dec-12 22:14 UTC, follow-up Dec-14 18:19 UTC): moqx repository, releases and draft defaults on the OpenMOQ page were out of date. The Dec-14 entry said no issues were open and missed it. Each claim was checked against openmoq/moqx (releases, `docs/config.md`, `docker/entrypoint.sh`, `docker/Dockerfile`) and the runner's `implementations.json`, then fixed. The issue is still open.
+
+**Pages updated**:
+- [[interim-meetings]]: interim-32 marked held, with outcomes from slides, chat and poll; interim-31 row gains the minutes link and what they add.
+- [[moq-transport]]: SWITCH_FROM bullet (Jennings's review, interim direction, retitle); Range Filters bullet (#2075 → #2090); new bullets on Subgroup Properties, Track Alias vs subscription identity (#2091) and smaller Dec-14 items; #1857 points to the new bullet.
+- [[moq-locmaf]]: interim-32 bullet.
+- [[openmoq]]: moqx section rewritten (own repo, v0.3.9 and v0.4.0 RCs, drafts 16/18/22 and defaults, public relay); Interop and Related lines. [[moxygen]]: fork sentence. [[interop-runner]]: moqx row notes drafts 16/18/22.
+- [[quiche-moq]]: Cech's first two PRs merged.
+- [[interop-runner]]: Dec-15 Latest; Dec-14 folded into Prior.
+- [[discussions-2026-12]]: new section *Activity (Dec 14–15)*. [[index]]: OpenMOQ line and digest summary.
+- [[moq-dev]] (separate commit): Recent Highlights trimmed from 22 bullets to 8; release trains moved to a new Releases section.
+- [[log]]: this entry.
+
+**Key findings**:
+- *SWITCH_FROM is being narrowed to make it shippable.* Group alignment only, a wall-clock switch timeout and spelled-out relay rules; the behind-live down-switch Simon argued for may be left to pause or unsubscribe instead.
+- *Filter updates become atomic.* #2090 drops SetIDs for nested FilterSets in two parameters and retires 0x27–0x29. If merged it is the second draft-24 wire change after Object Flags.
+- *Subgroup Properties may not happen.* The show of hands leaned 8–4 to "semantics #1", which the deck defines as doing nothing; the minutes will say whether the chairs read it as closing #2023.
+- *Track Alias semantics are back.* #2091 shows that shared aliases leave subscription-level accounting undefined for the subscriber, the gap Track Alias reuse (#1856) only warned about.
 
 # 2026-12-14 — LOCMAF design-team plan; quiet weekend
 

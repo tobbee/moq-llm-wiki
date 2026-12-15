@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: current
 ---
 
@@ -101,7 +101,7 @@ See **[[overview|Implementations Overview]]** for the full comparison — langua
 - [[imquic]] - Meetecho's C library, also supports RoQ ([[lorenzo-miniero]]; draft-16 through draft-19, -19 merged to `main` July 19)
 - [[quiche-moq]] - Google's C++ MoQT in Chromium's QUICHE library (draft-16; draft-18 migration on `main` since July)
 - [[shaka-player]] - Google's production browser player on MoQ; **drafts 18 · 20 · 21 on `main`**, CMSF + LOC + **LOCMAF** + m2ts packagings, multi-DRM (experimental build only; released builds still at draft-16)
-- [[openmoq]] - Industry consortium (Akamai, Cisco, RED5, YouTube, etc.) with moxygen fork and relay testing
+- [[openmoq]] - Industry consortium (Akamai, Cisco, RED5, YouTube, etc.); moqx relay ([openmoq/moqx](https://github.com/openmoq/moqx), v0.3.9, drafts 16/18/22) built on its moxygen fork
 - [[moqintosh]] - Pure-Swift iOS client by gazzy / Toshiro Igarashi (draft-14, client-only)
 - [[mediamtx|MediaMTX]] - Go multi-protocol media server with a native MoQ server; **drafts 16–19**, the widest range in the ecosystem (~19.9k stars, not yet in the interop runner)
 - [[moq-go]] - Go session library + relay by Vsevolod Strukchinsky; **draft-19** — the interop runner's original "ahead of target" endpoint (Pluto TV / Paramount's `stitcher-moq` declared **draft-20** on Sep-11, the first draft-20 endpoint)
@@ -149,7 +149,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions
