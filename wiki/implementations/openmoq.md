@@ -38,11 +38,15 @@ An industry consortium advancing MOQ-based technology through high-performance, 
 # Repositories
 
 ## openmoq/moqx — the relay
-- **GitHub**: [openmoq/moqx](https://github.com/openmoq/moqx) (C++, created 2026-01-16). It builds on [openmoq/moxygen](https://github.com/openmoq/moxygen), OpenMOQ's fork of Meta's [[moxygen]].
+- **GitHub**: [openmoq/moqx](https://github.com/openmoq/moqx) (C++, Apache-2.0, created 2026-01-16; container image `ghcr.io/openmoq/moqx`). It builds on [openmoq/moxygen](https://github.com/openmoq/moxygen), OpenMOQ's fork of Meta's [[moxygen]].
 - **Releases**: latest stable **v0.3.9** (2026-12-01); **v0.4.0-rc1** (Dec-11) and **v0.4.0-rc2** (Dec-15) are pre-releases ([releases](https://github.com/openmoq/moqx/releases)).
 - **Draft versions** ([config docs](https://github.com/openmoq/moqx/blob/main/docs/config.md#listeners)): `moqt_versions` accepts **16, 18 and 22**; any other value is rejected. Draft-22 support is partial (moxygen implements part of it, including the Location Filter and fill fetch). The list order is the server's ALPN preference. With `moqt_versions` empty or omitted the binary offers **only 16**; the container image defaults to **`[16, 18, 22]`** (`MOQX_MOQT_VERSIONS`), so a client that also offers 16 settles on 16. The interop client image offers `moqt-22, moqt-18, moqt-16` (`MOQT_VERSIONS`). History: a draft-14/16 "floor relay" until late September 2026, when draft-14 was dropped and the default became `[16, 18]` ([moqx #770](https://github.com/openmoq/moqx/pull/770)); draft-22 came later.
-- **QUIC stacks**: mvfst (default), picoquic, or a proxygen [[qmux]] listener. The relay also implements [[moq-cluster|MoQ Cluster]] -01 over draft-18.
+- **Transports**: raw QUIC and WebTransport over HTTP/3, on mvfst (default) or picoquic; [[qmux]] over TCP (proxygen). The relay also implements [[moq-cluster|MoQ Cluster]] -01 over draft-18.
 - **Public relay**: `moqt://moqx-main.ci.openmoq.org:4433` and `https://moqx-main.ci.openmoq.org:4433/moq-relay` (CI-deployed). See Interop.
+
+## openmoq/moxygen
+- **GitHub**: [openmoq/moxygen](https://github.com/openmoq/moxygen)
+- OpenMOQ's fork of Meta's [[moxygen]], which moqx builds on
 
 ## openmoq/moq-relay-test
 - **GitHub**: [openmoq/moq-relay-test](https://github.com/openmoq/moq-relay-test)
