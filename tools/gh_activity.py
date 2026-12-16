@@ -4,8 +4,10 @@
     python3 -I tools/gh_activity.py --since 2026-12-14T12:00:00Z
     python3 -I tools/gh_activity.py --since 2026-12-14T12:00:00Z --only wg --comments
 
-For each repository: PRs merged in the window (with +/- lines), issues and PRs
-created, closed or updated in it, and releases published in it. Also the
+For each repository: PRs merged in the window (with +/- lines), commits that
+reached the default branch without a GitHub merge (some repositories land PRs
+through a merge queue that closes them instead), issues and PRs created, closed
+or updated in it, and releases published in it. Also the
 interop runner's last 20 merged PRs (sorted by merge time) and open PRs, the
 google/quiche commits under quiche/quic/moqt, and this wiki's own open issues
 AND open PRs, which are listed whatever the window.
@@ -96,6 +98,25 @@ def items(repo, since):
     return api(f"repos/{repo}/issues?state=all&since={since}&per_page=100", paginate=True)
 
 
+def branch_commits(repo, since):
+    return api(f"repos/{repo}/commits?since={since}&per_page=100", paginate=True)
+
+
+def net_diff(repo, commits):
+    """Net +/- lines over the window: oldest commit's parent ... newest commit."""
+    parents = commits[-1].get("parents") or []
+    if not parents:
+        return None
+    cmp = api(f"repos/{repo}/compare/{parents[0]['sha']}...{commits[0]['sha']}")[0]
+    files = cmp.get("files", [])
+    add = sum(f.get("additions", 0) for f in files)
+    dele = sum(f.get("deletions", 0) for f in files)
+    return add, dele, len(files), len(files) >= 300
+
+
+PR_REF = re.compile(r"\(#(\d+)\)\s*$")
+
+
 def print_comments(repo, it, since, since_dt, n):
     num = it["number"]
     try:
@@ -122,13 +143,23 @@ def repo_report(repo, since, since_dt, args, with_comments):
         merged = merged_prs(repo, since)
         rels = releases(repo, since_dt)
         its = items(repo, since)
+        commits = branch_commits(repo, since)
     except GhError as e:
         ERRORS.append(f"{repo}: {e}")
         print(f"ERROR: {e}")
         return
     merged_nums = {p["number"] for p in merged}
-    rest = [i for i in its if i["number"] not in merged_nums]
-    if not merged and not rels and not rest:
+    # Commits on the default branch whose PR was not merged through GitHub
+    # (a merge queue lands the squash commit and closes the PR).
+    landed = []
+    for c in commits:
+        subject = c["commit"]["message"].splitlines()[0]
+        m = PR_REF.search(subject)
+        if not (m and int(m.group(1)) in merged_nums):
+            landed.append((c, subject, int(m.group(1)) if m else None))
+    landed_nums = {n for _, _, n in landed if n}
+    rest = [i for i in its if i["number"] not in merged_nums and i["number"] not in landed_nums]
+    if not merged and not rels and not rest and not commits:
         print("no activity")
         return
     if rels:
@@ -148,6 +179,25 @@ def repo_report(repo, since, since_dt, args, with_comments):
             print(f"  #{p['number']} {short(p['mergedAt'])} +{p['additions']}/−{p['deletions']} {p['author']['login']}: {one_line(p['title'], 110)}")
         if len(shown) < len(merged):
             print(f"  … {len(merged) - len(shown)} smaller merges not shown (--all lists every one)")
+    if landed:
+        authors = {}
+        for c, _, _ in landed:
+            a = (c.get("author") or {}).get("login") or c["commit"]["author"]["name"]
+            authors[a] = authors.get(a, 0) + 1
+        top = ", ".join(f"{a} {n}" for a, n in sorted(authors.items(), key=lambda x: -x[1])[:5])
+        line = f"landed without a GitHub merge: {len(landed)} commits on the default branch ({top})"
+        try:
+            nd = net_diff(repo, commits)
+            if nd:
+                line += f"; net diff over the window +{nd[0]}/−{nd[1]} in {nd[2]}{'+' if nd[3] else ''} files"
+        except GhError as e:
+            line += f"; net diff unavailable ({e})"
+        print(line)
+        shown = landed if args.all else landed[: args.max]
+        for c, subject, _ in shown:
+            print(f"  {c['sha'][:8]} {short(c['commit']['committer']['date'])}: {one_line(subject, 120)}")
+        if len(shown) < len(landed):
+            print(f"  … {len(landed) - len(shown)} older commits not shown (--all lists every one)")
     if rest:
         print(f"issues/PRs touched: {len(rest)}")
         rest.sort(key=lambda i: i["updated_at"], reverse=True)

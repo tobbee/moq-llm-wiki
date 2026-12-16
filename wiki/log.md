@@ -2,13 +2,47 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
 **Earlier months**: [[log-2026-11|November 2026]] · [[log-2026-10|October 2026]] · [[log-2026-09|September 2026]] · [[log-2026-08|August 2026]] · [[log-2026-07|July 2026]] · [[log-2026-06|June 2026]] · [[log-2026-05|May 2026]] · [[log-2026-04|April 2026]]
+
+# 2026-12-16 — CMSF -02; shared Track Aliases folded into #1875
+
+**TL;DR**:
+- CMSF -02 published: aligned with MSF -02, MoQT -23 and LOC -05; adds stream mapping, SAP timeline and emsg field.
+- Frindell folds shared Track Alias (#2091) into #1875; #2085 and #2064 merge; trace-context -01 adds Object tracing.
+- **Implementations**: moq-dev 29 merges + 146 merge-queue commits, no release; quiche_moq merges #3–#7.
+- **Interop**: Dec-16 = 408/353/51 of 831 (49.1%), −2.3 pt; 20 cells lost to a TSDuck version notice, not interop.
+
+**Operation**: Update (manual; window Dec-15 10:52 UTC → Dec-16 13:38 UTC). The nightly job did not run: no commit after 50d5dd4, and mbp1 timed out on SSH at 13:37 UTC.
+**Sources**:
+- Slack: **checked**, Dec-15 10:52 UTC → Dec-16 13:38 UTC. All six channels empty. Workspace-wide `is:thread after:2026-12-14`: the end of the rind thread in `#general` (Curley, Burdess); `#quic-network-sim` (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 70 `new_revision` events; for MoQ, [draft-ietf-moq-cmsf-02](https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/02/) (Dec-16 09:53 UTC) and [draft-sharma-moq-trace-context-01](https://datatracker.ietf.org/doc/draft-sharma-moq-trace-context/01/) (Dec-16 00:28 UTC). No meeting materials; no interim-32 minutes yet. Both drafts read in full (CMSF -02 change log and §3.7.5; trace-context -00 and -01 compared).
+- Mailing list: one message, the I-D announcement for CMSF -02 (Dec-16).
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`): moq-transport merged [#2085](https://github.com/moq-wg/moq-transport/pull/2085) (Dec-15 17:04 UTC) and [#2064](https://github.com/moq-wg/moq-transport/pull/2064) (20:08 UTC); new [#2092](https://github.com/moq-wg/moq-transport/pull/2092) and [#2093](https://github.com/moq-wg/moq-transport/pull/2093); closed #2091 (duplicate of #1875), #2063, #2059, #1588 and #1308. Comments on [#1875](https://github.com/moq-wg/moq-transport/issues/1875) (Frindell, yangfurong) and #2069 (Frindell); approvals on #1971, #2065, #2050 (Frindell) and #2093 (Suhas). cmsf merged [#34](https://github.com/moq-wg/cmsf/pull/34), [#33](https://github.com/moq-wg/cmsf/pull/33) and [#35](https://github.com/moq-wg/cmsf/pull/35) (Dec-16 07:52–09:40 UTC), closing #32 and #16. msf, loc, secure-objects, privacy-pass, catalog-format, moq-operations: no activity.
+- GitHub implementations: moq-dev 29 GitHub merges (+12,422/−6,070) and 146 commits landed through its merge queue (net diff over the window at least +7,921/−3,942; the compare API stops at 300 files); no release. quiche_moq merged [#3](https://github.com/birneee/quiche_moq/pull/3)–[#7](https://github.com/birneee/quiche_moq/pull/7) (Cech) plus 12 direct commits, 9 by Birne. moq-rs, moq-js, moqtail, google/quiche moqt, moqlivemock, warp-player, moqtransport, locmaf, locmaf-id: no activity.
+- Interop runner (`tools/interop.py diff`): [Dec-16](https://englishm.github.io/moq-interop-runner/results/2026-12-16_001629/report.html) 408/353/51/19 (49.1%) vs Dec-15 427/335/51/18 (51.4%); 28 cells changed, 23 of them from pass, 20 of those moq-net-media-ts. All 20 failing logs read: each fails only `continuity`, on TSDuck's "new TSDuck version 3.46-5001 is available" line. Runner PRs (re-derived): last merge #228 (Dec-08); nine open, newest #229.
+- MoQ Monthly: still #2.
+- Wiki repo issues and PRs: none open (`gh issue list` and `gh pr list`, through `gh_activity.py`).
+
+**Pages updated**:
+- [[moq-cmsf]]: -02 header, History, Recent Highlights (the #33 bullet becomes the -02 bullet; emsg bullet rewritten from the spec text).
+- [[moq-transport]]: Track Alias bullet (#2091 → #1875, afrind#25, yangfurong's proposal); Smaller items (Dec-14) updated for #2085; new Smaller items (Dec-15/16).
+- [[interop-runner]]: Dec-16 Latest with the TSDuck explanation; Dec-15 folded into Prior.
+- [[quiche-moq]]: all seven Cech PRs merged. [[moq-dev]]: Overview notes the merge queue.
+- [[discussions-2026-12]]: new section *Activity (Dec 15–16)*. [[index]]: CMSF row, trace-context -01, digest summary.
+- `tools/gh_activity.py`: also lists commits that reached the default branch without a GitHub merge, with the net diff over the window, and tags PRs that landed that way.
+- [[log]]: this entry.
+
+**Key findings**:
+- *CMSF -02 draws its own boundary.* It doubles to 38 pages and starts with a list of where it departs from MSF. Requiring `initRef` and banning Object-property headers settles one CMAF header per track, and the SAP-type timeline gives players a join map without parsing media.
+- *Track Alias identity is converging on one thread.* #1875, #2091 and the reset-stream case now sit together, with a concrete proposal to put the Request ID in data-plane headers. If the Request ID becomes mandatory, that is a data-plane wire change for draft-24.
+- *The interop headline moved for a reason outside MoQ.* A TSDuck release made one client's continuity parser fail 20 cells; the pass rate fell 2.3 pt with no protocol or implementation change.
+- *PR counts now undercount moq-dev.* With the merge queue, GitHub showed 29 merges while 175 changes landed. The helper now counts commits on `main` as well.
 
 # 2026-12-15 (maintenance) — Monthly log archives, helper scripts, tracked nightly job
 

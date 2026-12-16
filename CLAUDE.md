@@ -204,7 +204,7 @@ The update should:
 
 Checked-in helpers for the mechanical part of an update. Use them instead of writing one-off scripts each run. When a source changes its format, fix the helper.
 
-- `python3 -I tools/gh_activity.py --since <ISO time>` — every tracked repository: merges with +/- lines, issues and PRs touched, releases; google/quiche commits under `quiche/quic/moqt`; the runner's last 20 merged PRs and its open PRs; this wiki's open issues and PRs. `--comments` adds the comments and reviews made in the window, for the moq-wg repositories and this wiki; `--only wg,impl,quiche,runner,wiki` narrows it.
+- `python3 -I tools/gh_activity.py --since <ISO time>` — every tracked repository: merges with +/- lines, commits that reached the default branch without a GitHub merge (moq-dev lands PRs through a merge queue that closes them), issues and PRs touched, releases; google/quiche commits under `quiche/quic/moqt`; the runner's last 20 merged PRs and its open PRs; this wiki's open issues and PRs. `--comments` adds the comments and reviews made in the window, for the moq-wg repositories and this wiki; `--only wg,impl,quiche,runner,wiki` narrows it.
 - `python3 -I tools/ietf_activity.py --since <ISO time>` — Datatracker revisions of MoQ documents (WG drafts, individual drafts, meeting materials) and the mailing list's messages from the window's start day. `--bodies` prints each message; `ietf_activity.py msg <url>` prints one.
 - `python3 -I tools/interop.py diff [OLD NEW]` — the headline numbers for two nightly runs (default: the two newest), every cell that changed, and the remote relays' pass counts. `runs` lists runs and `show [RUN]` summarizes one.
 - `python3 -I tools/rotate_log.py` — moves earlier months out of `log.md` (see *Log Entry Format*).

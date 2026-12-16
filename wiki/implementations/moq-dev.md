@@ -2,7 +2,7 @@
 title: "moq-dev/moq (Luke Curley)"
 tags: [implementation, rust, typescript, moq-lite, hang]
 date: 2026-04-12
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 status: current
 ---
 
@@ -19,7 +19,7 @@ Luke Curley's original MOQ implementation, now a monorepo containing both Rust a
 
 The project describes itself as "generic for any live data, not just media" though video streaming is the primary use case.
 
-Contributors include Cloudflare, Nokia, Eyevinn, OpenMOQ and AWS. Most day-to-day churn is Luke Curley's AI-assisted ("codex") bugfix and backport batches, often hundreds of merges a week.
+Contributors include Cloudflare, Nokia, Eyevinn, OpenMOQ and AWS. Most day-to-day churn is Luke Curley's AI-assisted ("codex") bugfix and backport batches, often hundreds of merges a week. Since the afternoon of 2026-12-15, PRs land through a merge queue: the squash commit reaches `main` and GitHub shows the PR as closed, not merged, so activity has to be counted from commits on `main`.
 
 # History
 

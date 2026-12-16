@@ -2,11 +2,27 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 15–16): CMSF -02; shared Track Aliases folded into #1875; trace-context -01
+
+**CMSF -02 (Dec-16).** [[will-law|Law]] merged emsg signalling ([#34](https://github.com/moq-wg/cmsf/pull/34)), the MSF -02 alignment ([#33](https://github.com/moq-wg/cmsf/pull/33), closing [#32](https://github.com/moq-wg/cmsf/issues/32) and the Denver MSF issue list [#16](https://github.com/moq-wg/cmsf/issues/16)) and a change log ([#35](https://github.com/moq-wg/cmsf/pull/35)) between 07:52 and 09:40 UTC, then submitted [draft-ietf-moq-cmsf-02](https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/02/), 38 pages, up from 19. It aligns with MSF -02, MoQT -23 and LOC -05 and lists where CMSF departs from MSF. `initRef` is now required on every `cmaf` track, and the CMAF header may travel inline or as a track property but never as an Object property, which settles the one-header-per-track question from Dec-10. New: `streamMapping` (one Subgroup per Group or per Object), multi-variant switching rules, a SAP-type timeline with an IANA event-timeline type, an `emsg` hint field, CENC alongside object-level encryption, and Security Considerations. See [[moq-cmsf]].
+
+**moq-transport.** Two merges: [#2085](https://github.com/moq-wg/moq-transport/pull/2085) (Track Properties before INCLUDE_PROPERTIES=0, closes #2059) and [[martin-duke|Duke]]'s [#2064](https://github.com/moq-wg/moq-transport/pull/2064) (an invalid fill range opens no fill fetch stream, closes #2063). [[alan-frindell|Frindell]] closed yesterday's [#2091](https://github.com/moq-wg/moq-transport/issues/2091) as a duplicate of [#1875](https://github.com/moq-wg/moq-transport/issues/1875), adding a case filters cannot resolve: a stream reset right after its SUBGROUP_HEADER carries no Objects, so two subscriptions sharing an alias that meet inside a Group cannot be told apart. His fork PR [afrind/moq-transport#25](https://github.com/afrind/moq-transport/pull/25) allows a Request ID in Subgroup and Datagram headers; yangfurong asked to make it mandatory and the alias optional. Frindell also opened [#2092](https://github.com/moq-wg/moq-transport/pull/2092) (`INVALID_RANGE` reset code for out-of-range fetch Objects) and [#2093](https://github.com/moq-wg/moq-transport/pull/2093) (a Mandatory Track Property sent as an Object Property makes the track malformed), approved #1971, #2065 and #2050, and argued on #2069 that coalescing fills helps a subscriber that scrubs a timeline.
+
+**Individual drafts.** [draft-sharma-moq-trace-context-01](https://datatracker.ietf.org/doc/draft-sharma-moq-trace-context/01/) ([[aman-sharma|Sharma]], Dec-16) grows from request tracing to three levels, all negotiated with Setup Options against moqt-23: session context in the client's first SETUP, request context on SUBSCRIBE and FETCH, and an `OBJECT_TRACE_CONTEXT` Property on selected Objects. In the same window [[moq-dev]]'s relay began forwarding W3C trace context from HTTP reads to its auth server (#12116).
+
+**Mailing list.** Only the I-D announcement for CMSF -02.
+
+**Slack.** All six MoQ channels were empty. In `#general` the rind thread wound down: [[luke-curley|Curley]] said a FIPS lab would cost $150k or more and the project is too young for it, and that rind runs AES-128-GCM nearly twice as fast as aws-lc-rs on some machines by choosing an implementation per CPU and payload size.
+
+**Implementations.** [[moq-dev]] now lands PRs through a merge queue, so GitHub shows 29 merges (+12.4k/−6.1k) but 146 more commits reached `main`; no release. Protocol and media items: group spans enforced and timed ends carried across moq-transport (#11602, breaking), single-group moq-transport FETCH served from JavaScript (#11930), JS lite-07 range starts aligned with Rust (#11899), SRT carrying whole MPEG-TS multiplexes (#11905), HLS audio languages and labels (#11922), CEA-608 captions extracted from MP4 (#11851) and on-demand thumbnails (#11875). [[quiche-moq|quiche_moq]] merged Cech's #3–#7, so all seven of his PRs are in.
+
+**Interop runner.** Dec-16: 408/353/51/19 of 831 (49.1%), −2.3 pt. Twenty cells of the moq-net-media-ts client failed only because its continuity check counted TSDuck's "new version available" notice as a report; without them the night was close to flat (4 up, 3 down). See [[interop-runner]].
 
 # Activity (Dec 14–15): interim-32 on SWITCH_FROM, Subgroup Properties and FilterSets
 

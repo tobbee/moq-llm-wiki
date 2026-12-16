@@ -2,7 +2,7 @@
 title: "Google QUICHE MoQT (quiche-moq)"
 tags: [implementation, cpp, google]
 date: 2026-04-15
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 status: current
 ---
 
@@ -54,7 +54,7 @@ Day-by-day PR/issue history lives in [[log|the wiki log]]; this section keeps on
 
 # Disambiguation
 
-There is also a separate **Rust** project called [birneee/quiche_moq](https://github.com/birneee/quiche_moq) by Leon Birne, built on Cloudflare's `quiche` crate (a Rust QUIC library). Created 2025-10-17. That project supports drafts 07-13 and 16 but is **not** in the interop runner. Its first outside pull requests came on 2026-12-14: seven from Hendrik Cech (TU Munich), aimed at measurement use, covering per-track publisher delivery timeouts, subgroup Object order under backpressure, fMP4 output that keeps source timestamps and sample durations across gaps, WebTransport reads after an early FIN, stable datagram IDs and a UDP offload switch. Birne merged the first two the same day: subgroup Object order under backpressure ([#1](https://github.com/birneee/quiche_moq/pull/1)) and per-track publisher delivery timeouts ([#2](https://github.com/birneee/quiche_moq/pull/2)). The naming collision is coincidental — both are named after QUIC libraries that happen to share the name "quiche."
+There is also a separate **Rust** project called [birneee/quiche_moq](https://github.com/birneee/quiche_moq) by Leon Birne, built on Cloudflare's `quiche` crate (a Rust QUIC library). Created 2025-10-17. That project supports drafts 07-13 and 16 but is **not** in the interop runner. Its first outside pull requests came on 2026-12-14: seven from Hendrik Cech (TU Munich), aimed at measurement use, covering per-track publisher delivery timeouts, subgroup Object order under backpressure, fMP4 output that keeps source timestamps and sample durations across gaps, WebTransport reads after an early FIN, stable datagram IDs and a UDP offload switch. Birne merged all seven by Dec-15 ([#1](https://github.com/birneee/quiche_moq/pull/1)–[#7](https://github.com/birneee/quiche_moq/pull/7)), the last five on Dec-15 alongside nine commits of his own. The naming collision is coincidental — both are named after QUIC libraries that happen to share the name "quiche."
 
 # Related
 
