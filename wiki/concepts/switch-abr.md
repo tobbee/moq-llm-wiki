@@ -2,7 +2,7 @@
 title: "SWITCH and Client-Side ABR"
 tags: [concept, transport, abr, media]
 date: 2026-04-10
-last_updated: 2026-07-03
+last_updated: 2026-12-16
 status: current
 ---
 
@@ -33,6 +33,8 @@ The WG did not adopt a standalone SWITCH message. Instead it split ABR into thre
 So ABR is delivered as `SWITCH_FROM` (in-spec) + fill fetch/Range Filters (in-spec) + decode-timestamp signaling (extension) rather than a standalone SWITCH / Joining-PUBLISH design.
 
 The switching mechanism was then renamed from "Dynamic Track Switching" (DTS) to **Sender-Side Track Switching (SSTS)**, which more accurately reflects the functionality: a publisher exposes a **switching set** of renditions and the relay forwards exactly one, toggling the forward state to switch. Rather than freezing one algorithm, switching is keyed by a **numeric algorithm ID in an IANA registry**, negotiated via an array of preferred algorithms (the client requests, the relay answers with its supported set) advertised through an **`SSTS_ALGORITHMS`** setup parameter. A mandatory baseline, **"Algorithm Zero"** (throughput thresholds + activation rules), is folded into the base spec, with future algorithms extending a **`SWITCHING-SET-ASSIGNMENT`** base framework. Switching-set assignment uses a single message, and unsubscription auto-removes a track from the set. Per-switching-set concurrent-track / throughput (D)DoS limits were dropped in favor of authorization tokens plus existing relay-side protections.
+
+**SSTS on `SWITCH_FROM` (proposed 2026-12-16).** [[will-law|Law]]'s [wilaw/moqt-ssts#13](https://github.com/wilaw/moqt-ssts/pull/13) (open, +189/−112) moves SSTS to MoQT draft-23 and gives every algorithm one publisher-driven procedure. The subscriber sets up the switching set and chooses the algorithm; the algorithm decides when to switch and to which track; the publisher applies the `SWITCH_FROM` transition to the existing subscriptions and reports what changed with `PUBLISH_STATE_NOTIFY`. The current rendition keeps flowing while a switch is pending, under a publisher-chosen timeout. If the relay can serve the target Group from its start, it sends that range on a fill fetch stream and continues live after it; otherwise the switch happens at the next Group. Subscriber filters must be open-ended with Group-aligned starts, and `SSTS_ALGORITHMS` gets the proposed Setup Option codepoint `0x0D` for interop testing. On [#2070](https://github.com/moq-wg/moq-transport/pull/2070), [[ian-swett|Swett]]'s deterministic `SWITCH_FROM` for Group-aligned tracks, Law asked that the debate keep in mind that `SWITCH_FROM` would then signal both client- and server-initiated switches.
 
 # Recent Highlights
 

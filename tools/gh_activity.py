@@ -99,7 +99,12 @@ def items(repo, since):
 
 
 def branch_commits(repo, since):
-    return api(f"repos/{repo}/commits?since={since}&per_page=100", paginate=True)
+    try:
+        return api(f"repos/{repo}/commits?since={since}&per_page=100", paginate=True)
+    except GhError as e:
+        if "Git Repository is empty" in str(e):  # HTTP 409: nothing pushed yet
+            return []
+        raise
 
 
 def net_diff(repo, commits):

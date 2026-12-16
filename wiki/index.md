@@ -21,7 +21,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-secure-objects]] | draft-01 | Active (**-01 2026-07-06**) | End-to-end authenticated encryption for MOQT objects (adds test vectors) |
 | [[moq-privacy-pass]] | draft-04 | Active (**-04 2026-11-02**) | Rebuilt on the AUTH design team model (AUTH CHALLENGE/REQUEST/RESPONSE, transport-23 alignment). Privacy-preserving authentication via Privacy Pass tokens (major MoQT-integration rebuild) |
 | [[moq-c4m]] | draft-02 | Active (**-02 2026-11-02**) | DPoP folded in (`ckt`), `moqt` claim versioning, connection-scoped replay. Authorization via CTA WAVE Common Access Tokens (CAT/CWT) — scoped bearer-token auth for MOQT |
-| [[moq-cmsf]] | draft-02 | Active | CMAF-compliant extension of MSF. **-02 published 2026-12-16**: aligned with MSF -02, MoQT -23 and LOC -05; stream mapping, `initRef` required, SAP-type timeline, emsg field, CENC with object encryption |
+| [[moq-cmsf]] | draft-02 | Active | CMAF-compliant extension of MSF. **-02 published 2026-12-16**: aligned with MSF -02, MoQT -23 and LOC -05; stream mapping, `initRef` required, SAP-type timeline, emsg field, CENC with object encryption; [[moqtail]]'s player follows -02 the same day |
 | [[moq-moqpack]] | draft-00 | Individual | QPACK compression for MOQT control messages |
 | [[moq-media-interop]] | draft-03 | Individual — **EXPIRED 2026-04-23**, no -04 | Media wire format over LOC for H.264/Opus/AAC ([[jordi-cenzano\|Jordi Cenzano]]); LOC media interop now relies on what is already implemented |
 | [[moq-e2ee]] | draft-01 | Individual (**-01 2026-12-08**) | MoQ End-to-End Encryption Profile (`moq-e2ee-01`) — shared broadcast secret; -01 binds the broadcast name into all names and keys, keys per Group, reversible AES-GCM track names, the publisher's route Identity instead of epochs ([[luke-curley\|Luke Curley]]) |
@@ -75,7 +75,7 @@ For a complete list of all 24+ related individual Internet-Drafts, see the [IETF
 
 # Design Debates
 
-- [[switch-abr]] - Client-side ABR switching (resolved June 2026 as the SWITCH_FROM parameter)
+- [[switch-abr]] - Client-side ABR switching (resolved June 2026 as the SWITCH_FROM parameter; SSTS rewrite on SWITCH_FROM proposed Dec-16)
 - [[joining-fetch-dissent]] - Competing proposals for joining live streams (resolved June 2026: fill fetch + Range Filters)
 - [[open-issues-analysis]] - Full evaluation of all open issues (April 2026)
 
@@ -149,7 +149,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02; shared Track Alias folded into #1875)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02, followed by moqtail the same day; shared Track Alias folded into #1875; quiche drops Joining FETCH; SSTS on SWITCH_FROM)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

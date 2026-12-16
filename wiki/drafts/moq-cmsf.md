@@ -36,7 +36,7 @@ See [[media-packaging]] for a full comparison.
 
 # History
 
-CMSF originated as **draft-law-moq-carp-00** ("CARP - a CMAF compliant implementation of WARP") submitted by [[will-law]] in November 2025. The draft was adopted by the MOQ working group and published as draft-ietf-moq-cmsf-00 in December 2025. The first revision, **draft-ietf-moq-cmsf-01** — the first since -00 — was submitted to the Datatracker in June 2026. **draft-ietf-moq-cmsf-02** followed on 2026-12-16 (38 pages, up from 19), aligned with MSF -02, MoQT -23 and LOC -05.
+CMSF originated as **draft-law-moq-carp-00** ("CARP - a CMAF compliant implementation of WARP") submitted by [[will-law]] in November 2025. The draft was adopted by the MOQ working group and published as draft-ietf-moq-cmsf-00 in December 2025. The first revision, **draft-ietf-moq-cmsf-01** — the first since -00 — was submitted to the Datatracker in June 2026. **draft-ietf-moq-cmsf-02** followed on 2026-12-16 (38 pages, up from 19), aligned with MSF -02, MoQT -23 and LOC -05. Raw text: `sources/ietf-drafts/draft-ietf-moq-cmsf-02.txt`.
 
 # ContentProtection Signaling
 
@@ -50,6 +50,7 @@ CMSF originated as **draft-law-moq-carp-00** ("CARP - a CMAF compliant implement
 **Implementations**:
 - [[moqlivemock]] — Running implementation with Widevine, PlayReady, and FairPlay at [moqlivemock.demo.osaas.io](https://moqlivemock.demo.osaas.io/warp-player/)
 - [[shaka-player]] — [PR #9972](https://github.com/shaka-project/shaka-player/pull/9972) merged Apr 14, adding CMSF contentProtection support
+- [[moqtail]] — the player follows **-02** since 2026-12-16, ten hours after submission ([52a29bba](https://github.com/moqtail/moqtail/commit/52a29bba), on `main`). It rejects a `cmaf` track that lacks the §3.7.2 fields (`initRef` on every track; video `codec`, `bitrate`, `framerate`; audio `codec`, `bitrate`, `samplerate`, `channelConfig`), whatever the catalog's `version` says, and plays both `streamMapping` values. The `emsg` catalog field is parsed, but the boxes in the media are not read; no content protection yet.
 
 Key rotation is not yet defined — future work can build on this for live catalogs with new `refID`s.
 

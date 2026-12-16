@@ -8,6 +8,20 @@ status: current
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
 
+# Activity (Dec 16, evening): moqtail follows CMSF -02; quiche drops Joining FETCH; SSTS on SWITCH_FROM
+
+**CMSF -02 in code.** Ten hours after [[moq-cmsf|CMSF -02]] was submitted, [[moqtail]]'s player followed it ([52a29bba](https://github.com/moqtail/moqtail/commit/52a29bba), Deniz Ugur, on `main`). It now rejects a `cmaf` track that lacks the fields CMSF §3.7.2 adds to MSF's table: `initRef` on every track, `codec`, `bitrate` and `framerate` for video, and `codec`, `bitrate`, `samplerate` and `channelConfig` for audio. The check applies to `draft-01` catalogs too. Both `streamMapping` values play; the `emsg` catalog field is parsed but the boxes in the media are not read. The demo publisher now sends `draft-02` catalogs. The raw text of CMSF -02 and trace-context -01 is now in `sources/ietf-drafts/`.
+
+**google/quiche drops Joining FETCH.** [[martin-duke|Duke]] removed it from quiche's MoQT ([6a8326cb](https://github.com/google/quiche/commit/6a8326cbdce14a7fb0a72390c54090ceaf9578b0), +138/−976), three and a half months after draft-20 removed it from the spec. Until quiche implements `FILL_PARAMETERS`, callers subscribe with a Next Object filter and issue a full-range Standalone FETCH alongside. See [[joining-fetch]].
+
+**SSTS rebuilt on `SWITCH_FROM`.** [[will-law|Law]] opened [wilaw/moqt-ssts#13](https://github.com/wilaw/moqt-ssts/pull/13): SSTS moves to MoQT draft-23, and every algorithm uses one publisher-driven switching procedure built on `SWITCH_FROM`, with `PUBLISH_STATE_NOTIFY` reporting the result and a fill fetch stream for a cached target Group. On [#2070](https://github.com/moq-wg/moq-transport/pull/2070) he asked the WG to keep in mind that `SWITCH_FROM` would then carry both client- and server-initiated switches. See [[switch-abr]].
+
+**moq-transport.** No merges. [[aman-sharma|Sharma]] force-pushed three wording commits to [#2065](https://github.com/moq-wg/moq-transport/pull/2065) (authorization payloads and expiration errors), after Frindell's approval.
+
+**Implementations.** [[moq-dev]] landed 18 commits through its merge queue (net +8.4k/−2.9k), all kixelated: DVR playback from the oldest retained media (#12103), viewer lag and dropped frames reported from peer acknowledgments (#12135), QUIC congestion and flight-accounting fixes (#11620), and lite-07 listing performance work. bgreenway filed AV1-encode and Jetson hardware-codec issues for moq-video.
+
+**Slack, mailing list, Datatracker, interop.** All six MoQ Slack channels were empty. The list carried only the CMSF -02 announcement, the Datatracker had no new MoQ revisions, and there was no new interop run.
+
 # Activity (Dec 15–16): CMSF -02; shared Track Aliases folded into #1875; trace-context -01
 
 **CMSF -02 (Dec-16).** [[will-law|Law]] merged emsg signalling ([#34](https://github.com/moq-wg/cmsf/pull/34)), the MSF -02 alignment ([#33](https://github.com/moq-wg/cmsf/pull/33), closing [#32](https://github.com/moq-wg/cmsf/issues/32) and the Denver MSF issue list [#16](https://github.com/moq-wg/cmsf/issues/16)) and a change log ([#35](https://github.com/moq-wg/cmsf/pull/35)) between 07:52 and 09:40 UTC, then submitted [draft-ietf-moq-cmsf-02](https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/02/), 38 pages, up from 19. It aligns with MSF -02, MoQT -23 and LOC -05 and lists where CMSF departs from MSF. `initRef` is now required on every `cmaf` track, and the CMAF header may travel inline or as a track property but never as an Object property, which settles the one-header-per-track question from Dec-10. New: `streamMapping` (one Subgroup per Group or per Object), multi-variant switching rules, a SAP-type timeline with an IANA event-timeline type, an `emsg` hint field, CENC alongside object-level encryption, and Security Considerations. See [[moq-cmsf]].

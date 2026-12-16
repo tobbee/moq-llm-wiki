@@ -2,7 +2,7 @@
 title: "MOQtail"
 tags: [implementation, relay, publisher, subscriber]
 date: 2026-04-10
-last_updated: 2026-12-12
+last_updated: 2026-12-16
 status: current
 ---
 
@@ -12,7 +12,7 @@ status: current
 
 # Overview
 
-MOQ Transport protocol libraries for publisher, subscriber, and relay components. Features real-time, live, and on-demand demo applications using [[moq-loc|LOC]], [[moq-cmsf|CMSF]] and (since Nov 2026) [[moq-locmaf|LOCMAF]] formats, with an ABR controller for adaptive bitrate. Libraries are published as `moqtail-rs` (Rust) and `moqtail-ts` (TypeScript).
+MOQ Transport protocol libraries for publisher, subscriber, and relay components. Features real-time, live, and on-demand demo applications using [[moq-loc|LOC]], [[moq-cmsf|CMSF]] (the player follows CMSF -02 since 2026-12-16, the day it was published, and rejects `cmaf` tracks without its required fields) and (since Nov 2026) [[moq-locmaf|LOCMAF]] formats, with an ABR controller for adaptive bitrate. Libraries are published as `moqtail-rs` (Rust) and `moqtail-ts` (TypeScript).
 
 # Components
 

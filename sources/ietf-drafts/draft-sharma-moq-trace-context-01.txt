@@ -1,0 +1,448 @@
+
+
+
+
+Media Over QUIC                                                A. Sharma
+Internet-Draft                                                      Meta
+Intended status: Standards Track                        15 December 2026
+Expires: 18 June 2027
+
+
+        Trace Context Propagation for Media over QUIC Transport
+                   draft-sharma-moq-trace-context-01
+
+Abstract
+
+   This document defines extensions for propagating W3C Trace Context in
+   Media over QUIC Transport (MOQT).  Session tracing carries context in
+   SETUP.  Request tracing carries context on SUBSCRIBE and FETCH.
+   Object delivery tracing carries context on selected Objects delivered
+   for either request.
+
+About This Document
+
+   This note is to be removed before publishing as an RFC.
+
+   The latest revision of this draft can be found at
+   https://sharmafb.github.io/draft-sharma-moq-trace-context/draft-
+   sharma-moq-trace-context.html.  Status information for this document
+   may be found at https://datatracker.ietf.org/doc/draft-sharma-moq-
+   trace-context/.
+
+   Discussion of this document takes place on the Media Over QUIC
+   Working Group mailing list (mailto:moq@ietf.org), which is archived
+   at https://mailarchive.ietf.org/arch/browse/moq/.  Subscribe at
+   https://www.ietf.org/mailman/listinfo/moq/.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/sharmafb/draft-sharma-moq-trace-context.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 1]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 18 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+   2.  Negotiation . . . . . . . . . . . . . . . . . . . . . . . . .   3
+   3.  Trace Context Format  . . . . . . . . . . . . . . . . . . . .   3
+     3.1.  Traceparent Format  . . . . . . . . . . . . . . . . . . .   3
+     3.2.  Tracestate Format . . . . . . . . . . . . . . . . . . . .   4
+     3.3.  Validation  . . . . . . . . . . . . . . . . . . . . . . .   5
+   4.  Request-Level Tracing . . . . . . . . . . . . . . . . . . . .   5
+     4.1.  Relay Processing  . . . . . . . . . . . . . . . . . . . .   5
+     4.2.  Shared Subscription Example . . . . . . . . . . . . . . .   5
+   5.  Object-Level Tracing  . . . . . . . . . . . . . . . . . . . .   6
+   6.  Session-Level Tracing . . . . . . . . . . . . . . . . . . . .   6
+   7.  Security Considerations . . . . . . . . . . . . . . . . . . .   7
+   8.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .   7
+   9.  Normative References  . . . . . . . . . . . . . . . . . . . .   7
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .   8
+
+1.  Introduction
+
+   A MOQT Request ID identifies a request within one session [MOQT].  A
+   relay can issue another request on a separate session to serve it.
+   W3C Trace Context [TRACE-CONTEXT] lets tracing tools connect those
+   operations across sessions using two fields.
+
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 2]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+   *  *Traceparent* carries a shared trace ID that ties related
+      operations together, such as a chain of SUBSCRIBE requests from a
+      subscriber through relays to a publisher.  It also carries a
+      parent ID that identifies the sending operation.  Its flags
+      include a hint about whether the sender recorded trace data.
+
+   *  *Tracestate* carries optional vendor-specific tracing information,
+      such as a tracing system's own identifiers, as an ordered list of
+      key-value pairs.
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+2.  Negotiation
+
+   These extensions apply to moqt-23.  Endpoints advertise support
+   independently using Setup Options in SETUP.
+
+   *  TRACE_CONTEXT_SUPPORT (odd type TBD) enables the TRACE_CONTEXT
+      parameter.  Its value can carry session context as described in
+      Section 6.
+
+   *  OBJECT_TRACE_CONTEXT_SUPPORT (odd type TBD, empty Value) enables
+      the OBJECT_TRACE_CONTEXT Property.
+
+   An endpoint MUST have sent and received the corresponding option on
+   the session before sending either the parameter or the Property.
+
+3.  Trace Context Format
+
+   Trace Context Value {
+     Traceparent Length (vi64),
+     Traceparent (..),
+     [Tracestate (..),]
+   }
+
+   Traceparent Length counts the bytes of Traceparent.  Tracestate, if
+   present, occupies the remaining bytes in the value.  Both fields use
+   the ASCII header field values from [TRACE-CONTEXT].
+
+3.1.  Traceparent Format
+
+   Traceparent Length is 55 for version 00.  The four fields appear in
+   the order below, use lowercase hexadecimal characters, and are
+   separated by hyphens.
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 3]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+   *  *Version* (2 characters) identifies the format used by the other
+      fields.
+
+   *  *Trace ID* (32 characters) identifies the trace shared by related
+      operations.  At least one digit is nonzero.
+
+   *  *Parent ID* (16 characters) identifies the sending operation.  At
+      least one digit is nonzero.
+
+   *  *Trace flags* (2 characters) carry tracing information.  In the
+      example, 01 sets the sampled flag, which signals that the sender
+      may have recorded trace data.  The flags follow [TRACE-CONTEXT-2],
+      including its rule for preserving the random trace ID flag when
+      continuing a trace.
+
+   version-trace-id-parent-id-trace-flags
+   00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01
+
+3.2.  Tracestate Format
+
+   Tracestate uses the combined field value from Section 3.3 of
+   [TRACE-CONTEXT].  It is an ordered ASCII list of up to 32 comma-
+   separated members.  Each nonempty member has the form key=value, and
+   each key can appear once.
+
+   *  *Key* identifies the tracing system.  A simple key is 1 to 256
+      characters.  A multi-tenant key has the form tenant@system, with 1
+      to 241 characters for the tenant and 1 to 14 for the system.
+      These identifiers use lowercase letters, digits, _, -, *, or / and
+      start with a lowercase letter.  A tenant identifier can also start
+      with a digit.
+
+   *  *Value* carries opaque tracing data.  It is 1 to 256 printable
+      ASCII characters, excluding commas and equals signs, and ends in a
+      non-space character.
+
+   Receivers accept empty members and ignore spaces and horizontal tabs
+   around members.  The following example contains two members.
+
+   rojo=00f067aa0ba902b7,studio@congo=t61rcWkgMzE
+
+
+
+
+
+
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 4]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+3.3.  Validation
+
+   The receiver parses the context within the validated Length of the
+   enclosing Setup Option, parameter, or Property.  It MUST ignore the
+   context if Traceparent Length cannot be decoded, exceeds the
+   remaining bytes, or yields an unusable Traceparent under the W3C
+   rules.  If only Tracestate is invalid, the receiver MUST ignore
+   Tracestate and retain Traceparent.  MOQT framing and field errors
+   follow [MOQT].
+
+4.  Request-Level Tracing
+
+   The optional TRACE_CONTEXT Message Parameter (type TBD) can appear
+   once in a SUBSCRIBE or FETCH.  It uses the length-prefixed encoding
+   in [MOQT], with a Length (vi64) followed by the Trace Context value
+   defined in Section 3.  Length counts the bytes of that value.
+
+4.1.  Relay Processing
+
+   A relay issuing a new upstream request SHOULD propagate usable
+   context from one downstream request that triggered it, if the
+   upstream session negotiated request tracing and local policy permits
+   it.  A relay that participates in the trace keeps the trace ID and
+   uses its outgoing span ID as the new parent ID, following the W3C
+   mutation rules.  A relay can also forward both fields unchanged.
+
+   A relay can trace a cache hit locally or link downstream requests to
+   a shared upstream operation in its telemetry.  Trace context MUST NOT
+   affect which upstream requests the relay issues, request aggregation,
+   or cache identity.
+
+4.2.  Shared Subscription Example
+
+   Two clients subscribe to the same Track through relay_1.  Each starts
+   its own trace, and all three sessions have negotiated request
+   tracing.  The arrows are numbered in order and labeled with (trace
+   ID, parent ID).
+
+             (1) SUBSCRIBE             (2) SUBSCRIBE
+                 (A, C1)                   (A, R1)
+   client_1 ----------------> relay_1 ----------------> publisher
+                                 ^
+                                 |
+   client_2 ---------------------+
+             (3) SUBSCRIBE
+                 (B, C2)
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 5]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+   The relay continues Trace A on its upstream SUBSCRIBE with its own
+   outgoing span ID, R1.  When client_2 subscribes, the relay reuses
+   that upstream subscription and can link Trace B to it in local
+   telemetry.  Each SUBSCRIBE carries its context once, even if the
+   subscription delivers many Objects.
+
+5.  Object-Level Tracing
+
+   OBJECT_TRACE_CONTEXT (odd type TBD) is a mutable Property on a Normal
+   Object.  Its Key-Value-Pair Value is encoded as described in
+   Section 3.  On a negotiated session, a publisher MAY attach it to
+   selected Objects delivered for SUBSCRIBE (including fills) or
+   standalone FETCH.  The publisher MUST omit it from a datagram if
+   adding it would exceed the session's datagram size limit.
+
+   For each traced delivery, the publisher MUST generate a fresh
+   Traceparent with the ID of its send operation as the parent ID.
+
+   *  A SUBSCRIBE delivery uses a trace independent of the request.  A
+      relay MAY continue the Object's trace when forwarding it directly
+      from an upstream SUBSCRIBE.
+
+   *  A standalone FETCH with usable TRACE_CONTEXT uses the request's
+      trace ID.  Otherwise, the publisher starts a delivery trace.  A
+      relay MAY continue the Object's trace when forwarding it directly
+      from an untraced upstream FETCH issued solely for this request.
+
+   A relay MUST remove the received Property before caching or
+   forwarding the Object.
+
+6.  Session-Level Tracing
+
+   TRACE_CONTEXT_SUPPORT has a byte-string Value.  The client MAY send
+   it in its first SETUP with session context encoded as described in
+   Section 3.  A server that advertises this option MUST send an empty
+   Value.
+
+   The context identifies the client's session-opening operation.  The
+   server MAY continue that trace using context validated under
+   Section 3.3.  The client MUST ignore any context in the server's
+   option.  A well-framed option advertises request tracing even if its
+   session context is absent or ignored.
+
+   A relay can trace the opening of a shared upstream session once and
+   link requests that use it to that setup trace in local telemetry.
+
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 6]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+7.  Security Considerations
+
+   Trace context is untrusted metadata and MUST NOT affect
+   authorization.  Endpoints apply local sampling limits and MAY omit
+   context or restart a request trace at a trust boundary.  A restart
+   discards inherited Tracestate.  Trace context MUST NOT contain
+   personal or sensitive data.  Request context MUST NOT be copied into
+   shared Track or Object Properties.
+
+8.  IANA Considerations
+
+   IANA is requested to register the following code points.
+
+   *  TRACE_CONTEXT_SUPPORT and OBJECT_TRACE_CONTEXT_SUPPORT (odd types
+      TBD) in "MOQT Setup Options", referencing Section 2.
+
+   *  TRACE_CONTEXT (type TBD) in "MOQT Message Parameters", referencing
+      Section 4.
+
+   *  OBJECT_TRACE_CONTEXT (odd type TBD, Object scope) in "MOQ
+      Properties", referencing Section 5.
+
+9.  Normative References
+
+   [MOQT]     Nandakumar, S., Vasiliev, V., Swett, I., and A. Frindell,
+              "Media over QUIC Transport", Work in Progress, Internet-
+              Draft, draft-ietf-moq-transport-23, 2 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-moq-
+              transport-23>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+   [TRACE-CONTEXT]
+              W3C, "Trace Context", 23 November 2021,
+              <https://www.w3.org/TR/2021/REC-trace-context-
+              1-20211123/>.
+
+   [TRACE-CONTEXT-2]
+              W3C, "Trace Context Level 2", 28 March 2024,
+              <https://www.w3.org/TR/2024/CRD-trace-context-
+              2-20240328/>.
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 7]
+
+Internet-Draft             MOQT Trace Context              December 2026
+
+
+Author's Address
+
+   Aman Sharma
+   Meta
+   Email: amsharma@meta.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sharma                    Expires 18 June 2027                  [Page 8]

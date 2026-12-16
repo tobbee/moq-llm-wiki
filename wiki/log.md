@@ -10,6 +10,37 @@ Chronological record of all ingestions, queries, and maintenance operations.
 
 **Earlier months**: [[log-2026-11|November 2026]] · [[log-2026-10|October 2026]] · [[log-2026-09|September 2026]] · [[log-2026-08|August 2026]] · [[log-2026-07|July 2026]] · [[log-2026-06|June 2026]] · [[log-2026-05|May 2026]] · [[log-2026-04|April 2026]]
 
+# 2026-12-16 (evening) — moqtail follows CMSF -02; quiche drops Joining FETCH
+
+**TL;DR**:
+- moqtail's player adopts CMSF -02 within 10 h; Law proposes rebuilding SSTS on SWITCH_FROM (moqt-ssts#13, open).
+- **Implementations**: moq-dev 18 queue commits (+8.4k/−2.9k); moqtail CMSF -02; quiche removes Joining FETCH (−976).
+- **Interop**: no new run; Dec-16 stands at 408/353/51 of 831 (49.1%).
+
+**Operation**: Update (manual; window Dec-16 13:38 → 21:15 UTC), after the user's note that CMSF -02 is out. -02 was covered in the entry below; this run adds its raw text and the first implementation.
+**Sources**:
+- Slack: **checked**, Dec-16 13:38 → 21:15 UTC. All six channels empty. Workspace-wide `is:thread after:2026-12-15`: one `#quic-network-sim` message (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 31 `new_revision` events, none for MoQ documents; no meeting materials.
+- Mailing list: one message dated Dec-16, the CMSF -02 announcement already logged below.
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`): no merges. moq-transport: Law commented on [#2070](https://github.com/moq-wg/moq-transport/pull/2070); Sharma force-pushed three commits to [#2065](https://github.com/moq-wg/moq-transport/pull/2065). msf, loc, secure-objects, privacy-pass, cmsf, catalog-format: no activity. moq-operations: the first run printed an ERROR, because GitHub answers HTTP 409 for the commits of an empty repository; after the fix it reports no activity.
+- GitHub implementations: moq-dev 18 commits through its merge queue (kixelated), net +8,448/−2,850 in 258 files, no GitHub merges, no release. moqtail 1 commit ([52a29bba](https://github.com/moqtail/moqtail/commit/52a29bba), CMSF -02). google/quiche moqt: [6a8326cb](https://github.com/google/quiche/commit/6a8326cbdce14a7fb0a72390c54090ceaf9578b0) (Duke, Joining FETCH removed). moq-rs, moq-js, quiche_moq, moqlivemock, warp-player, moqtransport, locmaf, locmaf-id: no activity. Also read: [wilaw/moqt-ssts#13](https://github.com/wilaw/moqt-ssts/pull/13), linked from #2070.
+- Interop runner (`tools/interop.py runs`): no new run; newest is 2026-12-16_001629. Runner PRs: none merged since #228; nine open.
+- MoQ Monthly: still #2 (archive lists #0–#2).
+- Wiki repo issues and PRs: none open.
+
+**Pages updated**:
+- `sources/ietf-drafts/`: added `draft-ietf-moq-cmsf-02.txt` and `draft-sharma-moq-trace-context-01.txt`.
+- [[moq-cmsf]]: raw-text pointer; moqtail added to Implementations. [[moqtail]]: Overview notes CMSF -02.
+- [[joining-fetch]]: new Implementations section (quiche removal and its stopgap). [[switch-abr]]: SSTS on `SWITCH_FROM`.
+- [[discussions-2026-12]]: new section *Activity (Dec 16, evening)*. [[index]]: CMSF row, switch-abr line, digest summary.
+- `tools/gh_activity.py`: an empty repository reports no activity instead of an ERROR.
+- [[log]]: this entry.
+
+**Key findings**:
+- *CMSF -02 is enforced, not just read.* moqtail rejects `cmaf` tracks without `initRef`, `bitrate` and the other §3.7.2 fields, even in a `draft-01` catalog. A publisher that omits them stops playing in moqtail's player.
+- *quiche catches up with draft-20.* It removed Joining FETCH, but has no `FILL_PARAMETERS` yet; the stopgap is a subscription plus a full-range Standalone FETCH.
+- *`SWITCH_FROM` gains a second user.* If SSTS #13 lands, the semantics settled in #2070 also define server-side switching.
+
 # 2026-12-16 — CMSF -02; shared Track Aliases folded into #1875
 
 **TL;DR**:

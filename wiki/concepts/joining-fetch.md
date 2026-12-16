@@ -2,7 +2,7 @@
 title: "Fill Fetch (formerly Joining Fetch)"
 tags: [concept, transport, live-streaming]
 date: 2026-04-10
-last_updated: 2026-09-02
+last_updated: 2026-12-16
 status: current
 ---
 
@@ -66,6 +66,10 @@ At the **London interim (June 11–12)** the five-way contest collapsed into two
 - **Nested `FILL_PARAMETERS`** — `FILL_PARAMETERS` carries a sequence of Parameters ([#1868](https://github.com/moq-wg/moq-transport/pull/1868)) that override the subscription's for the fill; how deeply that nests is still worth watching.
 
 Also live: [[victor-vasiliev|vasilvv]]'s [issue #1889](https://github.com/moq-wg/moq-transport/issues/1889) asks the draft to document **how the several subscription-pausing mechanisms interact** — Range/Location filters, FORWARD-based pausing and subscription state — which now includes the Forward-State rules above.
+
+# Implementations
+
+[[martin-duke|Duke]] removed Joining FETCH from google/quiche's MoQT on 2026-12-16 ([6a8326cb](https://github.com/google/quiche/commit/6a8326cbdce14a7fb0a72390c54090ceaf9578b0), +138/−976 in 22 files), three and a half months after draft-20 (Aug-31) dropped it. The commit separates the deletion from a later rework of Standalone FETCH's wire format and API. Until quiche implements `FILL_PARAMETERS`, a caller that used a relative Joining FETCH subscribes with a Next Object filter and issues a full-range Standalone FETCH alongside, because quiche's Standalone FETCH does not yet accept a relative Location filter. [[moqtail]] has encoded `FILL_PARAMETERS` since its draft-20/22 batch of Oct-13.
 
 # Related
 
