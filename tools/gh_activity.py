@@ -23,6 +23,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 
 GROUPS = {
     "wg": ["moq-wg/moq-transport", "moq-wg/msf", "moq-wg/loc", "moq-wg/secure-objects",
@@ -43,11 +44,16 @@ class GhError(Exception):
 
 
 def gh(args):
-    r = subprocess.run(["gh"] + args, capture_output=True, text=True)
-    if r.returncode != 0:
+    # GitHub answers 502/503/504 now and then; try such a call up to three times.
+    for attempt in range(3):
+        r = subprocess.run(["gh"] + args, capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout
         msg = (r.stderr or r.stdout).strip()
+        if attempt < 2 and re.search(r"HTTP 50[234]", msg):
+            time.sleep(5 * (attempt + 1))
+            continue
         raise GhError(msg.splitlines()[-1] if msg else f"exit {r.returncode}")
-    return r.stdout
 
 
 def decode_all(text):
@@ -119,7 +125,23 @@ def net_diff(repo, commits):
     return add, dele, len(files), len(files) >= 300
 
 
-PR_REF = re.compile(r"\(#(\d+)\)\s*$")
+PR_REF = re.compile(r"\(#(\d+)\)\s*$|^Merge pull request #(\d+)\b")
+
+
+def pr_ref(subject):
+    m = PR_REF.search(subject)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def merged_branch_shas(repo, commits, merged_nums):
+    """Commits a merge commit of a merged PR brought in (second parent side)."""
+    shas = set()
+    for c in commits:
+        parents = c.get("parents") or []
+        if len(parents) >= 2 and pr_ref(c["commit"]["message"].splitlines()[0]) in merged_nums:
+            cmp = api(f"repos/{repo}/compare/{parents[0]['sha']}...{parents[1]['sha']}")[0]
+            shas.update(x["sha"] for x in cmp.get("commits", []))
+    return shas
 
 
 def print_comments(repo, it, since, since_dt, n):
@@ -156,12 +178,19 @@ def repo_report(repo, since, since_dt, args, with_comments):
     merged_nums = {p["number"] for p in merged}
     # Commits on the default branch whose PR was not merged through GitHub
     # (a merge queue lands the squash commit and closes the PR).
+    # Commits of a PR merged with a merge commit are part of that merge.
+    try:
+        in_merges = merged_branch_shas(repo, commits, merged_nums)
+    except GhError as e:
+        ERRORS.append(f"{repo} merge commits: {e}")
+        print(f"ERROR reading merge commits: {e}")
+        in_merges = set()
     landed = []
     for c in commits:
         subject = c["commit"]["message"].splitlines()[0]
-        m = PR_REF.search(subject)
-        if not (m and int(m.group(1)) in merged_nums):
-            landed.append((c, subject, int(m.group(1)) if m else None))
+        n = pr_ref(subject)
+        if n not in merged_nums and c["sha"] not in in_merges:
+            landed.append((c, subject, n))
     landed_nums = {n for _, _, n in landed if n}
     rest = [i for i in its if i["number"] not in merged_nums and i["number"] not in landed_nums]
     if not merged and not rels and not rest and not commits:

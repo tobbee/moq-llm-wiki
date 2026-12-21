@@ -2,11 +2,29 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 17–21): one fill fetch at a time; a LOCMAF design-team list; moqt-nr back
+
+**moq-transport: one fill fetch at a time.** [[ian-swett|Swett]] merged [#2069](https://github.com/moq-wg/moq-transport/pull/2069) on Dec-19, closing #2048 and #2066. A subscription now has at most one open fill fetch stream: cancelling it, or a REQUEST_UPDATE carrying FILL_PARAMETERS, resets the open fill with `CANCELLED` first. An open fill keeps the parameter values it started with. REQUEST_UPDATEs carrying FILL_PARAMETERS may be coalesced, with only the last applying, which is the scrubbing case Frindell argued for on Dec-16. Removing LOCATION_FILTER from FILL_PARAMETERS is now [#2076](https://github.com/moq-wg/moq-transport/pull/2076), still open. See [[joining-fetch]].
+
+**Other transport items.** [#2092](https://github.com/moq-wg/moq-transport/pull/2092) (`INVALID_RANGE`) and [#2093](https://github.com/moq-wg/moq-transport/pull/2093) (Mandatory Track Property as Object Property) collected approvals from Swett, [[aman-sharma|Sharma]] and sandarsh; Swett and Suhas approved [#1971](https://github.com/moq-wg/moq-transport/pull/1971) (URI text moves out), and Frindell asked for the URI draft to be published as a WG draft. [[victor-vasiliev|Vasiliev]] approved [#2045](https://github.com/moq-wg/moq-transport/pull/2045) (Setup Options in 0-RTT) and doubted [#2050](https://github.com/moq-wg/moq-transport/pull/2050)'s authorized GOAWAY destinations: clients usually rate-limit instead. yangfurong opened [#2094](https://github.com/moq-wg/moq-transport/issues/2094) (SUBGROUP_DELIVERY_TIMEOUT and Datagrams). On [#2087](https://github.com/moq-wg/moq-transport/issues/2087) Rathee explained he wants subscribers told that a track has not ended while its publisher reconnects, and on Slack (Dec-21) [[alan-frindell|Frindell]] proposed a `PUBLISHER_LOST` PUBLISH_DONE code for exactly that, since only INTERNAL_ERROR fits today.
+
+**MSF.** [[will-law|Law]] opened [msf#242](https://github.com/moq-wg/msf/issues/242): a `renderGroup` needs a label a player can show. [[gwendal-simon|Simon]] agreed and asked for multi-language labels as a separate issue. On [msf#240](https://github.com/moq-wg/msf/pull/240) (catalog join instructions) [[giovanni-marzot|Marzot]] asked for both forms, since interop still runs drafts 16 and 18: SUBSCRIBE with FILL_PARAMETERS from draft-20, and SUBSCRIBE plus a Joining FETCH before it.
+
+**LOCMAF design team.** The IETF created the [moq-locmaf-dt](https://mailarchive.ietf.org/arch/browse/moq-locmaf-dt/) list (Dec-17). [[tobbe-einarsson|Einarsson]] posted his slides from the Dec-16 MPEG meeting and his target and status notes there; the mission statement is not final. On Slack (Dec-21) he counted 17 members, about 12 from MPEG, and plans issues and PRs in locmaf-id by Jan-11, before MPEG's Brisbane meeting (Jan 18–22). He also updated [cmsf#27](https://github.com/moq-wg/cmsf/pull/27) (the `locmaf` packaging registration) for CMSF -02. See [[moq-locmaf]].
+
+**Ad creative signalling.** Omar Ramadan (Blockcast) built a receiver for draft-riedl-moq-ad-creative-signaling-02 and posted review notes: the SCTE-35 example payload is truncated and has no CRC (the same bytes appear in draft-wilaw-moq-scte35-event-timeline-00), records need an identity of index plus envelope type, a fire-once rule for tracking events needs a normative home, and a record that fails verification must not displace a verified one. [[steven-riedl|Riedl]] is considering an ad test at the next interop.
+
+**Implementations.** [[moq-dev]] merged 257 PRs to `main` and landed 154 more commits through its merge queue, and cut an additive 0.22 patch on Dec-20 (libmoq, moq-cli, moq-gst, moq-ffi 0.22.5; moq-relay v0.22.4). It specified a `compose.json` format as draft-lcurley-moq-compose (#12333, Dec-18) and deleted it with the voice demo, which moved to moq.pro, 14 hours later (#12569, #12570); it also dropped the moq-audio CLAP/VST3 plugin host (#12575) and added a native player behind `moq play` with bandwidth ABR (#12632). [[moqtail]] released its relay@0.20.0 train (Dec-18) with CMSF -02, an SSTS Backpressure controller at private algorithm ID `0xff04` and a `<moqtail-canvas>` LOC element. Birne restructured birneee/quiche_moq into a sans-IO `moq_session` core with `no_std` crates (23 commits). Eyevinn: [moqtransport#36](https://github.com/Eyevinn/moqtransport/pull/36) closes the session on protocol violations and adds GOAWAY. google/quiche, moq-rs, moq-js and moqlivemock were quiet.
+
+**Interop.** Dec-21: 419/339/51/22 of 831 (50.4%), +1.3 pt since Dec-16. Nokia's moqt-nr relay returned on Dec-18 after thirteen nights at zero; the TSDuck notice still costs moq-net-media-ts 18 cells. See [[interop-runner]].
+
+**Slack.** Besides Frindell's and Einarsson's `#moq` posts, the MoQ channels were empty.
 
 # Activity (Dec 16, evening): moqtail follows CMSF -02; quiche drops Joining FETCH; SSTS on SWITCH_FROM
 

@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: current
 ---
 
@@ -49,7 +49,7 @@ Updated daily by an LLM from Slack, GitHub, IETF mailing list, and datatracker.
 | [[moq-mmt]] | draft-03 | Individual (**-03 2026-11-20**) | MPEG Media Transport (MMT) Packaging for Media over QUIC — maps MMTP packets → MoQ Objects, MPU boundaries → Groups, with S-TSID↔catalog conversion to bridge ATSC 3.0 / ARIB STD-B60 broadcast without transcoding; **-03 revised post-IETF 127** (Omar Ramadan, Blockcast) |
 | [[moq-fec]] | draft-01 → split | Individual (**spinouts → -01 2026-11-20**: fec-core / fec-block-codes / fec-catalog / fec-multicast; base fec-01 2026-10-28) | Forward Error Correction for Media over QUIC — catalog-signaled repair tracks + repair-object formats; **RaptorQ (RFC 6330)** MTI with an algorithm registry, ISO/IEC 23008-1 (MMT) block profile, ATSC 3.0 / ARIB STD-B60 compatible; the core/block-codes/catalog/multicast split revised to **-01 post-IETF 127** (Omar Ramadan, Blockcast) |
 | [[moq-multicast]] | draft-03 | Individual (**-03 2026-11-20**) | Multicast Delivery and Endpoint Discovery for MoQ — MMTP packets uniformly over native SSM / AMT / broadcast, catalog-based endpoint discovery, `bc-provenance` per-group signed-digest auth securing an integrity-unprotected UDP multicast channel; **-03 revised post-IETF 127** (Omar Ramadan, Blockcast) |
-| [[moq-locmaf]] | draft-02 | Individual (**-02 2026-12-01**, packaging version 0.4; adoption paused after IETF 127; Dec-11 chair proposal: a WG design team with MPEG experts, led by Einarsson) | Low Overhead CMAF for Media over QUIC — [[tobbe-einarsson|Torbjörn Einarsson]] + Hugo Björs; -02 aligns with MSF -02 and adds `mfhd` sequence numbers, [Eyevinn/locmaf](https://github.com/Eyevinn/locmaf) ref impl |
+| [[moq-locmaf]] | draft-02 | Individual (**-02 2026-12-01**, packaging version 0.4; adoption paused after IETF 127; Dec-11 chair proposal: a WG design team with MPEG experts, led by Einarsson; its list `moq-locmaf-dt` opened Dec-17) | Low Overhead CMAF for Media over QUIC — [[tobbe-einarsson|Torbjörn Einarsson]] + Hugo Björs; -02 aligns with MSF -02 and adds `mfhd` sequence numbers, [Eyevinn/locmaf](https://github.com/Eyevinn/locmaf) ref impl |
 | [[moq-redundant-publishers]] | draft-00 | Individual (**NEW 2026-12-03**) | Redundant Publishers for MoQ — a `REDUNDANT_PUBLISHERS` Mandatory Track Property so redundant encoders can publish one Track; relays deliver each Group from one Original Publisher and truncate on failure ([[gwendal-simon\|Simon]]/Quortex + [[steven-riedl\|Riedl]]/Paramount) |
 | [[moq-mlm-token-streams]] | draft-00 | Individual (**NEW 2026-12-04**) | MOQT Mapping for Token Streams of Multimodal AI — discrete tokens and continuous embeddings as tracks/groups/objects, one AI Data Unit per Object, importance-driven priority, datagrams vs subgroup streams; Rufael Mekuria (Huawei) |
 | [[moq-live-agent-interaction]] | draft-02 | Individual (**-02 2026-09-28**) | Live Agent Interaction over MoQ — real-time AI-agent/voice profile (turns→Groups, tokens→Objects; -02 adds per-action tool authorization); Yanmei Liu + Dapeng Liu (Alibaba) |
@@ -99,7 +99,7 @@ See **[[overview|Implementations Overview]]** for the full comparison — langua
 - [[moqlivemock]] - Eyevinn's Go transport + JS CMSF player + `mlmrel` relay (draft-18, DRM; tuple namespaces + pull discovery since v0.15.0)
 - [[moqtail]] - Publisher, subscriber, and relay with LOC + CMSF demos ([[zafer-gurel\|Zafer Gürel]]; draft-18 → **draft-20/22** FETCH + range-filter wire landed Oct-13, draft-22 relay in the runner; `relay18.moqtail.dev` live since July 23)
 - [[imquic]] - Meetecho's C library, also supports RoQ ([[lorenzo-miniero]]; draft-16 through draft-19, -19 merged to `main` July 19)
-- [[quiche-moq]] - Google's C++ MoQT in Chromium's QUICHE library (draft-16; draft-18 migration on `main` since July)
+- [[quiche-moq]] - Google's C++ MoQT in Chromium's QUICHE library (draft-22 on `main` since Nov-16; Joining FETCH removed Dec-16)
 - [[shaka-player]] - Google's production browser player on MoQ; **drafts 18 · 20 · 21 on `main`**, CMSF + LOC + **LOCMAF** + m2ts packagings, multi-DRM (experimental build only; released builds still at draft-16)
 - [[openmoq]] - Industry consortium (Akamai, Cisco, RED5, YouTube, etc.); moqx relay ([openmoq/moqx](https://github.com/openmoq/moqx), v0.3.9, drafts 16/18/22) built on its moxygen fork
 - [[moqintosh]] - Pure-Swift iOS client by gazzy / Toshiro Igarashi (draft-14, client-only)
@@ -149,7 +149,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02, followed by moqtail the same day; shared Track Alias folded into #1875; quiche drops Joining FETCH; SSTS on SWITCH_FROM)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02, followed by moqtail the same day; shared Track Alias folded into #1875; quiche drops Joining FETCH; SSTS on SWITCH_FROM; one fill fetch at a time (#2069); LOCMAF design-team list; moqt-nr back in interop)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

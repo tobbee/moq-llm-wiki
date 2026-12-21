@@ -2,7 +2,7 @@
 title: "Google QUICHE MoQT (quiche-moq)"
 tags: [implementation, cpp, google]
 date: 2026-04-15
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: current
 ---
 
@@ -17,6 +17,7 @@ A substantial C++ MoQT implementation inside Google's QUICHE library (part of Ch
 
 # Draft Support
 
+- **Joining FETCH removed (2026-12-16)** — [[martin-duke|Duke]]'s [6a8326cb](https://github.com/google/quiche/commit/6a8326cbdce14a7fb0a72390c54090ceaf9578b0) (+138/−976) deletes it ahead of a rework of Standalone FETCH's wire format and API. Until quiche implements `FILL_PARAMETERS`, a caller subscribes with a Next Object filter and issues a full-range Standalone FETCH alongside. See [[joining-fetch]].
 - **draft-22 (version constant rolled on `main`, Nov-16 2026)** — after two weeks of incremental draft-22 wire work (`SUBSCRIPTION_FILTER` → **`LOCATION_FILTER`** Nov-10, `PUBLISH_STATE_NOTIFY`, `max_undelivered_object`, the Nov-12→14 TrackProperties/ObjectProperties refactor), the module **rolled its MOQT version constant to draft-22** (`b21617d`, Nov-16 00:19), the capstone of that migration. Immediately before it, `387a6f3` (Nov-15) **passes parsed MOQT Object Properties to and from the application** and `8d39b55` (Nov-15) **adds `kFillParameters` (0x23)** to `MessageParameters` with parser/framer handling. The registered runner endpoint **stays draft-18** (no runner PR has moved it), so `main` is now code ahead of the matrix at draft-22 — the familiar quiche pattern.
 - **draft-18** — the [[interop-runner]] moved Google's `quiche-moq` endpoint **from draft-16 to draft-18 on Oct-9 2026** (runner [#139](https://github.com/englishm/moq-interop-runner/pull/139), [[martin-duke|Duke]]), so from the **Oct-10 nightly** quiche is exercised at the runner's draft-18 target. This caps the long draft-18 migration on `main` (see Recent Highlights). Having passed **zero cells** while pinned to draft-16, quiche **scored its first passing cells on the Oct-10 cut — 3 of its 28 draft-18 cells pass** (aiomoqt, moq-dev-js, moq5 → quiche-moq, all over remote-WebTransport, quiche in the relay role), with the other 25 still failing. **Those 3 cells regressed to fail the very next night (Oct-11), putting quiche back to 0 of 28** — so the first-pass milestone was a one-night flake, not yet stable interop. The move also grew quiche's footprint in the matrix (18 → 28 cells), since the draft-18 cohort is larger than the old draft-16 one.
 - **draft-16** — the public relay's prior registered target through most of 2026. Protocol work landed on `main` ahead of the relay, so the registered endpoint lagged the code until the Oct-9 bump.
@@ -54,7 +55,7 @@ Day-by-day PR/issue history lives in [[log|the wiki log]]; this section keeps on
 
 # Disambiguation
 
-There is also a separate **Rust** project called [birneee/quiche_moq](https://github.com/birneee/quiche_moq) by Leon Birne, built on Cloudflare's `quiche` crate (a Rust QUIC library). Created 2025-10-17. That project supports drafts 07-13 and 16 but is **not** in the interop runner. Its first outside pull requests came on 2026-12-14: seven from Hendrik Cech (TU Munich), aimed at measurement use, covering per-track publisher delivery timeouts, subgroup Object order under backpressure, fMP4 output that keeps source timestamps and sample durations across gaps, WebTransport reads after an early FIN, stable datagram IDs and a UDP offload switch. Birne merged all seven by Dec-15 ([#1](https://github.com/birneee/quiche_moq/pull/1)–[#7](https://github.com/birneee/quiche_moq/pull/7)), the last five on Dec-15 alongside nine commits of his own. The naming collision is coincidental — both are named after QUIC libraries that happen to share the name "quiche."
+There is also a separate **Rust** project called [birneee/quiche_moq](https://github.com/birneee/quiche_moq) by Leon Birne, built on Cloudflare's `quiche` crate (a Rust QUIC library). Created 2025-10-17. That project supports drafts 07-13 and 16 but is **not** in the interop runner. Its first outside pull requests came on 2026-12-14: seven from Hendrik Cech (TU Munich), aimed at measurement use, covering per-track publisher delivery timeouts, subgroup Object order under backpressure, fMP4 output that keeps source timestamps and sample durations across gaps, WebTransport reads after an early FIN, stable datagram IDs and a UDP offload switch. Birne merged all seven by Dec-15 ([#1](https://github.com/birneee/quiche_moq/pull/1)–[#7](https://github.com/birneee/quiche_moq/pull/7)), the last five on Dec-15 alongside nine commits of his own. On Dec-17–21 Birne restructured it (23 commits, net +5.3k/−4.5k): one sans-IO `moq_session` core with an async layer, `no_std` crates named by role, a relay driver that keeps one upstream subscription per track for any number of sessions, upstream FETCH fills that give up after 5 s without progress, and LOC timestamps read by their Timescale. The naming collision is coincidental — both are named after QUIC libraries that happen to share the name "quiche."
 
 # Related
 

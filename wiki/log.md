@@ -2,13 +2,48 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
 **Earlier months**: [[log-2026-11|November 2026]] · [[log-2026-10|October 2026]] · [[log-2026-09|September 2026]] · [[log-2026-08|August 2026]] · [[log-2026-07|July 2026]] · [[log-2026-06|June 2026]] · [[log-2026-05|May 2026]] · [[log-2026-04|April 2026]]
+
+# 2026-12-21 — One fill fetch at a time; LOCMAF design-team list
+
+**TL;DR**:
+- #2069 merged: one open fill fetch per subscription, coalescing allowed. Frindell proposes a PUBLISHER_LOST code.
+- LOCMAF design team gets its list (17 members, ~12 from MPEG); ad-creative signalling -02 gets a receiver and a review.
+- **Implementations**: moq-dev 257 merges + 154 queue commits, 0.22.5; moqtail relay@0.20.0; quiche_moq restructured.
+- **Interop**: Dec-21 = 419/339/51 of 831 (50.4%), +1.3 pt vs Dec-16; moqt-nr back since Dec-18.
+
+**Operation**: Update (manual; window Dec-16 21:15 UTC → Dec-21 18:45 UTC). The nightly job did not run on Dec-17–21; mbp1 still times out on SSH.
+**Sources**:
+- Slack: **checked**, Dec-16 21:15 UTC → Dec-21 18:45 UTC. `#moq`: Frindell's PUBLISHER_LOST proposal and Einarsson's LOCMAF design-team update (both Dec-21); Simon joined. The other five channels were empty. Workspace-wide `is:thread after:2026-12-15`: `#qlog` and `#quic-network-sim` only (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 219 `new_revision` events, none for MoQ documents; no meeting materials. The Feb 8–11 London interim is not on the Datatracker yet; Jan-11 and Jan-25 are.
+- Mailing list: Bishop forwarding the moq-locmaf-dt list announcement (Dec-17); Ramadan's review of ad-creative-signaling-02 and Riedl's reply (Dec-19); the weekly GitHub digest (Dec-20). Also read: the [moq-locmaf-dt archive](https://mailarchive.ietf.org/arch/browse/moq-locmaf-dt/), three messages (Dec-14 and Dec-17).
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`): moq-transport merged [#2069](https://github.com/moq-wg/moq-transport/pull/2069) (Dec-19 15:52 UTC); new [#2094](https://github.com/moq-wg/moq-transport/issues/2094); closed #2048 and #2066; reviews on #2092, #2093, #1971, #2045, #2065, #2090; comments on #2050 and #2087. msf: new [#242](https://github.com/moq-wg/msf/issues/242), comment on #240. cmsf: #27 updated. loc, secure-objects, privacy-pass, catalog-format, moq-operations: no activity.
+- GitHub implementations: moq-dev 259 GitHub merges (257 to `main`, 2 to `release`) and 154 merge-queue commits, net diff over the window at least +11,555/−5,192 (300-file cap); releases libmoq, moq-cli, moq-gst, moq-ffi v0.22.5 and moq-relay v0.22.4 (Dec-20). The first query hit a GitHub 502 and was re-run. moqtail: 5 merges (+1,788/−610), relay@0.20.0 train (Dec-18). quiche_moq: 23 commits (Birne), net +5,269/−4,503. warp-player: #238 (README links). moqtransport: #36 opened. locmaf-id: #13 opened. moq-rs, moq-js, moqlivemock, locmaf, google/quiche moqt: no activity.
+- Interop runner (`tools/interop.py`): five new runs, Dec-17 to Dec-21; diffs Dec-16→21 and night by night. Eight Dec-21 moq-net-media-ts logs read: all fail only on TSDuck's version notice. Runner PRs (re-derived): none merged since #228; nine open.
+- MoQ Monthly: still #2 (archive lists #0–#2).
+- Wiki repo issues and PRs: none open.
+
+**Pages updated**:
+- [[moq-transport]]: Fill-Fetch and FILL_PARAMETERS bullets updated; #2087 bullet gains Rathee's reply and PUBLISHER_LOST; new *Fill fetch: one at a time* and *Smaller items (Dec-17–21)*.
+- [[joining-fetch]]: "Multiple concurrent fills" becomes "One fill at a time".
+- [[quiche-moq]]: Joining FETCH removal in Draft Support (missed on Dec-16, when this log said quiche had no page); birneee/quiche_moq restructuring in Disambiguation.
+- [[moq-locmaf]]: design-team list, MPEG presentation, Jan-11 plan. [[moq-cmsf]]: moqtail release; #27 updated for -02.
+- [[moqtail]]: relay@0.20.0 highlight; Overview. [[switch-abr]]: moqtail's Backpressure SSTS controller. [[moq-dev]]: 0.22.5 patch.
+- [[interop-runner]]: Dec-21 Latest; Dec-16 to Dec-20 folded into Prior. [[discussions-2026-12]]: *Activity (Dec 17–21)*. [[index]]: LOCMAF row, quiche line, digest summary.
+- `tools/gh_activity.py`: commits that a merged PR brought in through a merge commit are no longer listed as landed without a merge (#2069's eleven branch commits were); GitHub 502/503/504 answers are retried.
+- [[log]]: this entry.
+
+**Key findings**:
+- *Fill fetch is settling on single-stream semantics.* One open fill per subscription, parameters copied at start, coalescing allowed: Jennings' by-value question and Frindell's scrubbing case both land in #2069. #2033 and #2076 remain.
+- *Unplanned disconnection is turning into a concrete proposal.* #2087 and Frindell's PUBLISHER_LOST would let a relay tell subscribers that a track is interrupted rather than ended.
+- *The LOCMAF design team is mostly MPEG people.* About 12 of 17 list members come from MPEG, which fits the liaison's request for joint work.
+- *Interop is up only because moqt-nr came back.* The TSDuck notice has cost moq-net-media-ts its cells for six nights; fixing the check would add about two points.
 
 # 2026-12-16 (evening) — moqtail follows CMSF -02; quiche drops Joining FETCH
 

@@ -2,7 +2,7 @@
 title: "moq-dev/moq (Luke Curley)"
 tags: [implementation, rust, typescript, moq-lite, hang]
 date: 2026-04-12
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 status: current
 ---
 
@@ -40,7 +40,7 @@ Dated release milestones only; the contents of each patch train are in [[log|the
 - **0.16.0** (2026-09-30, [#4320](https://github.com/moq-dev/moq/pull/4320); tag and crates.io only, no GitHub Release): breaking *"restore 0.14 auth parity"* ([#4319](https://github.com/moq-dev/moq/pull/4319)). Removed 0.14 settings refuse startup, `nbf` is enforced, unknown claims are refused and a public-only relay refuses JWTs.
 - **0.17.0** (2026-10-03, [#4596](https://github.com/moq-dev/moq/pull/4596)): cluster gossip discovery removed, so `--cluster-mesh` is refused ([#4601](https://github.com/moq-dev/moq/pull/4601)); quinn hard-forked in-tree as `moq-quic` ([#4617](https://github.com/moq-dev/moq/pull/4617)).
 - **0.17.1 → 0.17.19** (2026-10-05 → 12-02): release-branch backport trains, often several a week, while `main` moved ahead. Notable: 0.17.7 (Oct-17) makes `moq-quic` the shared QUIC layer ([#5664](https://github.com/moq-dev/moq/pull/5664)) and adds automatic ACME certificates to the relay ([#5858](https://github.com/moq-dev/moq/pull/5858)); 0.17.10 (Oct-30) verifies client certificates on `tls://` ([#7358](https://github.com/moq-dev/moq/pull/7358)); 0.17.11 (Nov-3) advertises `moqt-20` again ([#7190](https://github.com/moq-dev/moq/pull/7190)); 0.17.12 (Nov-3) redacts credentials in release logs; 0.17.15 (Nov-8) rolls up the in-tree vendoring of WebRTC ([#8163](https://github.com/moq-dev/moq/pull/8163)) and vaapi ([#8235](https://github.com/moq-dev/moq/pull/8235)); 0.17.18 (Nov-23) and 0.17.19 (Dec-02) are the last 0.17 relays.
-- **0.22.0** (2026-12-07): one shared version for all packages (see Recent Highlights). Patches: 0.22.1 (Dec-07), 0.22.2 with moq-relay v0.22.1 (Dec-08), 0.22.3 with moq-relay v0.22.2 (Dec-11), moq-gst and moq-ffi 0.22.4 (Dec-14).
+- **0.22.0** (2026-12-07): one shared version for all packages (see Recent Highlights). Patches: 0.22.1 (Dec-07), 0.22.2 with moq-relay v0.22.1 (Dec-08), 0.22.3 with moq-relay v0.22.2 (Dec-11), moq-gst and moq-ffi 0.22.4 (Dec-14), and an additive patch on Dec-20 ([#12670](https://github.com/moq-dev/moq/pull/12670)): libmoq, moq-cli, moq-gst and moq-ffi 0.22.5 with moq-relay v0.22.4.
 
 # Protocol
 
