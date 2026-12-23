@@ -2,13 +2,46 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
 **Earlier months**: [[log-2026-11|November 2026]] · [[log-2026-10|October 2026]] · [[log-2026-09|September 2026]] · [[log-2026-08|August 2026]] · [[log-2026-07|July 2026]] · [[log-2026-06|June 2026]] · [[log-2026-05|May 2026]] · [[log-2026-04|April 2026]]
+
+# 2026-12-23 — INVALID_RANGE merged; IANA registry cleanup begins
+
+**TL;DR**:
+- moq-transport merges INVALID_RANGE (#2092), #2093 and #2095 (datagram timeouts); #2003 closed for an extension.
+- IANA cleanup (#2096); WebTransport drain as an implied GOAWAY (#2097); secure-objects' Key ID collides with 0x2.
+- **Implementations**: moq-dev 379 merges, 0.22.6/0.22.7, kixel-00-wip link (#13247); moqtail #529 open; others quiet.
+- **Interop**: Dec-23 = 433/347/52 of 851 (50.9%), +0.5 pt vs Dec-22; moq-dev clients move to 0.22 (#231).
+
+**Operation**: Update (manual; window Dec-21 18:45 UTC → Dec-23 23:00 UTC) and maintenance: [[moqtail]]'s Recent Highlights cut from 21 bullets to 8, with stale facts corrected. mbp1 still times out on SSH, so the nightly job has not run since Dec-16.
+**Sources**:
+- Slack: **checked**, Dec-21 18:45 UTC → Dec-23 23:00 UTC. `#moq-auth-design-team`: Sharma asks whether the AUTH_EXCHANGE sketch is ready for the main repo (Dec-21 20:13 UTC). `#moq`, `#moq-rs`, `#moq-js`, `#libquicr` and `#moq-interop-runner` were empty. Workspace-wide `is:thread after:2026-12-20`: `#qlog` only (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 167 `new_revision` events, none for MoQ documents; no meeting materials.
+- Mailing list: no messages dated Dec-21 or later.
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`, to Dec-23 22:54 UTC): moq-transport merged [#2092](https://github.com/moq-wg/moq-transport/pull/2092), [#2093](https://github.com/moq-wg/moq-transport/pull/2093) and [#2095](https://github.com/moq-wg/moq-transport/pull/2095) (Dec-22); closed #2003, #2084, #1936 and #2094; new [#2096](https://github.com/moq-wg/moq-transport/pull/2096), [#2097](https://github.com/moq-wg/moq-transport/pull/2097), [#2098](https://github.com/moq-wg/moq-transport/issues/2098) and [#2099](https://github.com/moq-wg/moq-transport/pull/2099); comments on #2087, #1875, #1971, #1814, #881, #2050 and #2065. secure-objects: new [#95](https://github.com/moq-wg/secure-objects/issues/95), comment on #90. msf, loc, privacy-pass, cmsf, catalog-format, moq-operations: no activity. Also read: [englishm/moq-transport#12](https://github.com/englishm/moq-transport/pull/12) (approved by Gupta Dec-21).
+- GitHub implementations: moq-dev 379 GitHub merges and one commit without a merge; releases libmoq, moq-cli, moq-gst and moq-ffi v0.22.6 and v0.22.7 (Dec-22). moqtail: new [#529](https://github.com/moqtail/moqtail/pull/529), no merges. moq-rs, moq-js, quiche_moq, moqlivemock, warp-player, moqtransport, locmaf, locmaf-id and google/quiche (`quiche/quic/moqt`): no activity. For the moqtail trim: its release and tag lists, the states of #374, #386, #452, #496, #507, #524, #147 and issue #309, and moqtail's runner registration and its history.
+- Interop runner (`tools/interop.py`): new runs Dec-22 and Dec-23; diff Dec-22 → Dec-23; moq-net-media-ts and moq-dev-js → moqlivemock cells counted from the Dec-21 and Dec-23 summaries. Runner PRs: [#231](https://github.com/englishm/moq-interop-runner/pull/231) merged Dec-22; ten open, new [#234](https://github.com/englishm/moq-interop-runner/pull/234); new issues [#232](https://github.com/englishm/moq-interop-runner/issues/232) and [#233](https://github.com/englishm/moq-interop-runner/issues/233).
+- MoQ Monthly: still #2 (archive lists #0–#2).
+- Wiki repo issues and PRs: none open.
+
+**Pages updated**:
+- [[moqtail]]: Recent Highlights from 21 bullets to 8 thematic ones; new *Releases* section; draft-18 and draft-20/22 wire moved into *Draft support*; contributors into the metadata block; corrections below.
+- [[moq-transport]]: #2087 and #1875 replies; #2003 closed; new *Smaller items (Dec-22/23)* and *IANA cleanup (Dec-22)*.
+- [[moq-secure-objects]]: Key ID property type collision (#95). [[moq-redundant-publishers]]: #2003 closed in its favour. [[moq-c4m]]: AUTH_EXCHANGE sketch approved, main-repo question.
+- [[moq-dev]]: 0.22.6/0.22.7; kixel-00-wip link. [[moqlivemock]]: runner issue #233. [[interop-runner]]: Dec-23 Latest; Dec-21 and Dec-22 into Prior.
+- [[discussions-2026-12]]: *Activity (Dec 21–23)*. [[index]]: moqtail line, digest summary.
+- Corrections in [[discussions-2026-11]] and [[log-2026-11]]: moqtail's relay@0.16.0 (Oct-30) was not the first release since July; relay@0.15.0 was tagged Oct-4.
+- [[log]]: this entry.
+
+**Key findings**:
+- *The moqtail page had drifted.* Checking it against GitHub for the trim turned up six stale facts: relay@0.15.0 was tagged on Oct-4, though the page and the Nov-1 log called relay@0.16.0 the first release since July; SWITCH_FROM (#386) merged on Oct-6 but was listed as open; the runner has registered moqtail as draft-22 only since Nov-14 (runner #191), not beside a draft-18 endpoint; `relay.moqtail.dev` is draft-22, not draft-14; `<moqtail-canvas>` (#524) was listed as open after it shipped; issue #147 is closed.
+- *MOQT is being readied for IANA.* #2096 and the 0x00 question on #881 turn IANA's draft-23 review into registry work, and #2096 already exposed a real collision between secure-objects and MOQT.
+- *Frindell questions additions to core transport.* On #2087 he asks what a publisher-lost signal would change for subscribers, two days after proposing PUBLISHER_LOST on Slack, and on #2098 he suggests moving the SETUP alias cache into an extension.
 
 # 2026-12-21 — One fill fetch at a time; LOCMAF design-team list
 

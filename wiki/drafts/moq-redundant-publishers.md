@@ -2,7 +2,7 @@
 title: "Redundant Publishers for MoQ (moq-redundant-publishers)"
 tags: [draft, individual, transport, relay, redundancy, properties, media]
 date: 2026-12-03
-last_updated: 2026-12-03
+last_updated: 2026-12-23
 status: current
 draft_version: "00"
 ietf_url: "https://datatracker.ietf.org/doc/draft-simon-moq-redundant-publishers/"
@@ -47,7 +47,7 @@ The draft is the first written use of Mandatory Track Properties. [[alan-frindel
 # Relationship to other work
 
 - **Media background**: the model is redundant encoding and packaging for segmented live media as standardized for DASH (REaP, ISO/IEC 23009-9), where redundant encoders give interchangeable segments the same name. The draft also cites Netflix's live-origin experience that mixing segments from two pipelines causes audio and video glitches, which is why it binds whole Groups.
-- **[[moq-transport]]**: replaces five relay behaviors for such Tracks (multi-publisher deduplication, cross-publisher Malformed Track checks, termination on a Malformed Track, Gone only from upstream, and PUBLISH_OK for a source with differing Track Properties). It also interacts with [#2059](https://github.com/moq-wg/moq-transport/issues/2059): a relay must not set INCLUDE_PROPERTIES to 0 towards a source of the Track, because it compares each source's Track Properties.
+- **[[moq-transport]]**: replaces five relay behaviors for such Tracks (multi-publisher deduplication, cross-publisher Malformed Track checks, termination on a Malformed Track, Gone only from upstream, and PUBLISH_OK for a source with differing Track Properties). [[alan-frindell|Frindell]] closed transport issue [#2003](https://github.com/moq-wg/moq-transport/issues/2003) (terminating downstream subscriptions on a Malformed Track is too strong with several publishers) on 2026-12-22 in favour of this extension, which handles that case for Tracks that opt in. It also interacts with [#2059](https://github.com/moq-wg/moq-transport/issues/2059): a relay must not set INCLUDE_PROPERTIES to 0 towards a source of the Track, because it compares each source's Track Properties.
 - **Security**: role and tag are preferences and identifiers, not credentials. Any authorized publisher can claim role 0 or copy another's tag. Per-Object signatures still verify within a Group, but a verifier must accept each publisher's key.
 
 # Related

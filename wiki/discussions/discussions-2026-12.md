@@ -2,11 +2,25 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 21–23): INVALID_RANGE merged; IANA registry cleanup; moq-dev's runner clients move to 0.22
+
+**Transport.** [[alan-frindell|Frindell]] merged three PRs on Dec-22: [#2092](https://github.com/moq-wg/moq-transport/pull/2092) adds an `INVALID_RANGE` stream reset code that a subscriber sends with STOP_SENDING when a fetch stream carries an Object outside the requested range; [#2093](https://github.com/moq-wg/moq-transport/pull/2093) makes a Mandatory Track Property sent as an Object Property a malformed track; [#2095](https://github.com/moq-wg/moq-transport/pull/2095) splits the delivery-timeout table by delivery mode, so SUBGROUP_DELIVERY_TIMEOUT applies to Datagrams too, measured from the Object header. He closed [#2003](https://github.com/moq-wg/moq-transport/issues/2003) in favour of the [[moq-redundant-publishers|redundant-publishers]] extension, as announced on Dec-14. New PRs: [#2097](https://github.com/moq-wg/moq-transport/pull/2097) treats a WebTransport session drain without a GOAWAY as an implied GOAWAY with no URI or timeout (fixes Pardue's [#535](https://github.com/moq-wg/moq-transport/issues/535)); [#2099](https://github.com/moq-wg/moq-transport/pull/2099) answers yangfurong's [#2098](https://github.com/moq-wg/moq-transport/issues/2098) on the SETUP authorization alias cache by stopping registration at the first REGISTER that does not fit, and Frindell said he now favours moving that cache into an extension. On [#2087](https://github.com/moq-wg/moq-transport/issues/2087) (unplanned publisher disconnection) he asked Rathee on GitHub what subscribers would do differently with a "publisher lost" signal, since they see a stall either way and caching is relay policy. On [#1875](https://github.com/moq-wg/moq-transport/issues/1875) he defended Track Aliases: relays that forward precomputed streams without re-encoding them need them. Details in [[moq-transport]].
+
+**IANA.** Frindell posted the new items from IANA's early review of draft-23 on [#1814](https://github.com/moq-wg/moq-transport/issues/1814) and opened [#2096](https://github.com/moq-wg/moq-transport/pull/2096): an MOQT registry group, numeric bounds, provisional entries from LOC, secure-objects, MSF and C4M, registries for message, stream and datagram types, and the `moqt` ALPN registration. Whether 0x00 is Reserved waits for the renumbering ([#881](https://github.com/moq-wg/moq-transport/issues/881)). In the process he found that [[moq-secure-objects|secure-objects]]' Key ID property uses Property Type 0x2, already OBJECT_DELIVERY_TIMEOUT in MOQT ([secure-objects #95](https://github.com/moq-wg/secure-objects/issues/95)).
+
+**Auth design team.** Manu Gupta approved [[aman-sharma|Aman Sharma]]'s AUTH_EXCHANGE sketch for SETUP streams ([englishm/moq-transport#12](https://github.com/englishm/moq-transport/pull/12)) on Dec-21, and Sharma asked in `#moq-auth-design-team` whether it is ready to go to the main repository (see [[moq-c4m]]).
+
+**Implementations.** [[moq-dev]] merged 379 PRs in two days and released libmoq, moq-cli, moq-gst and moq-ffi 0.22.6 and 0.22.7 (Dec-22). Among the merges: the unpublished `kixel-00-wip` link, one connection for byte streams, datagrams and MoQ side by side ([#13247](https://github.com/moq-dev/moq/pull/13247)); catalogs limited to 1 MiB and 256 renditions in hang and MSF ([#13228](https://github.com/moq-dev/moq/pull/13228)); MSF renditions on a shorter suffix namespace ([#12901](https://github.com/moq-dev/moq/pull/12901)); LL-HLS playlist delta updates ([#13149](https://github.com/moq-dev/moq/pull/13149)); QUIC Retry under load ([#12830](https://github.com/moq-dev/moq/pull/12830)). An open PR asks contributors for LLM-generated PRs made through the repository's quest skills ([#13407](https://github.com/moq-dev/moq/pull/13407)). [[moqtail]] opened [#529](https://github.com/moqtail/moqtail/pull/529): a 40-minute probing run logged about 600 ERROR and 420 WARN lines from ordinary peer behaviour, so the relay will log peer disconnects once and below ERROR. The other tracked repositories were quiet.
+
+**Interop.** Dec-23 read 433/347/52 of 851 (50.9%), up 0.5 pt. [[luke-curley|Curley]]'s runner [#231](https://github.com/englishm/moq-interop-runner/pull/231) moved the moq-dev clients to 0.22 and registered the moq-dev-rs relay over raw QUIC as well, and he filed [#232](https://github.com/englishm/moq-interop-runner/issues/232) (the TSDuck version notice counted as a continuity error) and [#233](https://github.com/englishm/moq-interop-runner/issues/233) ([[moqlivemock]]'s registration lacks the `/moq` WebTransport path). xRelay (Ant Group) asked to join as a draft-22 relay ([#234](https://github.com/englishm/moq-interop-runner/pull/234)). See [[interop-runner]].
+
+**Elsewhere.** No mailing-list messages and no new MoQ drafts since Dec-21. On Slack the only MoQ message was Sharma's in `#moq-auth-design-team`.
 
 # Activity (Dec 17–21): one fill fetch at a time; a LOCMAF design-team list; moqt-nr back
 

@@ -2,7 +2,7 @@
 title: "End-to-End Secure Objects for MOQT"
 tags: [draft, security, encryption]
 date: 2026-04-10
-last_updated: 2026-07-23
+last_updated: 2026-12-23
 status: current
 draft_version: "01"
 ietf_url: "https://datatracker.ietf.org/doc/draft-ietf-moq-secure-objects/"
@@ -40,6 +40,7 @@ Day-by-day WG/PR activity lives in [[log|the wiki log]]; this section keeps only
 - **Fixed-width integers for AAD and nonce**: switched from varints to fixed-width integers to remove canonicalization ambiguity in AEAD inputs. Object ID is finalized at 32 bits, so publishers must rotate keys before exhausting the 32-bit Object-ID space within a key generation.
 - **Publisher priority brought under AEAD authentication** so relays cannot manipulate it; a padding property was added for byte-boundary alignment.
 - **Threat model documented**, including fan-out attacks.
+- **Key ID needs a new Property Type** (2026-12-22, [#95](https://github.com/moq-wg/secure-objects/issues/95), [[alan-frindell|Frindell]]). The Key ID property uses Property Type 0x2, which [[moq-transport]] already registers as OBJECT_DELIVERY_TIMEOUT (scope Track and Object), so any MOQT endpoint or relay would read an Object's Key ID as a delivery timeout. The issue suggests a value well away from those MOQT and the other MoQ drafts use. Transport's IANA cleanup ([#2096](https://github.com/moq-wg/moq-transport/pull/2096)) lists KEY_ID provisionally with value TBD.
 - **Test-vectors appendix + `-01` published (2026-07-06)** — worked AEAD test vectors so implementations can verify encryption/authentication against canonical inputs (interop-readiness); the long-flagged first revision since -00 carries this appendix into published text.
 
 # Related
