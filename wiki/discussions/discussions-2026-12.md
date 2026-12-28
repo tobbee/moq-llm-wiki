@@ -2,11 +2,33 @@
 title: "Discussions - December 2026"
 tags: [discussions, slack, github, mailing-list]
 date: 2026-12-02
-last_updated: 2026-12-23
+last_updated: 2026-12-28
 status: current
 ---
 
 Summary of active discussions in the MOQ ecosystem during December 2026. The Nov-30 interim and the run-up to it live in [[discussions-2026-11]].
+
+# Activity (Dec 26–28): moq-dev opens 0.23 and redesigns moq-lite-08; a version notice costs 22 interop cells
+
+**Transport.** Another quiet window. On [#2087](https://github.com/moq-wg/moq-transport/issues/2087) Rathee answered [[alan-frindell|Frindell]]: a "publisher lost" signal would tell viewers of a technical fault, not the end of the stream, so they can wait or switch relay. On [#2096](https://github.com/moq-wg/moq-transport/pull/2096) [[suhas-nandakumar|Suhas]] prefers `moq` to `moqt` as the final ALPN. See [[moq-transport]].
+
+**moq-dev.** `main` began taking breaking changes for 0.23 on Dec-28, about 60 in a day out of 377 merges. The draft source now describes a redesigned, unpublished [[moq-lite|moq-lite-08]] ([#14716](https://github.com/moq-dev/moq/pull/14716)): Groups linked to their predecessor, a live `SUBSCRIBE` separate from a bounded `FETCH`, and routing moved to the kixel draft. The plan is to rebuild `moq-net` around it in proof-checked Rattle crates ([#14703](https://github.com/moq-dev/moq/pull/14703)). MPEG-DASH export is gone ([#14786](https://github.com/moq-dev/moq/pull/14786)). An additive 0.22 patch prepared on Dec-26 ([#14335](https://github.com/moq-dev/moq/pull/14335)) failed some of its release checks and was dropped on Dec-28 in favour of going straight to 0.23, so 0.22.11 is still the latest. See [[moq-dev]].
+
+**Other implementations.** Eyevinn's [[moqlivemock]] moved to [[moqtransport]] v0.17.1, passes malformed tracks on as MALFORMED_TRACK ([#188](https://github.com/Eyevinn/moqlivemock/pull/188), [#190](https://github.com/Eyevinn/moqlivemock/pull/190)), signals END_OF_GROUP on all media subgroups ([#189](https://github.com/Eyevinn/moqlivemock/pull/189)) and checks its public demo from outside every hour ([#192](https://github.com/Eyevinn/moqlivemock/pull/192)); no release yet. [[moqtail]] merged a dash.js-style throughput ABR controller ([#528](https://github.com/moqtail/moqtail/pull/528)) and quieter relay logs ([#529](https://github.com/moqtail/moqtail/pull/529)). In its own 90 s runs at a 4 Mbps limit, the new controller spent 84% of the time at 1080p but stalled about 2.5 s a run, while the two older ones stayed mostly at 720p without stalls.
+
+**Interop.** Dec-28 read 427/352/52 of 851 (50.2%), flat. 22 moq-net-media-ts cells fail only because TSDuck's new-version notice is counted as a continuity error (runner [#232](https://github.com/englishm/moq-interop-runner/issues/232), open). See [[interop-runner]].
+
+**Elsewhere.** The mailing list carried only the weekly GitHub digest (Dec-27). No new MoQ drafts, and no MoQ messages on Slack.
+
+# Activity (Dec 23–26): moqtransport gets GOAWAY; moq-dev removes E2EE
+
+**Transport.** A quiet holiday window. Suhas reviewed [[alan-frindell|Frindell]]'s [#2045](https://github.com/moq-wg/moq-transport/pull/2045) (Setup Options in 0-RTT): remembered options must be bound to the AUTHORITY and PATH of the session that issued the ticket, and a client whose 0-RTT is rejected should return to the defaults. See [[moq-transport]].
+
+**Implementations.** Eyevinn released [[moqtransport]] v0.17.0 (GOAWAY in both directions; protocol violations close the session) and v0.17.1 (a reset FETCH response is no longer reported as complete) on Dec-24. [[moq-dev]] merged 499 PRs, many of them test consolidation and module splits, and released 0.22.8 to 0.22.11 with moq-relay v0.22.5 and v0.22.6. It deleted its [[moq-e2ee|E2EE]] implementation and draft source ([#13615](https://github.com/moq-dev/moq/pull/13615)), stopped using Min Age in [[moq-lite|moq-lite-07]] live joins ([#13632](https://github.com/moq-dev/moq/pull/13632)), and lets opt-in relays carry MoQ and 1:1 tunnels on one `kixel-00-wip` connection ([#13471](https://github.com/moq-dev/moq/pull/13471)). The player can rewind past the live cache into an archive ([#13386](https://github.com/moq-dev/moq/pull/13386)). QUIC send deadlines ([#13507](https://github.com/moq-dev/moq/pull/13507)) were merged and reverted within a day for almost no gain ([#13759](https://github.com/moq-dev/moq/pull/13759)). The README now asks for "LLM-generated PRs only please" ([#13407](https://github.com/moq-dev/moq/pull/13407)). On [[moq-rs]], vutbay opened two fixes: a lost wake-up that left about 3 in 100 of their browser test runs with an unanswered request ([#323](https://github.com/cloudflare/moq-rs/pull/323), replacing #322), and a race that refused a re-requested track as a duplicate ([#324](https://github.com/cloudflare/moq-rs/pull/324)).
+
+**Interop.** Dec-26 read 427/352/52 of 851 (50.2%), down from 51.4% on Dec-24, mainly because the moq-go client added a namespace-retention test that nine of its cells fail. Einarsson opened runner [#235](https://github.com/englishm/moq-interop-runner/pull/235) to register [[moqlivemock]]'s WebTransport endpoint. See [[interop-runner]].
+
+**Elsewhere.** No mailing-list messages, no new MoQ drafts, and no MoQ messages on Slack.
 
 # Activity (Dec 21–23): INVALID_RANGE merged; IANA registry cleanup; moq-dev's runner clients move to 0.22
 

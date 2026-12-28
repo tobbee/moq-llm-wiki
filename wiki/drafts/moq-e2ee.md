@@ -2,7 +2,7 @@
 title: "MoQ End-to-End Encryption Profile (moq-e2ee)"
 tags: [draft, individual, security, encryption]
 date: 2026-09-27
-last_updated: 2026-12-09
+last_updated: 2026-12-26
 status: current
 draft_version: "01"
 ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-e2ee/"
@@ -14,6 +14,8 @@ ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-e2ee/"
 |---|---|---|---|
 | -00 | 2026-09-24 | 14 | `moq-e2ee-00`: publisher-minted epoch as the last path segment |
 | -01 | 2026-12-08 | 13 | `moq-e2ee-01`: publisher instance is the moq-lite route Identity; keys per group |
+
+**Implementation status**: [[moq-dev]] deleted its implementations (`rs/moq-e2ee`, `js/e2ee`) and the draft source with its test vectors on 2026-12-24 ([#13615](https://github.com/moq-dev/moq/pull/13615)), until a product needs end-to-end encryption. The published crate versions and the -01 draft on the datatracker remain.
 
 # Abstract
 

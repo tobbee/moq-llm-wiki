@@ -2,7 +2,7 @@
 title: "MOQ Wiki Index"
 tags: [index, navigation]
 date: 2026-04-14
-last_updated: 2026-12-23
+last_updated: 2026-12-28
 status: current
 ---
 
@@ -149,7 +149,7 @@ Moved to the dedicated **[[overview|Implementations Overview]]** page (language,
 
 # Active Discussions
 
-- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02, followed by moqtail the same day; shared Track Alias folded into #1875; quiche drops Joining FETCH; SSTS on SWITCH_FROM; one fill fetch at a time (#2069); LOCMAF design-team list; moqt-nr back in interop; INVALID_RANGE and the datagram delivery timeout merged; #2003 closed for redundant publishers; IANA registry cleanup (#2096); WebTransport drain as an implied GOAWAY (#2097); secure-objects Key ID collides with OBJECT_DELIVERY_TIMEOUT)
+- [[discussions-2026-12]] - December 2026 discussions (LOCMAF -02; moq-operations repo; Mandatory Track Properties kept with editorial fixes; auth expiry and spawned subscriptions; Object Flags merged; redundant-publishers draft; AI token-streams draft; MSF timeline paging; moq-lite-07 default; moq-wasm joins interop; twelve Curley drafts incl. moq-lite-07 and hang-04; moq-dev 0.22.0; moq-uri adopted; CMSF aligns with MSF -02; fill-fetch and SWITCH_FROM review; one CMAF header per track; LOCMAF design-team proposal; draft-20 call closed and -21 call opened; Dec-14 interim agenda; quiche-moq remote endpoint down; Einarsson's LOCMAF design-team plan; first outside PRs to quiche_moq; interim-32: SWITCH_FROM narrowed to Group alignment, FilterSets folded into two parameters (#2090), Subgroup Properties poll; CMSF -02, followed by moqtail the same day; shared Track Alias folded into #1875; quiche drops Joining FETCH; SSTS on SWITCH_FROM; one fill fetch at a time (#2069); LOCMAF design-team list; moqt-nr back in interop; INVALID_RANGE and the datagram delivery timeout merged; #2003 closed for redundant publishers; IANA registry cleanup (#2096); WebTransport drain as an implied GOAWAY (#2097); secure-objects Key ID collides with OBJECT_DELIVERY_TIMEOUT; moqtransport GOAWAY; moq-dev removes E2EE; moq-dev opens 0.23 with a redesigned moq-lite-08)
 - [[discussions-2026-11]] - November 2026 discussions (draft-23 published at the IETF 127 deadline with ~20 individual drafts; draft-22 adoption wave; moq-rs main → draft-18; IETF 127 agenda requests)
 - [[discussions-2026-10]] - October 2026 discussions (draft-22; Seattle interim run-up)
 - [[discussions-2026-09]] - September 2026 discussions

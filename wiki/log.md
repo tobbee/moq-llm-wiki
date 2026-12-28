@@ -2,13 +2,72 @@
 title: Wiki Log
 tags: [log, maintenance]
 date: 2026-04-14
-last_updated: 2026-12-23
+last_updated: 2026-12-28
 status: current
 ---
 
 Chronological record of all ingestions, queries, and maintenance operations.
 
 **Earlier months**: [[log-2026-11|November 2026]] · [[log-2026-10|October 2026]] · [[log-2026-09|September 2026]] · [[log-2026-08|August 2026]] · [[log-2026-07|July 2026]] · [[log-2026-06|June 2026]] · [[log-2026-05|May 2026]] · [[log-2026-04|April 2026]]
+
+# 2026-12-28 — moq-dev opens 0.23; moq-lite-08 redesigned
+
+**TL;DR**:
+- WG still on holiday: a reply on publisher loss (#2087) and an ALPN comment on the IANA cleanup (#2096).
+- moq-dev's draft source now describes a redesigned, unpublished moq-lite-08 (#14716), planned for 0.23.
+- **Implementations**: moq-dev 377 merges; moqlivemock #188–#192 (+672/−44); moqtail #528/#529 (+789/−106); others quiet.
+- **Interop**: Dec-28 = 427/352/52 of 851 (50.2%), flat vs Dec-26; 22 cells fail only on TSDuck's version notice.
+
+**Operation**: Update (manual; window Dec-26 07:55 UTC → Dec-28 17:17 UTC). No nightly-job commit has reached `main` since Dec-23.
+**Sources**:
+- Slack: **checked**, Dec-26 07:55 UTC → Dec-28 17:20 UTC. `#moq`, `#moq-rs`, `#moq-js`, `#libquicr`, `#moq-interop-runner` and `#moq-auth-design-team` were empty. Workspace-wide `is:thread after:2026-12-25`: one `#quic-network-sim` message (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 63 `new_revision` events, none for MoQ documents; no meeting materials.
+- Mailing list: one message, the weekly GitHub digest of Dec-27 (nothing the wiki lacked).
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`): moq-transport comment on [#2087](https://github.com/moq-wg/moq-transport/issues/2087) and review on [#2096](https://github.com/moq-wg/moq-transport/pull/2096), no merges. msf, loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations: no activity.
+- GitHub implementations: moq-dev 377 merges, no release (most titles listed, about 20 descriptions read at least in part). moqlivemock merged [#188](https://github.com/Eyevinn/moqlivemock/pull/188), [#189](https://github.com/Eyevinn/moqlivemock/pull/189), [#190](https://github.com/Eyevinn/moqlivemock/pull/190), [#191](https://github.com/Eyevinn/moqlivemock/pull/191) and [#192](https://github.com/Eyevinn/moqlivemock/pull/192), no release. moqtail merged [#528](https://github.com/moqtail/moqtail/pull/528) and [#529](https://github.com/moqtail/moqtail/pull/529); release PR [#530](https://github.com/moqtail/moqtail/pull/530) open. warp-player: Dependabot PRs only. moq-rs, moq-js, quiche_moq, moqtransport, locmaf, locmaf-id and google/quiche (`quiche/quic/moqt`): no activity.
+- Interop runner (`tools/interop.py`): new runs Dec-27 and Dec-28, each diffed against the previous one; all 44 moq-net-media-ts logs of Dec-26, Dec-27 and Dec-28 searched for TSDuck's notice. Runner PRs: none merged, eleven open; [#235](https://github.com/englishm/moq-interop-runner/pull/235) has green CI and no review.
+- MoQ Monthly: archive lists #0–#2, no new issue.
+- Wiki repo issues and PRs: none open.
+
+**Pages updated**:
+- [[moq-lite]]: the -08 redesign. [[moq-dev]]: 0.23 opens, Rattle crates, MPEG-DASH export removed.
+- [[moqlivemock]]: unreleased changes on `main`; moqtransport's latest release corrected from v0.15.2 to v0.17.1. [[moqtail]]: `throughputAbr()` and relay logging.
+- [[moq-transport]]: #2087 and #2096. [[interop-runner]]: Dec-28 Latest; Dec-26 and Dec-27 into Prior; TSDuck text corrected.
+- [[discussions-2026-12]]: *Activity (Dec 26–28)*. [[index]]: digest summary. [[log]]: this entry.
+
+**Key findings**:
+- *A version notice hides 2.6 points of interop.* In 22 cells on Dec-28 the only failing check is TSDuck's update notice counted as a continuity error (runner [#232](https://github.com/englishm/moq-interop-runner/issues/232)); without it the run would read 449 of 851 (52.8%). The Dec-26 text on [[interop-runner]] said the notice was gone, from one log; 20 cells failed on it that night too.
+- *moq-lite is about to change shape again.* Three weeks after -07 was posted, the -08 text drops its multi-Range subscriptions and moves routing to the kixel draft; moq-lite-07 stays for compatibility.
+- *moqlivemock no longer has the FETCH bug on `main`*: the moqtransport upgrade suggested on Dec-26 merged that evening ([#188](https://github.com/Eyevinn/moqlivemock/pull/188)), but v0.20.1 is still the latest release.
+
+# 2026-12-26 — moqtransport gets GOAWAY; moq-dev drops E2EE
+
+**TL;DR**:
+- Quiet holiday window for the WG: one review on Setup Options in 0-RTT (#2045); no list, Slack or draft activity.
+- **Implementations**: moqtransport v0.17.0/v0.17.1 (GOAWAY, FETCH fix); moq-dev 499 merges, 0.22.8–0.22.11, E2EE deleted.
+- **Interop**: Dec-26 = 427/352/52 of 851 (50.2%), −0.8 pt vs Dec-25; moq-go's new retention test costs nine cells.
+
+**Operation**: Update (manual; window Dec-23 22:54 UTC → Dec-26 07:55 UTC). No nightly-job commit has reached `main` since the last entry.
+**Sources**:
+- Slack: **checked**, Dec-23 23:00 UTC → Dec-26 07:55 UTC. `#moq`, `#moq-rs`, `#moq-js`, `#libquicr`, `#moq-interop-runner` and `#moq-auth-design-team` were empty. Workspace-wide `is:thread after:2026-12-22`: one `#qlog` message (not MoQ).
+- IETF Datatracker (`tools/ietf_activity.py`): 115 `new_revision` events, none for MoQ documents; no meeting materials.
+- Mailing list: no messages dated Dec-23 or later.
+- GitHub `moq-wg` (`tools/gh_activity.py --comments`): moq-transport review on [#2045](https://github.com/moq-wg/moq-transport/pull/2045) and a comment on [#2098](https://github.com/moq-wg/moq-transport/issues/2098), no merges. msf, loc, secure-objects, privacy-pass, cmsf, catalog-format, moq-operations: no activity.
+- GitHub implementations: moq-dev 499 merges, releases moq-relay v0.22.5/v0.22.6 and libmoq, moq-cli, moq-gst, moq-ffi v0.22.8 to v0.22.11 (merge titles listed, descriptions read for about ten). Eyevinn/moqtransport merged [#36](https://github.com/Eyevinn/moqtransport/pull/36), [#37](https://github.com/Eyevinn/moqtransport/pull/37), [#38](https://github.com/Eyevinn/moqtransport/pull/38) (+2,018/−110) and released v0.17.0 and v0.17.1. moq-rs: new [#323](https://github.com/cloudflare/moq-rs/pull/323) and [#324](https://github.com/cloudflare/moq-rs/pull/324), #322 closed. moqtail: comments on #528 and #529, no merges. moq-js, quiche_moq, moqlivemock, warp-player, locmaf, locmaf-id and google/quiche (`quiche/quic/moqt`): no activity.
+- Interop runner (`tools/interop.py`): new runs Dec-24, Dec-25 and Dec-26, each diffed against the previous one; logs of the nine moq-go cells and one moq-net-media-ts cell read. Runner PRs: none merged; [#235](https://github.com/englishm/moq-interop-runner/pull/235) opened, [#236](https://github.com/englishm/moq-interop-runner/pull/236) (moq-mbt notes) opened and closed unmerged; eleven open.
+- MoQ Monthly: archive lists #0–#2, no new issue.
+- Wiki repo issues and PRs: none open.
+
+**Pages updated**:
+- [[moqtransport]]: v0.17.0 and v0.17.1. [[moqlivemock]]: runner #235; latest releases corrected to v0.20.1 and, for warp-player, v0.18.1.
+- [[moq-dev]]: 0.22.8–0.22.11, kixel links, E2EE removal. [[moq-e2ee]]: implementation status. [[moq-lite]]: Min Age no longer used by moq-dev.
+- [[moq-transport]]: #2045 review. [[interop-runner]]: Dec-26 Latest; Dec-23 to Dec-25 into Prior.
+- [[discussions-2026-12]]: *Activity (Dec 23–26)*. [[index]]: digest summary. [[log]]: this entry.
+
+**Key findings**:
+- *The interop dip is a test-list change.* moq-go's client went from eight cases to ten, and in all nine cells that turned red the only failure is `publish-namespace-multi-publisher-retention`. The drafts allow a relay to refuse the second publisher, which is what runner #229 wants clients to report as a skip.
+- *moqlivemock still builds on moqtransport v0.16.0*, which has the FETCH bug fixed in v0.17.1; `mlmrel` relays FETCH, so it is a candidate for the upgrade the release notes recommend.
+- *moq-dev keeps pruning.* E2EE went from a finished -01 profile (Dec-02) and a datatracker draft (Dec-08) to deletion on Dec-24, for lack of a product that needs it.
 
 # 2026-12-23 — INVALID_RANGE merged; IANA registry cleanup begins
 

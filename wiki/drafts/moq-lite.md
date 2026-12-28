@@ -2,7 +2,7 @@
 title: "Media over QUIC - Lite (moq-lite)"
 tags: [draft, transport, individual]
 date: 2026-04-13
-last_updated: 2026-12-09
+last_updated: 2026-12-28
 status: current
 draft_version: "07"
 ietf_url: "https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/"
@@ -79,7 +79,7 @@ An unknown stream type is reset with NOT_SUPPORTED (0x30). It never closes the s
 
 # Subscriptions and Delivery
 
-- **Ranges**: SUBSCRIBE carries one or more Ranges. Each Range has a Start and End Anchor, its own Subscriber Priority and its own Group Order (descending or ascending). Anchor types: None, Time (the Group whose span holds a timestamp), Position (Group start + frame index), Live (join at the live edge minus Min Age, with a Max Age staleness budget) and Joined (resume a live join at a Position). One subscription can ask for the live edge at high priority and history in the background.
+- **Ranges**: SUBSCRIBE carries one or more Ranges. Each Range has a Start and End Anchor, its own Subscriber Priority and its own Group Order (descending or ascending). Anchor types: None, Time (the Group whose span holds a timestamp), Position (Group start + frame index), Live (join at the live edge minus Min Age, with a Max Age staleness budget; since Dec-25 [[moq-dev]]'s `main` places live joins by Max Age alone and ignores Min Age, framing unchanged, [#13632](https://github.com/moq-dev/moq/pull/13632)) and Joined (resume a live join at a Position). One subscription can ask for the live edge at high priority and history in the background.
 - **One-round-trip reads**: a subscriber can FIN right after SUBSCRIBE to get its bounded Ranges. This replaces FETCH.
 - **Accounting**: the publisher must account for every in-range start. SUBSCRIBE_DROP means not delivered on this subscription only (relays must not cache it). SUBSCRIBE_SKIP means the publisher will never produce a Group there (permanent and cacheable; also stream reset code SKIP, 0x3A). SUBSCRIBE_OLD means expired under a finite live-join Max Age and carries that Max Age.
 - **Expiration**: only Groups reached through a live join expire for staleness. A Group never expires before its successor arrives. Age is timestamp age or arrival age, whichever first reaches Max Age.
@@ -131,6 +131,7 @@ Based on the -07 changelog and a diff against -06. Most of this is wire-incompat
 
 - moq-lite-07 has been the default since [#10595](https://github.com/moq-dev/moq/pull/10595) (merged 2026-12-04). That PR renamed the interim ALPN `moq-lite-07-wip` to `moq-lite-07`. The first release with it is **moq-relay v0.22.0** (2026-12-07).
 - `moq-lite-08-wip` was added on `main` in [#10847](https://github.com/moq-dev/moq/pull/10847) (merged 2026-12-07). It is off by default and offered only when a caller names it. The source says its wire is still lite-07's. It is not in the 0.22.0–0.22.2 release tags, which were cut from an earlier commit.
+- The **-08 redesign was specified on 2026-12-28** ([#14716](https://github.com/moq-dev/moq/pull/14716)): `drafts/draft-lcurley-moq-lite.md` now describes the unpublished `moq-lite-08-wip`, not -07, and the code does not implement it yet. Each Group is named by a `Group Key` and links to its predecessor with `Prev`, so a cache can prove that a gap is empty. Reads split into a live, forward-only `SUBSCRIBE` and a bounded one-round-trip `FETCH` (with `FETCH_UPDATE`); the Track Stream, multi-Range subscriptions and `SUBSCRIBE_OLD` of -07 are gone. Routing moves out of moq-lite into the kixel draft, whose MoQ service carries the same streams. It is planned for moq-dev 0.23, with moq-lite-07 kept for compatibility ([#14703](https://github.com/moq-dev/moq/pull/14703)).
 - [#11191](https://github.com/moq-dev/moq/pull/11191) "polish and align all drafts with implementation for publish" audited all drafts in `drafts/` against the Rust and TypeScript code. It merged at 23:02 UTC on 2026-12-08, about 50 minutes after the datatracker posting.
 
 # Version History
@@ -151,7 +152,7 @@ Implementation milestones in [[moq-dev]]. moq-dev usually ships a wire version i
 - **Lite05**: first prototyped in [#1374](https://github.com/moq-dev/moq/pull/1374) (opened 2026-05-04, closed unmerged) as wire version Lite05, ALPN `moq-lite-05`, code `0xff0dad05`. It had an opt-in DATAGRAMS control stream, QUIC datagram delivery with a 1,200-byte cap, a 33 ms publisher cache and a per-subscriber `max_latency` filter. The -05 wire landed on 2026-06-30, the same day the draft was posted: [#1954](https://github.com/moq-dev/moq/pull/1954) (SETUP + PATH), [#1963](https://github.com/moq-dev/moq/pull/1963) (TRACK_INFO, SUBSCRIBE_END, frame timestamps) and [#1962](https://github.com/moq-dev/moq/pull/1962) (dropped per-frame compression and restored Publisher Max Latency to TRACK_INFO; see [[discussions-2026-06]]).
 - **Lite06**: code work began on 2026-07-28 with [#2550](https://github.com/moq-dev/moq/pull/2550) (drop Exclude Hop from ANNOUNCE_REQUEST), two months before the -06 draft.
 - **Lite07**: work under `moq-lite-07-wip` was underway by 2026-09-27 ([#4224](https://github.com/moq-dev/moq/pull/4224)), three days after -06 was posted. It was finalized and made the default on 2026-12-04 ([#10595](https://github.com/moq-dev/moq/pull/10595)) and published as -07 on 2026-12-08.
-- **Lite08**: `moq-lite-08-wip` on `main` since 2026-12-07 ([#10847](https://github.com/moq-dev/moq/pull/10847)), opt-in.
+- **Lite08**: `moq-lite-08-wip` on `main` since 2026-12-07 ([#10847](https://github.com/moq-dev/moq/pull/10847)), opt-in; redesigned in the draft source on 2026-12-28 ([#14716](https://github.com/moq-dev/moq/pull/14716)).
 
 # External Links
 - [Datatracker](https://datatracker.ietf.org/doc/draft-lcurley-moq-lite/)
