@@ -2,7 +2,7 @@
 title: "moq-rs (Cloudflare)"
 tags: [implementation, rust, cloudflare, ietf]
 date: 2026-04-12
-last_updated: 2026-11-11
+last_updated: 2027-01-02
 status: current
 ---
 
@@ -86,6 +86,7 @@ Day-by-day PR/issue history lives in [[log|the wiki log]]; this section keeps on
 
 - Registered in [[interop-runner]] as **moq-rs** (draft-14), **moq-rs-draft-16**, and **moq-rs-draft-18**
 - moq-rs-draft-16 <-> [[moxygen]]: 12 pass in interop runner
+- The hosted draft-18 relay (`draft-18-interop.cloudflare.mediaoverquic.com:443`) has refused publishers since the 2026-12-29 run, often with UNINTERESTED (0x20) and the reason "done". Its passing cells fell from 17 to 2 of 32, and were still at 2 on 2027-01-02. The Docker image of the same relay is not affected. See [[interop-runner]].
 
 # Related
 
